@@ -1,23 +1,21 @@
 import React from 'react';
-import { weddingData } from '../data/weddingInfo';
+import { Sparkles, Heart } from 'lucide-react';
 
 export const DressCodeSection: React.FC = () => {
-  const { dressCode } = weddingData;
-
   return (
-    <section className="py-10 px-6 bg-[#FAF6F2] text-center">
-      <h2 className="font-cursive text-5xl text-[#7B111E] mb-5">{dressCode.title}</h2>
-      <div className="flex items-center justify-center -space-x-2">
-        {dressCode.palette.map((c) => (
-          <div
-            key={c.name}
-            title={c.name}
-            className={`w-12 h-12 rounded-full shadow-md ${
-              c.border ? 'border border-[#E6DCD8]' : ''
-            }`}
-            style={{ backgroundColor: c.hex }}
-          />
-        ))}
+    <section className="py-8 px-6 bg-[#FAF6F2] text-center">
+      <div className="max-w-sm mx-auto bg-white rounded-3xl border border-[#E6DCD8] p-5 shadow-sm">
+        <h2 className="font-cursive text-4xl text-[#7B111E] mb-1">Dresscode</h2>
+        <div className="flex items-center justify-center gap-1.5 my-1.5">
+          <Sparkles className="w-3.5 h-3.5 text-[#C8A97E]" />
+          <p className="font-editorial text-xl font-semibold text-[#2B1F20]">
+            Khách Mặc Đẹp Là Được
+          </p>
+          <Heart className="w-3.5 h-3.5 text-[#7B111E] fill-[#7B111E]" />
+        </div>
+        <p className="text-xs text-[#6E5D5E] mt-2 leading-relaxed">
+          Tụi mình không quy định màu sắc, bạn cứ diện bộ trang phục cảm thấy đẹp, tự tin và thoải mái nhất để đến chung vui cùng hai đứa nhé!
+        </p>
       </div>
     </section>
   );
