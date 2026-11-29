@@ -9,12 +9,12 @@ export const DressCodeSection: React.FC = () => {
         <div className="flex items-center justify-center gap-1.5 my-1.5">
           <Sparkles className="w-3.5 h-3.5 text-[#C8A97E]" />
           <p className="font-editorial text-xl font-semibold text-[#2B1F20]">
-            Khách Mặc Đẹp Là Được
+            Trang Phục Tự Do &amp; Rạng Rỡ
           </p>
           <Heart className="w-3.5 h-3.5 text-[#7B111E] fill-[#7B111E]" />
         </div>
         <p className="text-xs text-[#6E5D5E] mt-2 leading-relaxed">
-          Tụi mình không quy định màu sắc, bạn cứ diện bộ trang phục cảm thấy đẹp, tự tin và thoải mái nhất để đến chung vui cùng hai đứa nhé!
+          Tụi mình không quy định màu sắc trang phục. Bạn chỉ cần diện bộ đồ cảm thấy tự tin, thoải mái nhất và mang theo nụ cười rạng rỡ đến chung vui cùng chúng mình nhé!
         </p>
       </div>
     </section>
