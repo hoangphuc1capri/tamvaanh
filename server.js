@@ -65,7 +65,7 @@ const server = http.createServer(async (req, res) => {
   if (pathname === '/api/guests' && req.method === 'GET') {
     try {
       const rows = await sql`
-        SELECT id, name, salutation, side, guest_group as "group", phone, note, slug, created_at as "createdAt"
+        SELECT id, name, salutation, COALESCE(pronoun, 'bạn') as pronoun, side, guest_group as "group", phone, note, slug, created_at as "createdAt"
         FROM guests
         ORDER BY created_at DESC;
       `;
@@ -79,11 +79,12 @@ const server = http.createServer(async (req, res) => {
     try {
       const b = await getBody();
       await sql`
-        INSERT INTO guests (id, name, salutation, side, guest_group, phone, note, slug, created_at)
-        VALUES (${b.id}, ${b.name}, ${b.salutation}, ${b.side}, ${b.group || 'Họ hàng'}, ${b.phone || null}, ${b.note || null}, ${b.slug}, ${b.createdAt || Date.now()})
+        INSERT INTO guests (id, name, salutation, pronoun, side, guest_group, phone, note, slug, created_at)
+        VALUES (${b.id}, ${b.name}, ${b.salutation}, ${b.pronoun || 'bạn'}, ${b.side || null}, ${b.group || 'Bạn bè'}, ${b.phone || null}, ${b.note || null}, ${b.slug}, ${b.createdAt || Date.now()})
         ON CONFLICT (id) DO UPDATE SET
           name = EXCLUDED.name,
           salutation = EXCLUDED.salutation,
+          pronoun = EXCLUDED.pronoun,
           side = EXCLUDED.side,
           guest_group = EXCLUDED.guest_group,
           phone = EXCLUDED.phone,
@@ -117,7 +118,7 @@ const server = http.createServer(async (req, res) => {
       } catch (e) {}
 
       const rows = await sql`
-        SELECT id, guest_name as "guestName", content, likes, side, created_at as "createdAt"
+        SELECT id, guest_name as "guestName", content, COALESCE(attendance, 'attending') as attendance, companion, likes, side, created_at as "createdAt"
         FROM wishes
         WHERE id NOT IN ('w-1', 'w-2', 'w-3')
           AND guest_name NOT IN ('Bác Ba Hùng', 'Quốc Bảo (Bạn Chú Rể)', 'Thanh Thảo & Minh Trí')
@@ -132,12 +133,26 @@ const server = http.createServer(async (req, res) => {
   if (pathname === '/api/wishes' && req.method === 'POST') {
     try {
       const b = await getBody();
+      if (parsedUrl.searchParams.get('action') === 'like' || b.action === 'like') {
+        await sql`UPDATE wishes SET likes = likes + 1 WHERE id = ${b.id};`;
+        return sendJson({ success: true });
+      }
       await sql`
-        INSERT INTO wishes (id, guest_name, content, likes, side, created_at)
-        VALUES (${b.id}, ${b.guestName}, ${b.content}, ${b.likes || 1}, ${b.side || null}, ${b.createdAt || Date.now()})
+        INSERT INTO wishes (id, guest_name, content, attendance, companion, likes, side, created_at)
+        VALUES (${b.id}, ${b.guestName}, ${b.content}, ${b.attendance || 'attending'}, ${b.companion || null}, ${b.likes || 1}, ${b.side || null}, ${b.createdAt || Date.now()})
         ON CONFLICT (id) DO NOTHING;
       `;
       return sendJson({ success: true, wish: b });
+    } catch (err) {
+      return sendJson({ error: err.message }, 500);
+    }
+  }
+
+  if (pathname.startsWith('/api/wishes') && req.method === 'DELETE') {
+    try {
+      const id = parsedUrl.searchParams.get('id') || pathname.split('/').pop();
+      await sql`DELETE FROM wishes WHERE id = ${id};`;
+      return sendJson({ success: true, id });
     } catch (err) {
       return sendJson({ error: err.message }, 500);
     }

@@ -46,7 +46,7 @@ export const EnvelopeModal: React.FC<EnvelopeModalProps> = ({
         {/* Top Header */}
         <div className="relative z-10 pt-8 px-6 text-center">
           <p className="text-[10px] tracking-[0.35em] uppercase text-[#7B111E] font-semibold">
-            10 Years Love Story
+            Wedding Invitation
           </p>
           <div className="font-editorial text-5xl text-[#7B111E] mt-3 leading-none">
             T<span className="italic text-3xl text-[#A98A6C] mx-0.5">&amp;</span>A

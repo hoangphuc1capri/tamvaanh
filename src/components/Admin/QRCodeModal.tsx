@@ -1,4 +1,4 @@
-﻿import React, { useEffect, useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import QRCode from 'qrcode';
 import { Guest } from '../../types';
 import { generateInviteUrl } from '../../utils/storage';
@@ -15,12 +15,12 @@ export const QRCodeModal: React.FC<QRCodeModalProps> = ({ guest, onClose }) => {
 
   useEffect(() => {
     QRCode.toDataURL(inviteUrl, {
-      width: 400,
+      width: 440,
       margin: 2,
       color: {
-        dark: '#183426',
-        light: '#FAF7F2'
-      }
+        dark: '#7B111E',
+        light: '#FAF6F2',
+      },
     })
       .then((url) => setQrDataUrl(url))
       .catch((err) => console.error(err));
@@ -35,69 +35,69 @@ export const QRCodeModal: React.FC<QRCodeModalProps> = ({ guest, onClose }) => {
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm animate-in fade-in">
-      <div className="relative w-full max-w-sm bg-[#FAF7F2] rounded-3xl shadow-2xl p-6 border-2 border-vintage-gold/50 text-center">
-        
-        {/* Close Button */}
+    <div
+      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#2A0A0F]/75 backdrop-blur-sm"
+      onClick={onClose}
+    >
+      <div
+        className="relative w-full max-w-sm bg-[#FAF6F2] rounded-3xl shadow-2xl p-6 sm:p-7 border border-[#C8A97E]/60 text-center"
+        onClick={(e) => e.stopPropagation()}
+      >
         <button
           onClick={onClose}
-          className="absolute top-4 right-4 p-2 rounded-full hover:bg-gray-200/60 text-vintage-textMuted"
+          className="absolute top-4 right-4 p-2 rounded-full hover:bg-white text-[#6E5D5E] hover:text-[#7B111E] transition-colors"
+          aria-label="Đóng"
         >
           <X className="w-5 h-5" />
         </button>
 
-        <div className="flex items-center justify-center gap-2 mb-1">
-          <QrCode className="w-4 h-4 text-vintage-gold" />
-          <span className="text-xs uppercase tracking-widest text-vintage-gold font-bold">
-            MÃ£ QR Thiá»‡p RiÃªng
+        <div className="flex items-center justify-center gap-1.5 mt-1">
+          <QrCode className="w-3.5 h-3.5 text-[#A98A6C]" />
+          <span className="text-[10px] uppercase tracking-[0.25em] text-[#A98A6C] font-semibold">
+            Mã QR Thiệp Riêng
           </span>
         </div>
 
-        <h3 className="font-serif text-xl font-bold text-vintage-deepGreen mt-1">
-          {guest.name}
+        <h3 className="font-editorial text-2xl font-semibold text-[#7B111E] mt-1">
+          {guest.salutation} {guest.name}
         </h3>
-        <p className="text-xs text-vintage-ruby font-medium">
-          {guest.side === 'bride' ? 'Tiá»‡c NhÃ  GÃ¡i (12/12)' : guest.side === 'groom' ? 'Tiá»‡c NhÃ  Trai (13/12)' : 'KhÃ¡ch Hai Há»'}
+        <p className="text-xs text-[#6E5D5E] mt-0.5">
+          {guest.group} · Xưng hô: <strong className="text-[#2B1F20]">{guest.pronoun}</strong>
         </p>
 
         {/* QR Image */}
-        <div className="my-5 p-4 bg-white rounded-2xl shadow-inner border border-vintage-gold/30 inline-block mx-auto">
+        <div className="my-5 p-3.5 bg-white rounded-2xl shadow-inner border border-[#E6DCD8] inline-block mx-auto">
           {qrDataUrl ? (
-            <img src={qrDataUrl} alt="QR Code" className="w-56 h-56 mx-auto rounded-lg" />
+            <img src={qrDataUrl} alt="QR Code" className="w-52 h-52 mx-auto rounded-lg" />
           ) : (
-            <div className="w-56 h-56 flex items-center justify-center text-xs text-gray-400">
-              Äang táº¡o mÃ£...
+            <div className="w-52 h-52 flex items-center justify-center text-xs text-[#8C7A7B]">
+              Đang tạo mã QR...
             </div>
           )}
         </div>
 
-        <p className="text-xs text-vintage-textMuted line-clamp-1 mb-4 px-2">
-          {inviteUrl}
-        </p>
+        <p className="text-[11px] font-mono text-[#8C7A7B] truncate mb-5 px-2">{inviteUrl}</p>
 
-        <div className="grid grid-cols-2 gap-2">
+        <div className="grid grid-cols-2 gap-2.5">
           <button
             onClick={downloadQR}
-            className="py-2.5 px-4 rounded-xl bg-vintage-deepGreen text-white text-xs font-semibold flex items-center justify-center gap-1.5 hover:bg-vintage-green shadow-sm"
+            className="py-2.5 px-4 rounded-full bg-[#7B111E] hover:bg-[#5E0C16] text-white text-xs tracking-wider uppercase font-semibold flex items-center justify-center gap-1.5 shadow-sm transition-colors"
           >
-            <Download className="w-4 h-4" />
-            <span>Táº£i áº¢nh QR</span>
+            <Download className="w-3.5 h-3.5" />
+            <span>Tải Ảnh QR</span>
           </button>
 
           <a
             href={inviteUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="py-2.5 px-4 rounded-xl bg-white text-vintage-deepGreen border border-vintage-gold/60 text-xs font-semibold flex items-center justify-center gap-1.5 hover:bg-vintage-warmBg shadow-sm"
+            className="py-2.5 px-4 rounded-full bg-white text-[#7B111E] border border-[#E6DCD8] hover:border-[#7B111E] text-xs tracking-wider uppercase font-semibold flex items-center justify-center gap-1.5 shadow-sm transition-colors"
           >
-            <ExternalLink className="w-4 h-4 text-vintage-ruby" />
-            <span>Má»Ÿ Thiá»‡p</span>
+            <ExternalLink className="w-3.5 h-3.5" />
+            <span>Mở Thiệp</span>
           </a>
         </div>
-
       </div>
     </div>
   );
 };
-
-

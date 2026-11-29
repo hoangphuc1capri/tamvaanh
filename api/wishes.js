@@ -5,7 +5,7 @@ const sql = DATABASE_URL ? neon(DATABASE_URL) : null;
 
 export default async function handler(req, res) {
   res.setHeader('Access-Control-Allow-Origin', '*');
-  res.setHeader('Access-Control-Allow-Methods', 'GET, POST, OPTIONS');
+  res.setHeader('Access-Control-Allow-Methods', 'GET, POST, DELETE, OPTIONS');
   res.setHeader('Access-Control-Allow-Headers', 'Content-Type');
 
   if (req.method === 'OPTIONS') {
@@ -26,7 +26,7 @@ export default async function handler(req, res) {
       }
 
       const rows = await sql`
-        SELECT id, guest_name as "guestName", content, likes, side, created_at as "createdAt"
+        SELECT id, guest_name as "guestName", content, COALESCE(attendance, 'attending') as attendance, companion, likes, side, created_at as "createdAt"
         FROM wishes
         WHERE id NOT IN ('w-1', 'w-2', 'w-3')
           AND guest_name NOT IN ('Bác Ba Hùng', 'Quốc Bảo (Bạn Chú Rể)', 'Thanh Thảo & Minh Trí')
@@ -47,11 +47,21 @@ export default async function handler(req, res) {
       }
 
       await sql`
-        INSERT INTO wishes (id, guest_name, content, likes, side, created_at)
-        VALUES (${b.id}, ${b.guestName}, ${b.content}, ${b.likes || 1}, ${b.side || null}, ${b.createdAt || Date.now()})
+        INSERT INTO wishes (id, guest_name, content, attendance, companion, likes, side, created_at)
+        VALUES (${b.id}, ${b.guestName}, ${b.content}, ${b.attendance || 'attending'}, ${b.companion || null}, ${b.likes || 1}, ${b.side || null}, ${b.createdAt || Date.now()})
         ON CONFLICT (id) DO NOTHING;
       `;
       return res.status(200).json({ success: true, wish: b });
+    } catch (err) {
+      return res.status(500).json({ error: err.message });
+    }
+  }
+
+  if (req.method === 'DELETE') {
+    try {
+      const wishId = req.query.id;
+      await sql`DELETE FROM wishes WHERE id = ${wishId};`;
+      return res.status(200).json({ success: true, id: wishId });
     } catch (err) {
       return res.status(500).json({ error: err.message });
     }

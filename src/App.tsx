@@ -14,7 +14,17 @@ import { WishesSection } from './components/WishesSection';
 import { Footer } from './components/Footer';
 import { AdminDashboard } from './components/Admin/AdminDashboard';
 import { AdminLogin } from './components/Admin/AdminLogin';
-import { Mail } from 'lucide-react';
+import { Mail, CalendarHeart, MapPin, Sparkles, Images, MessageSquareHeart } from 'lucide-react';
+
+function getCountdown(targetIso: string) {
+  const diff = Math.max(0, new Date(targetIso).getTime() - Date.now());
+  return {
+    days: Math.floor(diff / (1000 * 60 * 60 * 24)),
+    hours: Math.floor((diff / (1000 * 60 * 60)) % 24),
+    minutes: Math.floor((diff / (1000 * 60)) % 60),
+    seconds: Math.floor((diff / 1000) % 60),
+  };
+}
 
 export const App: React.FC = () => {
   const [isAdminView, setIsAdminView] = useState(false);
@@ -23,6 +33,14 @@ export const App: React.FC = () => {
   const [currentGuest, setCurrentGuest] = useState<Guest | null>(null);
   const [isEnvelopeOpen, setIsEnvelopeOpen] = useState(false);
   const [autoPlayMusic, setAutoPlayMusic] = useState(false);
+  const [countdown, setCountdown] = useState(() => getCountdown(weddingData.event.timestamp));
+
+  useEffect(() => {
+    const timer = setInterval(() => {
+      setCountdown(getCountdown(weddingData.event.timestamp));
+    }, 1000);
+    return () => clearInterval(timer);
+  }, []);
 
   useEffect(() => {
     const pathname = window.location.pathname.toLowerCase();
@@ -110,7 +128,95 @@ export const App: React.FC = () => {
   const pronoun = currentGuest?.pronoun || 'bạn';
 
   return (
-    <div className="min-h-screen bg-[#EFEAE6] sm:py-6 relative">
+    <div className="min-h-screen bg-[#EFEAE6] lg:bg-[#1B090D] sm:py-6 lg:py-8 relative">
+      {/* Desktop Ambient Velvet & Blurred Portrait Backdrop */}
+      <div className="hidden lg:block fixed inset-0 pointer-events-none overflow-hidden">
+        <img
+          src="/photos/VHH_6526.jpg"
+          alt=""
+          className="w-full h-full object-cover opacity-20 blur-2xl scale-110"
+        />
+        <div className="absolute inset-0 bg-gradient-to-br from-[#1B090D]/90 via-[#2A0A0F]/85 to-[#140508]/95" />
+      </div>
+
+      {/* Desktop Left Flanking Panel: Couple & Live Countdown */}
+      <aside className="hidden xl:flex fixed left-8 2xl:left-16 top-1/2 -translate-y-1/2 z-20 flex-col items-start w-60 text-[#FAF6F2] pointer-events-none select-none">
+        <div className="font-editorial text-4xl text-[#E5D1B0] leading-none mb-2">
+          T<span className="italic text-2xl text-[#C8A97E] mx-0.5">&amp;</span>A
+        </div>
+        <p className="text-[10px] tracking-[0.28em] uppercase text-[#F5B7B7] font-semibold">
+          Save The Date
+        </p>
+        <h2 className="font-editorial text-2xl text-white mt-1">
+          {weddingData.couple.groom.shortName} &amp; {weddingData.couple.bride.shortName}
+        </h2>
+        <p className="text-xs tracking-[0.22em] text-[#E5D1B0]/90 mt-1">
+          17 · 12 · 2026 · 11:00
+        </p>
+
+        <div className="w-10 h-[1px] bg-[#C8A97E]/40 my-5" />
+
+        <p className="text-[10px] tracking-[0.22em] uppercase text-[#E5D1B0]/80 mb-2.5">
+          Đếm Ngược Ngày Chung Đôi
+        </p>
+        <div className="grid grid-cols-4 gap-2 w-full">
+          {[
+            { val: countdown.days, label: 'Ngày' },
+            { val: countdown.hours, label: 'Giờ' },
+            { val: countdown.minutes, label: 'Phút' },
+            { val: countdown.seconds, label: 'Giây' },
+          ].map((item) => (
+            <div
+              key={item.label}
+              className="bg-white/10 backdrop-blur-md border border-white/15 rounded-xl py-2 text-center"
+            >
+              <div className="font-editorial text-xl font-semibold text-white leading-none">
+                {String(item.val).padStart(2, '0')}
+              </div>
+              <div className="text-[9px] uppercase tracking-wider text-[#E5D1B0] mt-1">
+                {item.label}
+              </div>
+            </div>
+          ))}
+        </div>
+      </aside>
+
+      {/* Desktop Right Flanking Panel: Quick Navigation */}
+      <aside className="hidden xl:flex fixed right-8 2xl:right-16 top-1/2 -translate-y-1/2 z-20 flex-col items-end w-52 text-[#FAF6F2]">
+        <div className="bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl p-4 w-full space-y-1.5">
+          <p className="text-[10px] tracking-[0.24em] uppercase text-[#E5D1B0] font-semibold mb-2.5 px-2">
+            Mục Lục Thiệp
+          </p>
+          {[
+            { href: '#event-details', label: 'Sự Kiện & Timeline', icon: MapPin },
+            { href: '#story-3d', label: '3D Love Chapters', icon: Sparkles },
+            { href: '#lookbook', label: 'Our Moments', icon: Images },
+            { href: '#rsvp-wishes', label: 'Xác Nhận & Lời Chúc', icon: MessageSquareHeart },
+          ].map((nav) => {
+            const Icon = nav.icon;
+            return (
+              <a
+                key={nav.href}
+                href={nav.href}
+                className="flex items-center gap-2.5 px-2.5 py-2 rounded-xl text-xs text-[#FAF6F2]/85 hover:bg-white/15 hover:text-white transition-colors"
+              >
+                <Icon className="w-3.5 h-3.5 text-[#E5D1B0] shrink-0" />
+                <span>{nav.label}</span>
+              </a>
+            );
+          })}
+          <div className="pt-2 mt-2 border-t border-white/15">
+            <button
+              onClick={() => setIsEnvelopeOpen(false)}
+              className="w-full py-2 px-3 rounded-xl bg-[#7B111E] hover:bg-[#9C1A2B] text-white text-[10px] tracking-[0.18em] uppercase font-semibold flex items-center justify-center gap-1.5 transition-colors"
+            >
+              <CalendarHeart className="w-3.5 h-3.5" />
+              <span>Mở Lại Thiệp</span>
+            </button>
+          </div>
+        </div>
+      </aside>
+
       <AudioPlayer autoPlayTrigger={autoPlayMusic} />
 
       {!isEnvelopeOpen && (
@@ -122,8 +228,8 @@ export const App: React.FC = () => {
         />
       )}
 
-      {/* Mobile-First Centered Editorial Card Shell */}
-      <div className="max-w-[460px] mx-auto bg-[#FAF6F2] sm:rounded-[32px] sm:shadow-2xl sm:border sm:border-[#E6DCD8] overflow-hidden relative">
+      {/* Centered Editorial Card Shell (Exact Mobile Layout Framed Elegantly on Desktop) */}
+      <div className="max-w-[460px] mx-auto bg-[#FAF6F2] sm:rounded-[32px] sm:shadow-[0_25px_70px_rgba(0,0,0,0.45)] sm:border sm:border-[#C8A97E]/35 overflow-hidden relative z-10">
         {/* Compact Sticky Header */}
         <header className="sticky top-0 z-30 bg-[#FAF6F2]/90 backdrop-blur-md border-b border-[#E6DCD8] px-4 py-2.5 flex items-center justify-between">
           <div className="flex items-center gap-2 min-w-0">

@@ -63,7 +63,7 @@ export const WishesSection: React.FC<WishesSectionProps> = ({
   };
 
   return (
-    <section className="py-10 px-6 bg-white border-t border-[#E6DCD8]">
+    <section id="rsvp-wishes" className="py-10 px-6 bg-white border-t border-[#E6DCD8]">
       <div className="text-center mb-6">
         <p className="text-xs text-[#3D2E2E] leading-relaxed max-w-xs mx-auto">
           Vui lòng xác nhận sự tham dự của{' '}

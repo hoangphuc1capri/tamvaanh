@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import * as THREE from 'three';
 import { weddingData } from '../data/weddingInfo';
-import { ChevronLeft, ChevronRight, Sparkles } from 'lucide-react';
+import { ChevronLeft, ChevronRight, Sparkles, Compass } from 'lucide-react';
 
 export const LoveStory3D: React.FC = () => {
   const containerRef = useRef<HTMLDivElement | null>(null);
@@ -11,7 +11,7 @@ export const LoveStory3D: React.FC = () => {
   const isDraggingRef = useRef(false);
   const lastPointerRef = useRef({ x: 0, y: 0 });
 
-  const milestones = weddingData.milestones10Years;
+  const chapters = weddingData.loveChapters;
 
   useEffect(() => {
     activeIndexRef.current = activeIndex;
@@ -22,14 +22,14 @@ export const LoveStory3D: React.FC = () => {
     if (!container) return;
 
     const width = container.clientWidth || 380;
-    const height = container.clientHeight || 300;
+    const height = container.clientHeight || 320;
 
     const scene = new THREE.Scene();
     scene.background = new THREE.Color('#1B090D');
-    scene.fog = new THREE.FogExp2('#1B090D', 0.045);
+    scene.fog = new THREE.FogExp2('#1B090D', 0.055);
 
-    const camera = new THREE.PerspectiveCamera(48, width / height, 0.1, 100);
-    camera.position.set(0, 0.6, 5.8);
+    const camera = new THREE.PerspectiveCamera(44, width / height, 0.1, 100);
+    camera.position.set(0, 0.35, 6.2);
 
     const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
     renderer.setSize(width, height);
@@ -37,142 +37,152 @@ export const LoveStory3D: React.FC = () => {
     container.innerHTML = '';
     container.appendChild(renderer.domElement);
 
-    // Ambient + Warm Champagne Point Lights
-    const ambient = new THREE.AmbientLight('#FAF6F2', 0.85);
+    // Warm Editorial Lighting
+    const ambient = new THREE.AmbientLight('#FAF6F2', 0.9);
     scene.add(ambient);
 
-    const keyLight = new THREE.PointLight('#E5D1B0', 2.2, 25);
+    const keyLight = new THREE.PointLight('#E5D1B0', 2.4, 25);
     keyLight.position.set(3, 4, 5);
     scene.add(keyLight);
 
-    const rimLight = new THREE.PointLight('#D95368', 1.8, 25);
-    rimLight.position.set(-4, -2, 3);
+    const rimLight = new THREE.PointLight('#D95368', 2.0, 25);
+    rimLight.position.set(-4, -1.5, 4);
     scene.add(rimLight);
 
-    // 10-Year Curved 3D Ribbon Path
-    const nodePositions = milestones.map((_, idx) => {
-      const x = (idx - (milestones.length - 1) / 2) * 3.1;
-      const y = Math.sin(idx * 1.15) * 0.55;
-      const z = -Math.abs(idx - 2) * 0.4;
-      return new THREE.Vector3(x, y, z);
-    });
+    // Orbital Carousel Group
+    const carouselGroup = new THREE.Group();
+    scene.add(carouselGroup);
 
-    const curve = new THREE.CatmullRomCurve3(nodePositions);
-    const tubeGeo = new THREE.TubeGeometry(curve, 90, 0.028, 8, false);
-    const tubeMat = new THREE.MeshStandardMaterial({
+    const radius = 3.1;
+    const angleStep = (Math.PI * 2) / chapters.length;
+
+    // Twin Champagne Orbital Halo Rings
+    const outerHaloGeo = new THREE.TorusGeometry(radius + 0.35, 0.014, 16, 100);
+    const outerHaloMat = new THREE.MeshStandardMaterial({
       color: '#C8A97E',
       emissive: '#7B111E',
-      emissiveIntensity: 0.45,
-      metalness: 0.75,
+      emissiveIntensity: 0.35,
+      metalness: 0.8,
       roughness: 0.25,
     });
-    const tubeMesh = new THREE.Mesh(tubeGeo, tubeMat);
-    scene.add(tubeMesh);
+    const outerHalo = new THREE.Mesh(outerHaloGeo, outerHaloMat);
+    outerHalo.rotation.x = Math.PI / 2;
+    outerHalo.position.y = -1.22;
+    carouselGroup.add(outerHalo);
 
-    // Floating Starfield Particles
-    const starCount = 260;
+    const innerHaloGeo = new THREE.TorusGeometry(radius - 0.5, 0.008, 12, 80);
+    const innerHaloMat = new THREE.MeshBasicMaterial({
+      color: '#F5B7B7',
+      transparent: true,
+      opacity: 0.28,
+    });
+    const innerHalo = new THREE.Mesh(innerHaloGeo, innerHaloMat);
+    innerHalo.rotation.x = Math.PI / 2;
+    innerHalo.position.y = 1.28;
+    carouselGroup.add(innerHalo);
+
+    // Floating Starlight Dust
+    const starCount = 300;
     const starPositions = new Float32Array(starCount * 3);
     for (let i = 0; i < starCount; i++) {
-      starPositions[i * 3] = (Math.random() - 0.5) * 22;
-      starPositions[i * 3 + 1] = (Math.random() - 0.5) * 10;
-      starPositions[i * 3 + 2] = (Math.random() - 0.5) * 12 - 1;
+      starPositions[i * 3] = (Math.random() - 0.5) * 18;
+      starPositions[i * 3 + 1] = (Math.random() - 0.5) * 9;
+      starPositions[i * 3 + 2] = (Math.random() - 0.5) * 14;
     }
     const starGeo = new THREE.BufferGeometry();
     starGeo.setAttribute('position', new THREE.BufferAttribute(starPositions, 3));
     const starMat = new THREE.PointsMaterial({
       color: '#F5D6B8',
-      size: 0.055,
+      size: 0.05,
       transparent: true,
-      opacity: 0.75,
+      opacity: 0.72,
     });
     const stars = new THREE.Points(starGeo, starMat);
     scene.add(stars);
 
-    // 3D Photo Cards + Glowing Rings for Each Milestone
+    // Framed 3D Portrait Cards Arranged Around the Orbit
     const textureLoader = new THREE.TextureLoader();
     const textures: THREE.Texture[] = [];
     const cardGroups: THREE.Group[] = [];
-    const geometriesToDispose: THREE.BufferGeometry[] = [tubeGeo, starGeo];
-    const materialsToDispose: THREE.Material[] = [tubeMat, starMat];
+    const geometriesToDispose: THREE.BufferGeometry[] = [outerHaloGeo, innerHaloGeo, starGeo];
+    const materialsToDispose: THREE.Material[] = [outerHaloMat, innerHaloMat, starMat];
 
-    milestones.forEach((m, idx) => {
+    chapters.forEach((chapter, idx) => {
       const group = new THREE.Group();
-      group.position.copy(nodePositions[idx]);
+      const angle = idx * angleStep;
 
-      // Outer Champagne Frame
-      const frameGeo = new THREE.BoxGeometry(1.62, 2.12, 0.06);
+      group.position.set(Math.sin(angle) * radius, 0, Math.cos(angle) * radius);
+      group.rotation.y = angle;
+
+      // Champagne Gold Outer Frame
+      const frameGeo = new THREE.BoxGeometry(1.66, 2.18, 0.06);
       const frameMat = new THREE.MeshStandardMaterial({
         color: '#C8A97E',
-        metalness: 0.7,
-        roughness: 0.3,
+        metalness: 0.72,
+        roughness: 0.28,
       });
       const frameMesh = new THREE.Mesh(frameGeo, frameMat);
       group.add(frameMesh);
 
+      // Matte Ivory Inner Bezel
+      const bezelGeo = new THREE.PlaneGeometry(1.56, 2.08);
+      const bezelMat = new THREE.MeshBasicMaterial({ color: '#FAF6F2' });
+      const bezelMesh = new THREE.Mesh(bezelGeo, bezelMat);
+      bezelMesh.position.z = 0.032;
+      group.add(bezelMesh);
+
       // Photo Plane
-      const tex = textureLoader.load(m.image);
+      const tex = textureLoader.load(chapter.image);
       tex.colorSpace = THREE.SRGBColorSpace;
       textures.push(tex);
 
-      const photoGeo = new THREE.PlaneGeometry(1.48, 1.98);
+      const photoGeo = new THREE.PlaneGeometry(1.46, 1.98);
       const photoMat = new THREE.MeshBasicMaterial({ map: tex });
       const photoMesh = new THREE.Mesh(photoGeo, photoMat);
       photoMesh.position.z = 0.036;
       group.add(photoMesh);
 
-      // Glowing Orbit Ring
-      const ringGeo = new THREE.TorusGeometry(1.28, 0.015, 12, 64);
-      const ringMat = new THREE.MeshBasicMaterial({
-        color: '#F5B7B7',
-        transparent: true,
-        opacity: 0.35,
-      });
-      const ringMesh = new THREE.Mesh(ringGeo, ringMat);
-      ringMesh.rotation.x = Math.PI / 2.4;
-      group.add(ringMesh);
+      geometriesToDispose.push(frameGeo, bezelGeo, photoGeo);
+      materialsToDispose.push(frameMat, bezelMat, photoMat);
 
-      geometriesToDispose.push(frameGeo, photoGeo, ringGeo);
-      materialsToDispose.push(frameMat, photoMat, ringMat);
-
-      scene.add(group);
+      carouselGroup.add(group);
       cardGroups.push(group);
     });
 
     // Animation Loop
     let rafId = 0;
     const clock = new THREE.Clock();
-    const targetCamPos = new THREE.Vector3();
-    const lookAtPos = new THREE.Vector3();
+    let currentAngle = 0;
 
     const animate = () => {
       rafId = requestAnimationFrame(animate);
       const t = clock.getElapsedTime();
       const idx = activeIndexRef.current;
-      const focusNode = nodePositions[idx];
 
-      // Smoothly move camera toward focused milestone + pointer drag offset
-      targetCamPos.set(
-        focusNode.x + dragOffsetRef.current.x * 1.4,
-        focusNode.y + 0.2 + dragOffsetRef.current.y * 0.9,
-        focusNode.z + 4.0
+      // Shortest angular interpolation to bring active card to front (z = +radius)
+      const targetAngle = -idx * angleStep + dragOffsetRef.current.x * 0.55;
+      let delta = targetAngle - currentAngle;
+      while (delta > Math.PI) delta -= Math.PI * 2;
+      while (delta < -Math.PI) delta += Math.PI * 2;
+      currentAngle += delta * 0.08;
+
+      carouselGroup.rotation.y = currentAngle;
+      carouselGroup.rotation.x = THREE.MathUtils.lerp(
+        carouselGroup.rotation.x,
+        dragOffsetRef.current.y * 0.22,
+        0.08
       );
-      camera.position.lerp(targetCamPos, 0.07);
 
-      lookAtPos.set(focusNode.x, focusNode.y, focusNode.z);
-      camera.lookAt(lookAtPos);
-
-      // Gently float cards & highlight active card
+      // Subtle floating motion & scale emphasis on active card
       cardGroups.forEach((grp, i) => {
         const isActive = i === idx;
-        const targetScale = isActive ? 1.08 : 0.78;
+        const targetScale = isActive ? 1.1 : 0.84;
         grp.scale.lerp(new THREE.Vector3(targetScale, targetScale, targetScale), 0.08);
-        grp.position.y = nodePositions[i].y + Math.sin(t * 1.4 + i) * 0.06;
-        grp.rotation.y = isActive
-          ? Math.sin(t * 0.7) * 0.08 + dragOffsetRef.current.x * 0.25
-          : (i < idx ? 0.22 : -0.22);
+        grp.position.y = Math.sin(t * 1.4 + i * 1.1) * 0.06;
       });
 
-      stars.rotation.y = t * 0.02;
+      stars.rotation.y = t * 0.025;
+      stars.rotation.x = Math.sin(t * 0.2) * 0.04;
 
       renderer.render(scene, camera);
     };
@@ -181,11 +191,14 @@ export const LoveStory3D: React.FC = () => {
     const handleResize = () => {
       if (!container) return;
       const w = container.clientWidth || 380;
-      const h = container.clientHeight || 300;
+      const h = container.clientHeight || 320;
       camera.aspect = w / h;
+      camera.position.z = w >= 640 ? 5.6 : 6.2;
       camera.updateProjectionMatrix();
       renderer.setSize(w, h);
     };
+    handleResize();
+
     const ro = new ResizeObserver(handleResize);
     ro.observe(container);
 
@@ -197,7 +210,7 @@ export const LoveStory3D: React.FC = () => {
       textures.forEach((t) => t.dispose());
       renderer.dispose();
     };
-  }, [milestones]);
+  }, [chapters]);
 
   const handlePointerDown = (e: React.PointerEvent) => {
     isDraggingRef.current = true;
@@ -206,38 +219,46 @@ export const LoveStory3D: React.FC = () => {
 
   const handlePointerMove = (e: React.PointerEvent) => {
     if (!isDraggingRef.current) return;
-    const dx = (e.clientX - lastPointerRef.current.x) / 160;
-    const dy = (e.clientY - lastPointerRef.current.y) / 160;
+    const dx = (e.clientX - lastPointerRef.current.x) / 140;
+    const dy = (e.clientY - lastPointerRef.current.y) / 140;
     lastPointerRef.current = { x: e.clientX, y: e.clientY };
     dragOffsetRef.current = {
-      x: Math.max(-1, Math.min(1, dragOffsetRef.current.x - dx)),
+      x: Math.max(-1.2, Math.min(1.2, dragOffsetRef.current.x + dx)),
       y: Math.max(-0.8, Math.min(0.8, dragOffsetRef.current.y + dy)),
     };
   };
 
   const handlePointerUp = () => {
+    if (isDraggingRef.current) {
+      if (dragOffsetRef.current.x > 0.35) {
+        setActiveIndex((prev) => (prev - 1 + chapters.length) % chapters.length);
+      } else if (dragOffsetRef.current.x < -0.35) {
+        setActiveIndex((prev) => (prev + 1) % chapters.length);
+      }
+    }
     isDraggingRef.current = false;
     dragOffsetRef.current = { x: 0, y: 0 };
   };
 
-  const current = milestones[activeIndex];
+  const current = chapters[activeIndex];
 
   return (
-    <section className="py-10 px-4 bg-[#1B090D] text-[#FAF6F2]">
+    <section id="story-3d" className="py-10 px-4 bg-[#1B090D] text-[#FAF6F2]">
       <div className="text-center mb-5">
         <span className="inline-flex items-center gap-1.5 text-[10px] tracking-[0.28em] uppercase text-[#E5D1B0]">
           <Sparkles className="w-3.5 h-3.5" />
-          3D Interactive Journey
+          3D Interactive Gallery
         </span>
         <h2 className="font-editorial text-3xl sm:text-4xl text-[#FAF6F2] mt-1">
-          10 Years Love Story
+          Our Love Chapters
         </h2>
-        <p className="text-[11px] text-[#F5B7B7]/80 mt-1">
-          Chạm &amp; kéo để xoay không gian 3D hoặc chọn từng cột mốc
+        <p className="text-[11px] text-[#F5B7B7]/80 mt-1 inline-flex items-center gap-1.5">
+          <Compass className="w-3.5 h-3.5 text-[#E5D1B0]" />
+          <span>Kéo sang trái/phải để xoay vòng 3D hoặc chọn từng chương</span>
         </p>
       </div>
 
-      {/* Three.js Canvas */}
+      {/* Three.js Orbital Canvas */}
       <div
         ref={containerRef}
         onPointerDown={handlePointerDown}
@@ -247,36 +268,36 @@ export const LoveStory3D: React.FC = () => {
         className="w-full h-[290px] sm:h-[320px] rounded-2xl overflow-hidden border border-[#C8A97E]/30 cursor-grab active:cursor-grabbing touch-none shadow-inner"
       />
 
-      {/* Year Selector Pills */}
+      {/* Chapter Selector Pills */}
       <div className="flex items-center justify-center gap-1.5 mt-4 flex-wrap">
-        {milestones.map((m, idx) => (
+        {chapters.map((chapter, idx) => (
           <button
-            key={m.year}
+            key={chapter.tag}
             onClick={() => setActiveIndex(idx)}
-            className={`px-3 py-1 rounded-full text-xs font-semibold tracking-wider transition-all ${
+            className={`px-3 py-1 rounded-full text-[11px] font-semibold tracking-wider transition-all ${
               idx === activeIndex
                 ? 'bg-[#C8A97E] text-[#1B090D] shadow-md scale-105'
                 : 'bg-white/10 text-[#FAF6F2]/75 hover:bg-white/20'
             }`}
           >
-            {m.year}
+            {chapter.tag}
           </button>
         ))}
       </div>
 
-      {/* Active Milestone Caption Card */}
+      {/* Active Chapter Caption Card */}
       <div className="mt-4 bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl p-4 flex items-center justify-between gap-3">
         <button
-          onClick={() => setActiveIndex((prev) => (prev - 1 + milestones.length) % milestones.length)}
+          onClick={() => setActiveIndex((prev) => (prev - 1 + chapters.length) % chapters.length)}
           className="p-2 rounded-full bg-white/10 hover:bg-white/20 shrink-0"
-          aria-label="Cột mốc trước"
+          aria-label="Chương trước"
         >
           <ChevronLeft className="w-4 h-4" />
         </button>
 
         <div className="text-center min-w-0">
           <p className="text-[10px] tracking-[0.22em] uppercase text-[#E5D1B0]">
-            {current.year} · {current.subtitle}
+            {current.tag} · {current.subtitle}
           </p>
           <h3 className="font-editorial text-xl text-white font-semibold mt-0.5">
             {current.title}
@@ -285,9 +306,9 @@ export const LoveStory3D: React.FC = () => {
         </div>
 
         <button
-          onClick={() => setActiveIndex((prev) => (prev + 1) % milestones.length)}
+          onClick={() => setActiveIndex((prev) => (prev + 1) % chapters.length)}
           className="p-2 rounded-full bg-white/10 hover:bg-white/20 shrink-0"
-          aria-label="Cột mốc tiếp"
+          aria-label="Chương tiếp theo"
         >
           <ChevronRight className="w-4 h-4" />
         </button>

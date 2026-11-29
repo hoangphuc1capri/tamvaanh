@@ -91,3 +91,14 @@ export async function likeWish(id: string): Promise<void> {
     // Updated locally
   }
 }
+
+export async function deleteWish(id: string): Promise<void> {
+  const localWishes = getStoredWishes().filter((w) => w.id !== id);
+  saveStoredWishes(localWishes);
+
+  try {
+    await fetch(`/api/wishes?id=${encodeURIComponent(id)}`, { method: 'DELETE' });
+  } catch {
+    // Deleted locally
+  }
+}

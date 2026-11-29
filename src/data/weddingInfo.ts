@@ -1,4 +1,4 @@
-import { GalleryPhoto, Milestone3D } from '../types';
+import { GalleryPhoto, LoveChapter3D } from '../types';
 
 export const weddingData = {
   monogram: 'T & A',
@@ -39,43 +39,43 @@ export const weddingData = {
     { time: '13:00', title: 'ÂM NHẠC', icon: 'disco' as const },
   ],
 
-  milestones10Years: [
+  loveChapters: [
     {
-      year: '2016',
-      title: 'Khởi Đầu Thanh Xuân',
-      subtitle: 'Năm đầu tiên bên nhau',
-      description: 'Những ngày đầu ngây ngô của tuổi trẻ, từ ánh nhìn đầu tiên đến những buổi hẹn hò giản dị.',
+      tag: 'Chapter I',
+      title: 'Ánh Nhìn Đầu Tiên',
+      subtitle: 'Gặp Gỡ & Rung Động',
+      description: 'Mọi câu chuyện đẹp đều bắt đầu từ một khoảnh khắc tình cờ, khi hai tâm hồn tìm thấy sự đồng điệu.',
       image: '/photos/VHH_5910.jpg',
     },
     {
-      year: '2019',
-      title: 'Cùng Nhau Trưởng Thành',
-      subtitle: 'Chia sẻ mọi vui buồn',
-      description: 'Đồng hành qua những cột mốc học tập, công việc và trở thành điểm tựa vững chắc của nhau.',
+      tag: 'Chapter II',
+      title: 'Những Ngày Bình Yên',
+      subtitle: 'Đồng Hành & Sẻ Chia',
+      description: 'Cùng nhau đi qua những buổi chiều lộng gió, những nụ cười giản dị và sự ấm áp mỗi khi ở cạnh bên.',
       image: '/photos/VHH_6308.jpg',
     },
     {
-      year: '2022',
-      title: 'Vượt Qua Thử Thách',
-      subtitle: 'Kiên định & thấu hiểu',
-      description: 'Cùng nhau đi qua những thăng trầm, để nhận ra chỉ cần nắm tay nhau thì mọi chặng đường đều bình yên.',
+      tag: 'Chapter III',
+      title: 'Vũ Điệu Tình Yêu',
+      subtitle: 'Tin Tưởng & Thấu Hiểu',
+      description: 'Chỉ cần nắm chặt tay nhau, mọi chặng đường phía trước đều trở nên nhẹ nhàng và rực rỡ hơn bao giờ hết.',
       image: '/photos/VHH_6482.jpg',
     },
     {
-      year: '2024',
+      tag: 'Chapter IV',
       title: 'Lời Hứa Trăm Năm',
-      subtitle: 'Chuẩn bị cho mái ấm nhỏ',
-      description: 'Ươm mầm ước mơ về một tổ ấm chung, nơi mọi câu chuyện đều có hai người cùng viết tiếp.',
+      subtitle: 'Xây Đắp Tổ Ấm Nhỏ',
+      description: 'Từ hôm nay, mọi ước mơ đều có tên của hai người — cùng vun vén một mái ấm trọn vẹn yêu thương.',
       image: '/photos/VHH_6702.jpg',
     },
     {
-      year: '2026',
-      title: 'Vợ & Chồng',
-      subtitle: '17 · 12 · 2026 — Chương Mới',
-      description: '10 Years Love Story chính thức bước sang chương hạnh phúc mới — hành trình trăm năm bên nhau.',
+      tag: '17 · 12 · 2026',
+      title: 'Chính Thức Chung Đôi',
+      subtitle: 'Vợ & Chồng — Chương Mới',
+      description: 'Khoảnh khắc thiêng liêng nhất khi hai trái tim cùng nói lời đồng ý trước sự chứng kiến của gia đình và bạn bè.',
       image: '/photos/VHH_6165.jpg',
     },
-  ] as Milestone3D[],
+  ] as LoveChapter3D[],
 
   dressCode: {
     title: 'Dresscode',

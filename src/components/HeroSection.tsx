@@ -53,7 +53,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
         </div>
       </div>
 
-      {/* 2. Monogram & Personalized 10-Year Love Story Letter */}
+      {/* 2. Monogram & Personalized Invitation Letter */}
       <div className="px-6 pt-10 pb-8 text-center">
         {/* Overlapping Editorial Monogram */}
         <div className="relative inline-flex items-center justify-center mb-5 select-none">
@@ -63,7 +63,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
         </div>
 
         <p className="text-[11px] uppercase tracking-[0.28em] text-[#7B111E] font-semibold mb-4">
-          10 Years Love Story · 2016 – 2026
+          {weddingData.couple.groom.shortName} &amp; {weddingData.couple.bride.shortName} · Wedding Letter
         </p>
 
         {/* Personalized Letter */}
@@ -75,7 +75,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
             Người ta thường nói 10 năm là một cột mốc dài, nhưng với chúng mình, 10 năm lại trôi qua thật nhanh vì luôn có nhau đồng hành. Chúng mình đã cùng nhau đi qua những năm tháng tuổi trẻ, cùng trưởng thành, cùng chia sẻ mọi vui buồn.
           </p>
           <p>
-            Sắp tới đây, hành trình <strong>10 Years Love Story</strong> sẽ chính thức bước sang một chương mới hạnh phúc hơn – chương của <strong>“Vợ và Chồng”</strong>. Chúng mình tin rằng, đám cưới này không phải là cái kết, mà là điểm khởi đầu cho một hành trình trăm năm hạnh phúc phía trước.
+            Sắp tới đây, câu chuyện của chúng mình sẽ chính thức bước sang một chương mới hạnh phúc hơn – chương của <strong>“Vợ và Chồng”</strong>. Chúng mình tin rằng, đám cưới này không phải là cái kết, mà là điểm khởi đầu cho một hành trình trăm năm hạnh phúc phía trước.
           </p>
           <p>
             Sự hiện diện và những lời chúc phúc của{' '}

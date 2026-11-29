@@ -24,8 +24,8 @@ export interface Wish {
   side?: WeddingSide;
 }
 
-export interface Milestone3D {
-  year: string;
+export interface LoveChapter3D {
+  tag: string;
   title: string;
   subtitle: string;
   description: string;

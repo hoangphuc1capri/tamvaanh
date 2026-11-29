@@ -46,7 +46,7 @@ function neonApiPlugin() {
         if (req.method === 'GET' && url.pathname === '/api/guests') {
           try {
             const rows = await sql`
-              SELECT id, name, salutation, side, guest_group as "group", phone, note, slug, created_at as "createdAt"
+              SELECT id, name, salutation, COALESCE(pronoun, 'bạn') as pronoun, side, guest_group as "group", phone, note, slug, created_at as "createdAt"
               FROM guests
               ORDER BY created_at DESC;
             `;
@@ -60,11 +60,12 @@ function neonApiPlugin() {
           try {
             const b = await getBody();
             await sql`
-              INSERT INTO guests (id, name, salutation, side, guest_group, phone, note, slug, created_at)
-              VALUES (${b.id}, ${b.name}, ${b.salutation}, ${b.side}, ${b.group || 'Họ hàng'}, ${b.phone || null}, ${b.note || null}, ${b.slug}, ${b.createdAt || Date.now()})
+              INSERT INTO guests (id, name, salutation, pronoun, side, guest_group, phone, note, slug, created_at)
+              VALUES (${b.id}, ${b.name}, ${b.salutation}, ${b.pronoun || 'bạn'}, ${b.side || null}, ${b.group || 'Bạn bè'}, ${b.phone || null}, ${b.note || null}, ${b.slug}, ${b.createdAt || Date.now()})
               ON CONFLICT (id) DO UPDATE SET
                 name = EXCLUDED.name,
                 salutation = EXCLUDED.salutation,
+                pronoun = EXCLUDED.pronoun,
                 side = EXCLUDED.side,
                 guest_group = EXCLUDED.guest_group,
                 phone = EXCLUDED.phone,
@@ -90,7 +91,7 @@ function neonApiPlugin() {
         if (req.method === 'GET' && url.pathname === '/api/wishes') {
           try {
             const rows = await sql`
-              SELECT id, guest_name as "guestName", content, likes, side, created_at as "createdAt"
+              SELECT id, guest_name as "guestName", content, COALESCE(attendance, 'attending') as attendance, companion, likes, side, created_at as "createdAt"
               FROM wishes
               ORDER BY created_at DESC;
             `;
@@ -108,11 +109,21 @@ function neonApiPlugin() {
               return sendJson({ success: true });
             }
             await sql`
-              INSERT INTO wishes (id, guest_name, content, likes, side, created_at)
-              VALUES (${b.id}, ${b.guestName}, ${b.content}, ${b.likes || 1}, ${b.side || null}, ${b.createdAt || Date.now()})
+              INSERT INTO wishes (id, guest_name, content, attendance, companion, likes, side, created_at)
+              VALUES (${b.id}, ${b.guestName}, ${b.content}, ${b.attendance || 'attending'}, ${b.companion || null}, ${b.likes || 1}, ${b.side || null}, ${b.createdAt || Date.now()})
               ON CONFLICT (id) DO NOTHING;
             `;
             return sendJson({ success: true, wish: b });
+          } catch (err: any) {
+            return sendJson({ error: err.message }, 500);
+          }
+        }
+
+        if (req.method === 'DELETE' && url.pathname.startsWith('/api/wishes')) {
+          try {
+            const id = url.searchParams.get('id') || url.pathname.split('/').pop();
+            await sql`DELETE FROM wishes WHERE id = ${id};`;
+            return sendJson({ success: true, id });
           } catch (err: any) {
             return sendJson({ error: err.message }, 500);
           }

@@ -53,7 +53,8 @@ export const GuestModal: React.FC<GuestModalProps> = ({ guest, onSave, onClose }
     e.preventDefault();
     if (!name.trim()) return;
 
-    const finalSlug = slug.trim() || generateSlug(name);
+    const autoSlug = generateSlug(name) || `khach-${Date.now().toString().slice(-5)}`;
+    const finalSlug = guest ? (slug.trim() || autoSlug) : autoSlug;
 
     const savedGuest: Guest = {
       id: guest ? guest.id : `g-${Date.now()}`,
@@ -166,7 +167,7 @@ export const GuestModal: React.FC<GuestModalProps> = ({ guest, onSave, onClose }
             </p>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 items-end">
             <div>
               <label className="block text-xs font-semibold text-gray-600 mb-1">Nhóm khách</label>
               <select
@@ -184,15 +185,11 @@ export const GuestModal: React.FC<GuestModalProps> = ({ guest, onSave, onClose }
 
             <div>
               <label className="block text-xs font-semibold text-gray-600 mb-1">
-                Đường dẫn (Slug)
+                Link thiệp tự động
               </label>
-              <input
-                type="text"
-                value={slug}
-                onChange={(e) => setSlug(e.target.value)}
-                placeholder="chi-lan"
-                className="w-full px-3 py-2.5 rounded-xl border border-gray-200 text-sm font-mono bg-[#FAF6F2]"
-              />
+              <div className="w-full px-3 py-2.5 rounded-xl border border-[#E6DCD8] text-xs font-mono text-[#7B111E] bg-[#FAF6F2]/70 truncate">
+                /?to={slug || 'ten-khach-moi'}
+              </div>
             </div>
           </div>
 
