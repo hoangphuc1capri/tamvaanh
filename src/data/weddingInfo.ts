@@ -27,16 +27,50 @@ export const weddingData = {
     lunarDate: '(Tức ngày 09 tháng 11 năm Bính Ngọ)',
     fullDateStr: '11:00, Thứ Năm · 17 Tháng 12, 2026',
     timestamp: '2026-12-17T11:00:00+07:00',
-    venueName: 'TRUNG TÂM TIỆC CƯỚI',
-    address: 'Cập nhật địa chỉ địa điểm tổ chức tại src/data/weddingInfo.ts',
-    googleMapsUrl: 'https://maps.google.com',
+    venueName: 'TƯ GIA',
+    address: 'Thôn 16, Hòa Ninh, Lâm Đồng',
+    googleMapsUrl: 'https://www.google.com/maps/search/?api=1&query=Th%C3%B4n+16%2C+H%C3%B2a+Ninh%2C+L%C3%A2m+%C4%90%E1%BB%93ng',
   },
 
-  timeline: [
-    { time: '10:30', title: 'ĐÓN KHÁCH', icon: 'bouquet' as const },
-    { time: '11:15', title: 'LỄ THÀNH HÔN', icon: 'rings' as const },
-    { time: '11:45', title: 'KHAI TIỆC', icon: 'cutlery' as const },
-    { time: '13:00', title: 'ÂM NHẠC', icon: 'disco' as const },
+  schedule: [
+    {
+      dayLabel: 'Ngày 16 · 12 · 2026',
+      dayOfWeek: 'Thứ Tư',
+      isMainDay: false,
+      events: [
+        {
+          time: '17:00',
+          title: 'Tiệc Trà',
+          subtitle: 'Gặp gỡ thân mật & hàn huyên',
+          icon: 'tea' as const,
+        },
+        {
+          time: '18:00',
+          title: 'Âm Nhạc',
+          subtitle: 'Giai điệu acoustic ấm cúng',
+          icon: 'music' as const,
+        },
+      ],
+    },
+    {
+      dayLabel: 'Ngày 17 · 12 · 2026',
+      dayOfWeek: 'Thứ Năm · Ngày Chung Đôi',
+      isMainDay: true,
+      events: [
+        {
+          time: '09:00',
+          title: 'Lễ Gia Tiên',
+          subtitle: 'Nghi thức gia tiên trang trọng',
+          icon: 'rings' as const,
+        },
+        {
+          time: '11:00',
+          title: 'Tiệc Chính',
+          subtitle: 'Khai tiệc mừng ngày hạnh phúc',
+          icon: 'feast' as const,
+        },
+      ],
+    },
   ],
 
   loveChapters: [
