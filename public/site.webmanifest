@@ -1,0 +1,17 @@
+{
+  "name": "Thiệp Cưới | Minh Tâm & Vân Anh",
+  "short_name": "T & A Wedding",
+  "description": "Trân trọng kính mời quý khách tham dự lễ thành hôn của Minh Tâm & Vân Anh — 17.12.2026",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#FAF6F2",
+  "theme_color": "#7B111E",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

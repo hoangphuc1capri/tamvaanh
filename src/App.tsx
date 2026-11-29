@@ -90,6 +90,16 @@ export const App: React.FC = () => {
     }
   }, []);
 
+  useEffect(() => {
+    if (isAdminView) {
+      document.title = 'Quản Trị Thiệp Cưới | Minh Tâm & Vân Anh';
+    } else if (currentGuest?.name) {
+      document.title = `Thiệp Cưới gửi ${currentGuest.salutation || 'Gửi'} ${currentGuest.name} | Minh Tâm & Vân Anh — 17.12.2026`;
+    } else {
+      document.title = 'Thiệp Cưới | Minh Tâm & Vân Anh — 17.12.2026';
+    }
+  }, [currentGuest, isAdminView]);
+
   const handleOpenEnvelope = () => {
     setIsEnvelopeOpen(true);
     setAutoPlayMusic(true);
