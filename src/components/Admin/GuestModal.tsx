@@ -1,0 +1,246 @@
+import React, { useState, useEffect } from 'react';
+import { Guest } from '../../types';
+import { generateSlug } from '../../utils/storage';
+import { X, Check } from 'lucide-react';
+
+interface GuestModalProps {
+  guest?: Guest | null;
+  onSave: (guest: Guest) => void;
+  onClose: () => void;
+}
+
+const PRONOUN_OPTIONS = ['bạn', 'anh', 'chị', 'em', 'anh/chị', 'cô', 'chú', 'bác', 'hai bạn'];
+const SALUTATION_OPTIONS = ['Gửi', 'Thân gửi', 'Kính gửi', 'Thân mời', 'Trân trọng kính mời'];
+const GROUP_OPTIONS = ['Bạn bè', 'Đồng nghiệp', 'Họ hàng', 'Khách quý'];
+
+export const GuestModal: React.FC<GuestModalProps> = ({ guest, onSave, onClose }) => {
+  const [name, setName] = useState('');
+  const [salutation, setSalutation] = useState('Gửi');
+  const [pronoun, setPronoun] = useState('bạn');
+  const [group, setGroup] = useState('Bạn bè');
+  const [phone, setPhone] = useState('');
+  const [note, setNote] = useState('');
+  const [slug, setSlug] = useState('');
+
+  useEffect(() => {
+    if (guest) {
+      setName(guest.name);
+      setSalutation(guest.salutation || 'Gửi');
+      setPronoun(guest.pronoun || 'bạn');
+      setGroup(guest.group || 'Bạn bè');
+      setPhone(guest.phone || '');
+      setNote(guest.note || '');
+      setSlug(guest.slug);
+    } else {
+      setName('');
+      setSalutation('Gửi');
+      setPronoun('bạn');
+      setGroup('Bạn bè');
+      setPhone('');
+      setNote('');
+      setSlug('');
+    }
+  }, [guest]);
+
+  const handleNameChange = (val: string) => {
+    setName(val);
+    if (!guest) {
+      setSlug(generateSlug(val));
+    }
+  };
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!name.trim()) return;
+
+    const finalSlug = slug.trim() || generateSlug(name);
+
+    const savedGuest: Guest = {
+      id: guest ? guest.id : `g-${Date.now()}`,
+      name: name.trim(),
+      salutation: salutation.trim() || 'Gửi',
+      pronoun: pronoun.trim() || 'bạn',
+      group,
+      phone: phone.trim() || undefined,
+      note: note.trim() || undefined,
+      slug: finalSlug,
+      createdAt: guest ? guest.createdAt : Date.now(),
+    };
+
+    onSave(savedGuest);
+  };
+
+  return (
+    <div
+      className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm p-4"
+      onClick={onClose}
+    >
+      <div
+        className="bg-white rounded-3xl shadow-2xl border border-[#E6DCD8] max-w-lg w-full p-6 sm:p-8 max-h-[90vh] overflow-y-auto"
+        onClick={(e) => e.stopPropagation()}
+      >
+        <div className="flex items-center justify-between pb-4 border-b border-[#E6DCD8]">
+          <h3 className="font-editorial text-2xl text-[#7B111E] font-semibold">
+            {guest ? 'Chỉnh Sửa Khách Mời' : 'Thêm Khách Mời Mới'}
+          </h3>
+          <button
+            onClick={onClose}
+            className="p-2 rounded-full hover:bg-gray-100 text-gray-500"
+            aria-label="Đóng"
+          >
+            <X className="w-5 h-5" />
+          </button>
+        </div>
+
+        <form onSubmit={handleSubmit} className="mt-5 space-y-4">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div>
+              <label className="block text-xs font-semibold text-gray-600 mb-1">Lời chào</label>
+              <select
+                value={salutation}
+                onChange={(e) => setSalutation(e.target.value)}
+                className="w-full px-3 py-2.5 rounded-xl border border-gray-200 text-sm bg-[#FAF6F2]"
+              >
+                {SALUTATION_OPTIONS.map((s) => (
+                  <option key={s} value={s}>
+                    {s}
+                  </option>
+                ))}
+              </select>
+            </div>
+
+            <div className="sm:col-span-2">
+              <label className="block text-xs font-semibold text-gray-600 mb-1">
+                Tên khách mời *
+              </label>
+              <input
+                type="text"
+                required
+                value={name}
+                onChange={(e) => handleNameChange(e.target.value)}
+                placeholder="VD: Chị Lan, Minh Tuấn, Gia đình Anh Hùng..."
+                className="w-full px-3.5 py-2.5 rounded-xl border border-gray-200 text-sm bg-[#FAF6F2] focus:outline-none focus:border-[#7B111E]"
+              />
+            </div>
+          </div>
+
+          {/* Dynamic Pronoun Selector */}
+          <div>
+            <label className="block text-xs font-semibold text-gray-600 mb-1.5">
+              Cách xưng hô trong lời mời (thay thế chữ in đậm) *
+            </label>
+            <div className="flex flex-wrap gap-1.5 mb-2">
+              {PRONOUN_OPTIONS.map((p) => (
+                <button
+                  key={p}
+                  type="button"
+                  onClick={() => setPronoun(p)}
+                  className={`px-3 py-1 rounded-full text-xs border transition-colors ${
+                    pronoun === p
+                      ? 'bg-[#7B111E] text-white border-[#7B111E]'
+                      : 'bg-[#FAF6F2] text-gray-700 border-gray-200 hover:border-[#7B111E]'
+                  }`}
+                >
+                  {p}
+                </button>
+              ))}
+            </div>
+            <input
+              type="text"
+              value={pronoun}
+              onChange={(e) => setPronoun(e.target.value)}
+              placeholder="Hoặc tự nhập cách xưng hô (VD: hai bác, em Vy...)"
+              className="w-full px-3.5 py-2 rounded-xl border border-gray-200 text-sm bg-white focus:outline-none focus:border-[#7B111E]"
+            />
+          </div>
+
+          {/* Live Preview */}
+          <div className="p-3.5 rounded-2xl bg-[#FAF6F2] border border-[#E6DCD8] text-xs text-[#3D2E2E] leading-relaxed">
+            <p className="font-semibold text-[#7B111E] mb-1">Xem trước lời mời:</p>
+            <p>
+              “{salutation} <strong>{name || 'Tên khách'}</strong>, ... Sự hiện diện và những lời
+              chúc phúc của <strong className="text-[#7B111E]">{pronoun || 'bạn'}</strong> chính là
+              mảnh ghép hoàn hảo nhất... Hẹn gặp{' '}
+              <strong className="text-[#7B111E]">{pronoun || 'bạn'}</strong> trong ngày đặc biệt nhất
+              của hai đứa nhé!”
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label className="block text-xs font-semibold text-gray-600 mb-1">Nhóm khách</label>
+              <select
+                value={group}
+                onChange={(e) => setGroup(e.target.value)}
+                className="w-full px-3 py-2.5 rounded-xl border border-gray-200 text-sm bg-[#FAF6F2]"
+              >
+                {GROUP_OPTIONS.map((g) => (
+                  <option key={g} value={g}>
+                    {g}
+                  </option>
+                ))}
+              </select>
+            </div>
+
+            <div>
+              <label className="block text-xs font-semibold text-gray-600 mb-1">
+                Đường dẫn (Slug)
+              </label>
+              <input
+                type="text"
+                value={slug}
+                onChange={(e) => setSlug(e.target.value)}
+                placeholder="chi-lan"
+                className="w-full px-3 py-2.5 rounded-xl border border-gray-200 text-sm font-mono bg-[#FAF6F2]"
+              />
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label className="block text-xs font-semibold text-gray-600 mb-1">
+                Số điện thoại (tùy chọn)
+              </label>
+              <input
+                type="tel"
+                value={phone}
+                onChange={(e) => setPhone(e.target.value)}
+                placeholder="09..."
+                className="w-full px-3 py-2.5 rounded-xl border border-gray-200 text-sm bg-[#FAF6F2]"
+              />
+            </div>
+            <div>
+              <label className="block text-xs font-semibold text-gray-600 mb-1">
+                Ghi chú (tùy chọn)
+              </label>
+              <input
+                type="text"
+                value={note}
+                onChange={(e) => setNote(e.target.value)}
+                placeholder="VD: Bàn số 3..."
+                className="w-full px-3 py-2.5 rounded-xl border border-gray-200 text-sm bg-[#FAF6F2]"
+              />
+            </div>
+          </div>
+
+          <div className="pt-3 flex items-center justify-end gap-2">
+            <button
+              type="button"
+              onClick={onClose}
+              className="px-5 py-2.5 rounded-full border border-gray-200 text-xs font-semibold text-gray-600 hover:bg-gray-50"
+            >
+              Hủy
+            </button>
+            <button
+              type="submit"
+              className="px-6 py-2.5 rounded-full bg-[#7B111E] hover:bg-[#5E0C16] text-white text-xs font-semibold flex items-center gap-1.5 shadow-md"
+            >
+              <Check className="w-4 h-4" />
+              <span>Lưu Khách Mời</span>
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  );
+};

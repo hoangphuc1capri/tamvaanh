@@ -1,0 +1,17 @@
+{
+  "rewrites": [
+    {
+      "source": "/api/guests/:id",
+      "destination": "/api/guests?id=:id"
+    },
+    {
+      "source": "/api/:match*",
+      "destination": "/api/:match*"
+    },
+    {
+      "source": "/(.*)",
+      "destination": "/index.html"
+    }
+  ]
+}
+
