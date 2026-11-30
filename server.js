@@ -184,6 +184,22 @@ const server = http.createServer(async (req, res) => {
         res.writeHead(500);
         res.end('Server Error');
       } else {
+        if (contentType === 'text/html' && (pathname.toLowerCase().includes('/admin') || parsedUrl.searchParams.get('admin') === 'true')) {
+          const adminTitle = 'Quản Trị Thiệp Cưới | Minh Tâm &amp; Vân Anh';
+          const adminDesc = 'Trang quản lý danh sách khách mời, tạo link thiệp mời cá nhân hóa và theo dõi lời chúc ngày cưới của Minh Tâm &amp; Vân Anh.';
+          let html = content.toString('utf-8');
+          html = html
+            .replace(/<title>[\s\S]*?<\/title>/i, `<title>${adminTitle}</title>`)
+            .replace(/<meta name="title" content="[^"]*"\s*\/?>/i, `<meta name="title" content="${adminTitle}" />`)
+            .replace(/<meta name="robots" content="[^"]*"\s*\/?>/i, `<meta name="robots" content="noindex, nofollow" />`)
+            .replace(/<meta\s+name="description"\s+content="[^"]*"\s*\/?>/i, `<meta name="description" content="${adminDesc}" />`)
+            .replace(/<meta property="og:title" content="[^"]*"\s*\/?>/i, `<meta property="og:title" content="${adminTitle}" />`)
+            .replace(/<meta\s+property="og:description"\s+content="[^"]*"\s*\/?>/i, `<meta property="og:description" content="${adminDesc}" />`)
+            .replace(/<meta name="twitter:title" content="[^"]*"\s*\/?>/i, `<meta name="twitter:title" content="${adminTitle}" />`)
+            .replace(/<meta\s+name="twitter:description"\s+content="[^"]*"\s*\/?>/i, `<meta name="twitter:description" content="${adminDesc}" />`);
+          res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' });
+          return res.end(html, 'utf-8');
+        }
         res.writeHead(200, { 'Content-Type': contentType });
         res.end(content, 'utf-8');
       }

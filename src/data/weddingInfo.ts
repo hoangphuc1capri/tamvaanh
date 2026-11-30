@@ -29,7 +29,7 @@ export const weddingData = {
     timestamp: '2026-12-17T11:00:00+07:00',
     venueName: 'TƯ GIA',
     address: 'Thôn 16, Hòa Ninh, Lâm Đồng',
-    googleMapsUrl: 'https://www.google.com/maps/search/?api=1&query=Th%C3%B4n+16%2C+H%C3%B2a+Ninh%2C+L%C3%A2m+%C4%90%E1%BB%93ng',
+    googleMapsUrl: 'https://maps.app.goo.gl/Txrkp4hYZqY3XnYj8?g_st=iz',
   },
 
   schedule: [

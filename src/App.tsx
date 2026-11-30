@@ -15,6 +15,7 @@ import { Footer } from './components/Footer';
 import { AdminDashboard } from './components/Admin/AdminDashboard';
 import { AdminLogin } from './components/Admin/AdminLogin';
 import { Mail, CalendarHeart, MapPin, Sparkles, Images, MessageSquareHeart } from 'lucide-react';
+import { applySeoMeta } from './utils/seo';
 
 function getCountdown(targetIso: string) {
   const diff = Math.max(0, new Date(targetIso).getTime() - Date.now());
@@ -92,11 +93,29 @@ export const App: React.FC = () => {
 
   useEffect(() => {
     if (isAdminView) {
-      document.title = 'Quản Trị Thiệp Cưới | Minh Tâm & Vân Anh';
+      applySeoMeta({
+        title: 'Quản Trị Thiệp Cưới | Minh Tâm & Vân Anh',
+        description:
+          'Trang quản lý danh sách khách mời, tạo link thiệp mời cá nhân hóa và theo dõi lời chúc ngày cưới của Minh Tâm & Vân Anh.',
+        robots: 'noindex, nofollow',
+        image: '/og-image.jpg',
+      });
     } else if (currentGuest?.name) {
-      document.title = `Thiệp Cưới gửi ${currentGuest.salutation || 'Gửi'} ${currentGuest.name} | Minh Tâm & Vân Anh — 17.12.2026`;
+      const guestTitle = `Thiệp Cưới ${currentGuest.salutation || 'Gửi'} ${currentGuest.name} | Minh Tâm & Vân Anh — 17.12.2026`;
+      applySeoMeta({
+        title: guestTitle,
+        description: `Trân trọng kính mời ${currentGuest.name} đến chung vui tại lễ thành hôn của Minh Tâm & Vân Anh — 11:00, Thứ Năm · 17 Tháng 12, 2026.`,
+        robots: 'index, follow',
+        image: '/og-image.jpg',
+      });
     } else {
-      document.title = 'Thiệp Cưới | Minh Tâm & Vân Anh — 17.12.2026';
+      applySeoMeta({
+        title: 'Thiệp Cưới | Minh Tâm & Vân Anh — 17.12.2026',
+        description:
+          'Trân trọng kính mời quý khách đến chung vui cùng gia đình chúng tôi tại lễ thành hôn của Minh Tâm & Vân Anh — 11:00, Thứ Năm · 17 Tháng 12, 2026.',
+        robots: 'index, follow',
+        image: '/og-image.jpg',
+      });
     }
   }, [currentGuest, isAdminView]);
 
