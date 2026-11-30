@@ -60,6 +60,17 @@ export function generateSlug(text: string): string {
     .slice(0, 50);
 }
 
+export function getCoupleSelfTerm(pronoun: string): string {
+  const normalized = (pronoun || 'bạn').trim().toLowerCase();
+  if (/^(anh|chị|chi)\b/.test(normalized)) {
+    return 'hai đứa em';
+  }
+  if (/^(cô|chú|bác|ông|bà|co|chu|bac)\b/.test(normalized)) {
+    return 'hai đứa cháu';
+  }
+  return 'hai đứa mình';
+}
+
 export function generateInviteUrl(guest: Guest): string {
   const origin = window.location.origin;
   const p = encodeURIComponent(guest.pronoun || 'bạn');

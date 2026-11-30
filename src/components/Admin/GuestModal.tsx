@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { Guest } from '../../types';
-import { generateSlug } from '../../utils/storage';
+import { generateSlug, getCoupleSelfTerm } from '../../utils/storage';
 import { X, Check } from 'lucide-react';
 
 interface GuestModalProps {
@@ -163,7 +163,7 @@ export const GuestModal: React.FC<GuestModalProps> = ({ guest, onSave, onClose }
               chúc phúc của <strong className="text-[#7B111E]">{pronoun || 'bạn'}</strong> chính là
               mảnh ghép hoàn hảo nhất... Hẹn gặp{' '}
               <strong className="text-[#7B111E]">{pronoun || 'bạn'}</strong> trong ngày đặc biệt nhất
-              của hai đứa nhé!”
+              của {getCoupleSelfTerm(pronoun || 'bạn')} nhé!”
             </p>
           </div>
 

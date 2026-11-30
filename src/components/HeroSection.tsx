@@ -1,5 +1,6 @@
 import React from 'react';
 import { weddingData } from '../data/weddingInfo';
+import { getCoupleSelfTerm } from '../utils/storage';
 import { Heart } from 'lucide-react';
 
 interface HeroSectionProps {
@@ -90,7 +91,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
             <strong className="text-[#7B111E] font-bold underline decoration-[#7B111E]/30 underline-offset-2">
               {p}
             </strong>{' '}
-            trong ngày đặc biệt nhất của hai đứa nhé!
+            trong ngày đặc biệt nhất của {getCoupleSelfTerm(p)} nhé!
           </p>
         </div>
       </div>
