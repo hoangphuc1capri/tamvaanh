@@ -70,5 +70,5 @@ export function generateZaloMessage(guest: Guest): string {
   const inviteUrl = generateInviteUrl(guest);
   const pronoun = guest.pronoun || 'bạn';
 
-  return `💌 ${guest.salutation || 'Gửi'} ${guest.name},\n\nHành trình 10 Years Love Story của ${weddingData.couple.groom.shortName} & ${weddingData.couple.bride.shortName} sắp bước sang một chương mới hạnh phúc hơn – chương của "Vợ và Chồng".\n\n🗓 Thời gian: ${weddingData.event.fullDateStr}\n📍 Địa điểm: ${weddingData.event.venueName} — ${weddingData.event.address}\n\nThiệp mời điện tử dành riêng cho ${guest.name} tại đây:\n👉 ${inviteUrl}\n\nSự hiện diện của ${pronoun} là mảnh ghép hoàn hảo nhất cho ngày vui của chúng mình! ❤️`;
+  return `💌 ${guest.salutation || 'Gửi'} ${guest.name},\n\nHành trình 10 Years Love Story của ${weddingData.couple.groom.shortName} & ${weddingData.couple.bride.shortName} sắp bước sang một chương mới hạnh phúc hơn – chương của "Vợ và Chồng".\n\n🗓 Thời gian: ${weddingData.event.fullDateStr}\n📍 Địa điểm: ${weddingData.event.venueName} — ${weddingData.event.address}\n🗺 Bản đồ chỉ đường: ${weddingData.event.googleMapsUrl}\n\nThiệp mời điện tử dành riêng cho ${guest.name} tại đây:\n👉 ${inviteUrl}\n\nSự hiện diện của ${pronoun} là mảnh ghép hoàn hảo nhất cho ngày vui của chúng mình! ❤️`;
 }
