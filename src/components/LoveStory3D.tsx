@@ -199,12 +199,58 @@ export const LoveStory3D: React.FC = () => {
     };
     handleResize();
 
+    // Native non-passive touch events to prevent browser back-navigation gesture
+    const handleNativeTouchStart = (e: TouchEvent) => {
+      if (e.touches.length > 0) {
+        const touch = e.touches[0];
+        isDraggingRef.current = true;
+        lastPointerRef.current = { x: touch.clientX, y: touch.clientY };
+      }
+    };
+
+    const handleNativeTouchMove = (e: TouchEvent) => {
+      if (!isDraggingRef.current || e.touches.length === 0) return;
+      // Prevent browser edge-swipe back navigation in iOS Safari & In-App WebViews (Zalo/Messenger)
+      if (e.cancelable) {
+        e.preventDefault();
+      }
+      const touch = e.touches[0];
+      const dx = (touch.clientX - lastPointerRef.current.x) / 140;
+      const dy = (touch.clientY - lastPointerRef.current.y) / 140;
+      lastPointerRef.current = { x: touch.clientX, y: touch.clientY };
+      dragOffsetRef.current = {
+        x: Math.max(-1.2, Math.min(1.2, dragOffsetRef.current.x + dx)),
+        y: Math.max(-0.8, Math.min(0.8, dragOffsetRef.current.y + dy)),
+      };
+    };
+
+    const handleNativeTouchEnd = () => {
+      if (isDraggingRef.current) {
+        if (dragOffsetRef.current.x > 0.3) {
+          setActiveIndex((prev) => (prev - 1 + chapters.length) % chapters.length);
+        } else if (dragOffsetRef.current.x < -0.3) {
+          setActiveIndex((prev) => (prev + 1) % chapters.length);
+        }
+      }
+      isDraggingRef.current = false;
+      dragOffsetRef.current = { x: 0, y: 0 };
+    };
+
+    container.addEventListener('touchstart', handleNativeTouchStart, { passive: true });
+    container.addEventListener('touchmove', handleNativeTouchMove, { passive: false });
+    container.addEventListener('touchend', handleNativeTouchEnd, { passive: true });
+    container.addEventListener('touchcancel', handleNativeTouchEnd, { passive: true });
+
     const ro = new ResizeObserver(handleResize);
     ro.observe(container);
 
     return () => {
       cancelAnimationFrame(rafId);
       ro.disconnect();
+      container.removeEventListener('touchstart', handleNativeTouchStart);
+      container.removeEventListener('touchmove', handleNativeTouchMove);
+      container.removeEventListener('touchend', handleNativeTouchEnd);
+      container.removeEventListener('touchcancel', handleNativeTouchEnd);
       geometriesToDispose.forEach((g) => g.dispose());
       materialsToDispose.forEach((m) => m.dispose());
       textures.forEach((t) => t.dispose());
@@ -212,13 +258,15 @@ export const LoveStory3D: React.FC = () => {
     };
   }, [chapters]);
 
+  // Pointer events for desktop mouse dragging
   const handlePointerDown = (e: React.PointerEvent) => {
+    if (e.pointerType === 'touch') return; // Handled by native touch listeners
     isDraggingRef.current = true;
     lastPointerRef.current = { x: e.clientX, y: e.clientY };
   };
 
   const handlePointerMove = (e: React.PointerEvent) => {
-    if (!isDraggingRef.current) return;
+    if (e.pointerType === 'touch' || !isDraggingRef.current) return;
     const dx = (e.clientX - lastPointerRef.current.x) / 140;
     const dy = (e.clientY - lastPointerRef.current.y) / 140;
     lastPointerRef.current = { x: e.clientX, y: e.clientY };
@@ -228,11 +276,12 @@ export const LoveStory3D: React.FC = () => {
     };
   };
 
-  const handlePointerUp = () => {
+  const handlePointerUp = (e: React.PointerEvent) => {
+    if (e.pointerType === 'touch') return;
     if (isDraggingRef.current) {
-      if (dragOffsetRef.current.x > 0.35) {
+      if (dragOffsetRef.current.x > 0.3) {
         setActiveIndex((prev) => (prev - 1 + chapters.length) % chapters.length);
-      } else if (dragOffsetRef.current.x < -0.35) {
+      } else if (dragOffsetRef.current.x < -0.3) {
         setActiveIndex((prev) => (prev + 1) % chapters.length);
       }
     }
@@ -254,19 +303,47 @@ export const LoveStory3D: React.FC = () => {
         </h2>
         <p className="text-[11px] text-[#F5B7B7]/80 mt-1 inline-flex items-center gap-1.5">
           <Compass className="w-3.5 h-3.5 text-[#E5D1B0]" />
-          <span>Kéo sang trái/phải để xoay vòng 3D hoặc chọn từng chương</span>
+          <span>Chạm nút mũi tên hoặc chọn từng chương để chuyển ảnh</span>
         </p>
       </div>
 
-      {/* Three.js Orbital Canvas */}
-      <div
-        ref={containerRef}
-        onPointerDown={handlePointerDown}
-        onPointerMove={handlePointerMove}
-        onPointerUp={handlePointerUp}
-        onPointerLeave={handlePointerUp}
-        className="w-full h-[290px] sm:h-[320px] rounded-2xl overflow-hidden border border-[#C8A97E]/30 cursor-grab active:cursor-grabbing touch-none shadow-inner"
-      />
+      {/* Three.js Orbital Canvas with Direct Touch-Safe Controls */}
+      <div className="relative w-full rounded-2xl overflow-hidden border border-[#C8A97E]/30 shadow-inner">
+        {/* Canvas */}
+        <div
+          ref={containerRef}
+          onPointerDown={handlePointerDown}
+          onPointerMove={handlePointerMove}
+          onPointerUp={handlePointerUp}
+          onPointerLeave={handlePointerUp}
+          className="w-full h-[290px] sm:h-[320px] cursor-grab active:cursor-grabbing select-none"
+          style={{ overscrollBehaviorX: 'none', touchAction: 'pan-y' }}
+        />
+
+        {/* Floating Tap Buttons for safe one-touch navigation (prevents edge-swipe exit) */}
+        <button
+          type="button"
+          onClick={() => setActiveIndex((prev) => (prev - 1 + chapters.length) % chapters.length)}
+          className="absolute left-2.5 top-1/2 -translate-y-1/2 z-10 w-9 h-9 rounded-full bg-black/45 backdrop-blur-md border border-white/20 text-[#FAF6F2] hover:bg-[#7B111E] hover:border-[#C8A97E] active:scale-95 flex items-center justify-center transition-all shadow-md"
+          aria-label="Xem chương trước"
+        >
+          <ChevronLeft className="w-5 h-5" />
+        </button>
+
+        <button
+          type="button"
+          onClick={() => setActiveIndex((prev) => (prev + 1) % chapters.length)}
+          className="absolute right-2.5 top-1/2 -translate-y-1/2 z-10 w-9 h-9 rounded-full bg-black/45 backdrop-blur-md border border-white/20 text-[#FAF6F2] hover:bg-[#7B111E] hover:border-[#C8A97E] active:scale-95 flex items-center justify-center transition-all shadow-md"
+          aria-label="Xem chương tiếp theo"
+        >
+          <ChevronRight className="w-5 h-5" />
+        </button>
+
+        {/* Chapter counter badge */}
+        <div className="absolute top-2.5 right-2.5 px-2.5 py-0.5 rounded-full bg-black/40 backdrop-blur-md border border-white/15 text-[10px] font-mono text-[#E5D1B0] pointer-events-none select-none">
+          {activeIndex + 1} / {chapters.length}
+        </div>
+      </div>
 
       {/* Chapter Selector Pills */}
       <div className="flex items-center justify-center gap-1.5 mt-4 flex-wrap">
