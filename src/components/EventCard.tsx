@@ -42,10 +42,92 @@ const TimelineIcon: React.FC<{ type: 'tea' | 'music' | 'rings' | 'feast' }> = ({
 
 interface EventCardProps {
   isBrideParents?: boolean;
+  showTimeline?: boolean;
 }
 
-export const EventCard: React.FC<EventCardProps> = ({ isBrideParents = false }) => {
-  const { event, couple, schedule, brideParents, groomParents } = weddingData;
+export const TimelineSection: React.FC = () => {
+  const { schedule } = weddingData;
+
+  return (
+    <div>
+      <div className="text-center mb-6">
+        <h3 className="font-cursive text-5xl text-[#7B111E]">Timeline</h3>
+        <div className="flex items-center justify-center gap-1.5 mt-1">
+          <Sparkles className="w-3 h-3 text-[#C8A97E]" />
+          <p className="text-[11px] uppercase tracking-[0.24em] text-[#A98A6C] font-semibold">
+            Chương Trình Lễ Cưới
+          </p>
+          <Sparkles className="w-3 h-3 text-[#C8A97E]" />
+        </div>
+      </div>
+
+      <div className="space-y-4 max-w-[360px] mx-auto">
+        {schedule.map((day, dIdx) => (
+          <div
+            key={dIdx}
+            className={`rounded-3xl p-4 sm:p-5 border transition-all ${day.isMainDay
+                ? 'bg-gradient-to-b from-white via-[#FAF6F2] to-white border-[#C8A97E]/70 shadow-sm ring-1 ring-[#C8A97E]/25'
+                : 'bg-[#FAF6F2]/80 border-[#E6DCD8]'
+              }`}
+          >
+            {/* Day Header */}
+            <div className="flex items-center justify-between pb-3 mb-3.5 border-b border-[#E6DCD8]">
+              <div>
+                <span
+                  className={`text-[10px] uppercase tracking-[0.18em] font-semibold ${day.isMainDay ? 'text-[#7B111E]' : 'text-[#6E5D5E]'
+                    }`}
+                >
+                  {day.dayOfWeek}
+                </span>
+                <h4 className="font-editorial text-lg font-semibold text-[#2B1F20]">
+                  {day.dayLabel}
+                </h4>
+              </div>
+              {day.isMainDay && (
+                <span className="px-2.5 py-0.5 rounded-full bg-[#7B111E] text-white text-[10px] tracking-wider uppercase font-semibold shadow-xs">
+                  Tiệc Chính
+                </span>
+              )}
+            </div>
+
+            {/* Day Timeline Events */}
+            <div className="space-y-3.5 relative before:absolute before:left-[17px] before:top-2 before:bottom-2 before:w-[1.5px] before:bg-gradient-to-b before:from-[#7B111E]/30 before:via-[#C8A97E]/50 before:to-[#7B111E]/30">
+              {day.events.map((evt, eIdx) => (
+                <div key={eIdx} className="relative flex items-start gap-3">
+                  {/* Icon Node */}
+                  <div className="relative z-10 w-9 h-9 rounded-full bg-white border border-[#C8A97E] shadow-xs flex items-center justify-center shrink-0">
+                    <TimelineIcon type={evt.icon} />
+                  </div>
+
+                  {/* Content */}
+                  <div className="flex-1 pt-0.5 min-w-0">
+                    <div className="flex items-baseline gap-2">
+                      <span className="font-editorial text-base font-bold text-[#7B111E] shrink-0">
+                        {evt.time}
+                      </span>
+                      <h5 className="font-editorial text-base font-semibold text-[#2B1F20] truncate">
+                        {evt.title}
+                      </h5>
+                    </div>
+                    <p className="text-xs text-[#6E5D5E] mt-0.5 leading-snug">
+                      {evt.subtitle}
+                    </p>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+};
+
+export const EventCard: React.FC<EventCardProps> = ({
+  isBrideParents = false,
+  showTimeline = true,
+}) => {
+  const { event, couple, brideParents, groomParents } = weddingData;
 
   return (
     <section id="event-details" className="px-5 py-10 bg-white border-y border-[#E6DCD8]">
@@ -190,78 +272,12 @@ export const EventCard: React.FC<EventCardProps> = ({ isBrideParents = false }) 
         </div>
       </div>
 
-      {/* 2-Day Wedding Timeline Section */}
-      <div className="mt-12 pt-8 border-t border-[#E6DCD8]">
-        <div className="text-center mb-6">
-          <h3 className="font-cursive text-5xl text-[#7B111E]">Timeline</h3>
-          <div className="flex items-center justify-center gap-1.5 mt-1">
-            <Sparkles className="w-3 h-3 text-[#C8A97E]" />
-            <p className="text-[11px] uppercase tracking-[0.24em] text-[#A98A6C] font-semibold">
-              Chương Trình Lễ Cưới
-            </p>
-            <Sparkles className="w-3 h-3 text-[#C8A97E]" />
-          </div>
+      {/* Wedding Timeline Section */}
+      {showTimeline && (
+        <div className="mt-12 pt-8 border-t border-[#E6DCD8]">
+          <TimelineSection />
         </div>
-
-        <div className="space-y-4 max-w-[360px] mx-auto">
-          {schedule.map((day, dIdx) => (
-            <div
-              key={dIdx}
-              className={`rounded-3xl p-4 sm:p-5 border transition-all ${day.isMainDay
-                  ? 'bg-gradient-to-b from-white via-[#FAF6F2] to-white border-[#C8A97E]/70 shadow-sm ring-1 ring-[#C8A97E]/25'
-                  : 'bg-[#FAF6F2]/80 border-[#E6DCD8]'
-                }`}
-            >
-              {/* Day Header */}
-              <div className="flex items-center justify-between pb-3 mb-3.5 border-b border-[#E6DCD8]">
-                <div>
-                  <span
-                    className={`text-[10px] uppercase tracking-[0.18em] font-semibold ${day.isMainDay ? 'text-[#7B111E]' : 'text-[#6E5D5E]'
-                      }`}
-                  >
-                    {day.dayOfWeek}
-                  </span>
-                  <h4 className="font-editorial text-lg font-semibold text-[#2B1F20]">
-                    {day.dayLabel}
-                  </h4>
-                </div>
-                {day.isMainDay && (
-                  <span className="px-2.5 py-0.5 rounded-full bg-[#7B111E] text-white text-[10px] tracking-wider uppercase font-semibold shadow-xs">
-                    Tiệc Chính
-                  </span>
-                )}
-              </div>
-
-              {/* Day Timeline Events */}
-              <div className="space-y-3.5 relative before:absolute before:left-[17px] before:top-2 before:bottom-2 before:w-[1.5px] before:bg-gradient-to-b before:from-[#7B111E]/30 before:via-[#C8A97E]/50 before:to-[#7B111E]/30">
-                {day.events.map((evt, eIdx) => (
-                  <div key={eIdx} className="relative flex items-start gap-3">
-                    {/* Icon Node */}
-                    <div className="relative z-10 w-9 h-9 rounded-full bg-white border border-[#C8A97E] shadow-xs flex items-center justify-center shrink-0">
-                      <TimelineIcon type={evt.icon} />
-                    </div>
-
-                    {/* Content */}
-                    <div className="flex-1 pt-0.5 min-w-0">
-                      <div className="flex items-baseline gap-2">
-                        <span className="font-editorial text-base font-bold text-[#7B111E] shrink-0">
-                          {evt.time}
-                        </span>
-                        <h5 className="font-editorial text-base font-semibold text-[#2B1F20] truncate">
-                          {evt.title}
-                        </h5>
-                      </div>
-                      <p className="text-xs text-[#6E5D5E] mt-0.5 leading-snug">
-                        {evt.subtitle}
-                      </p>
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </div>
-          ))}
-        </div>
-      </div>
+      )}
     </section>
   );
 };

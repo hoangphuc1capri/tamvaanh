@@ -6,7 +6,7 @@ import { getStoredGuests } from './utils/storage';
 import { EnvelopeModal } from './components/EnvelopeModal';
 import { AudioPlayer } from './components/AudioPlayer';
 import { HeroSection } from './components/HeroSection';
-import { EventCard } from './components/EventCard';
+import { EventCard, TimelineSection } from './components/EventCard';
 import { DressCodeSection } from './components/DressCodeSection';
 import { LoveStory3D } from './components/LoveStory3D';
 import { DateCalendarSection } from './components/DateCalendarSection';
@@ -318,15 +318,20 @@ export const App: React.FC = () => {
           isBrideParents={isBrideParents}
         />
 
-        <EventCard isBrideParents={isBrideParents} />
+        <EventCard isBrideParents={isBrideParents} showTimeline={!isBrideParents} />
 
         {!isBrideParents && <DressCodeSection />}
 
         {isBrideParents ? (
-          <DateCalendarSection
-            id="wedding-date"
-            className="bg-[#FAF6F2] py-10 border-t border-[#E6DCD8]"
-          />
+          <>
+            <DateCalendarSection
+              id="wedding-date"
+              className="bg-[#FAF6F2] py-10 border-t border-[#E6DCD8]"
+            />
+            <section className="px-6 py-10 bg-white border-t border-[#E6DCD8]">
+              <TimelineSection />
+            </section>
+          </>
         ) : (
           <LoveStory3D />
         )}
