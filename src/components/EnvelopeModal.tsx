@@ -70,21 +70,11 @@ export const EnvelopeModal: React.FC<EnvelopeModalProps> = ({
             T<span className="italic text-3xl text-[#C8A97E] mx-0.5">&amp;</span>A
           </div>
 
-          {isBrideParents ? (
-            <div className="mt-2 space-y-0.5">
-              <p className="text-xs sm:text-[13px] text-[#FAF6F2]/85 font-medium">
-                Ông {weddingData.brideParents.father} &amp; Bà {weddingData.brideParents.mother}
-              </p>
-              <p className="font-editorial text-lg sm:text-xl text-[#F5B7B7] tracking-[0.14em] uppercase">
-                {weddingData.brideParents.ceremonyTitle} · {weddingData.couple.bride.shortName} &amp;{' '}
-                {weddingData.couple.groom.shortName}
-              </p>
-            </div>
-          ) : (
-            <p className="font-editorial text-lg sm:text-xl text-[#F5B7B7] tracking-[0.18em] uppercase mt-2">
-              {weddingData.couple.groom.shortName} &amp; {weddingData.couple.bride.shortName}
-            </p>
-          )}
+          <p className="font-editorial text-lg sm:text-xl text-[#F5B7B7] tracking-[0.18em] uppercase mt-2">
+            {isBrideParents
+              ? `${weddingData.couple.bride.shortName} & ${weddingData.couple.groom.shortName}`
+              : `${weddingData.couple.groom.shortName} & ${weddingData.couple.bride.shortName}`}
+          </p>
 
           <p className="text-xs text-[#E5D1B0]/80 tracking-[0.25em] mt-1">17 · 12 · 2026</p>
         </div>
@@ -138,8 +128,13 @@ export const EnvelopeModal: React.FC<EnvelopeModalProps> = ({
             </svg>
 
             {/* Personalized Guest Address Plaque on Front Pocket */}
-            <div className="absolute inset-x-5 bottom-3.5 sm:bottom-4 text-center">
-              <div className="bg-[#24060A]/55 backdrop-blur-sm border border-[#E5D1B0]/40 rounded-xl px-4 py-2.5 shadow-inner">
+            <div className="absolute inset-x-4 sm:inset-x-5 bottom-3 sm:bottom-3.5 text-center">
+              <div className="bg-[#24060A]/60 backdrop-blur-sm border border-[#E5D1B0]/40 rounded-xl px-3.5 py-2 shadow-inner">
+                {isBrideParents && (
+                  <p className="text-[11px] sm:text-xs text-[#E5D1B0] font-medium tracking-wide mb-0.5 truncate">
+                    Ông {weddingData.brideParents.father} &amp; Bà {weddingData.brideParents.mother}
+                  </p>
+                )}
                 <p className="text-[10px] tracking-[0.26em] uppercase text-[#F5B7B7] mb-0.5">
                   {salutation || 'Trân trọng kính mời'}
                 </p>
@@ -185,16 +180,21 @@ export const EnvelopeModal: React.FC<EnvelopeModalProps> = ({
             </svg>
           </div>
 
-          {/* 5. Center Wax Seal ("MỞ THƯ") */}
+          {/* 5. Center Wax Seal ("MỞ THƯ") with Multi-Layer Pulse & Shimmer */}
           <div
-            className={`absolute left-1/2 top-[52%] -translate-x-1/2 -translate-y-1/2 z-40 transition-all duration-300 ${
+            className={`absolute left-1/2 top-[48%] -translate-x-1/2 -translate-y-1/2 z-40 transition-all duration-300 ${
               isOpening ? 'opacity-0 scale-75 pointer-events-none' : 'opacity-100 scale-100'
             }`}
           >
-            <div className="relative flex items-center justify-center">
-              <span className="absolute w-24 h-24 rounded-full border border-[#E5D1B0]/50 animate-pulse-ring" />
-              <div className="w-[78px] h-[78px] sm:w-[84px] sm:h-[84px] rounded-full bg-gradient-to-br from-[#B82235] via-[#7B111E] to-[#4A0810] shadow-[0_10px_28px_rgba(0,0,0,0.55)] group-hover:scale-105 transition-transform duration-300 border-2 border-[#E5D1B0]/90 flex flex-col items-center justify-center text-[#FAF6F2]">
-                <Heart className="w-4 h-4 fill-[#FAF6F2] mb-1" />
+            <div className="relative flex items-center justify-center animate-gentle-float">
+              <span className="absolute w-24 h-24 rounded-full border border-[#E5D1B0]/65 animate-pulse-ring" />
+              <span
+                className="absolute w-28 h-28 rounded-full border border-[#F5B7B7]/35 animate-pulse-ring"
+                style={{ animationDelay: '1.1s' }}
+              />
+              <span className="absolute w-20 h-20 rounded-full bg-[#E5D1B0]/25 blur-md animate-pulse" />
+              <div className="relative overflow-hidden w-[78px] h-[78px] sm:w-[84px] sm:h-[84px] rounded-full bg-gradient-to-br from-[#C42539] via-[#7B111E] to-[#4A0810] shadow-[0_10px_30px_rgba(200,169,126,0.35),0_8px_24px_rgba(0,0,0,0.55)] group-hover:scale-110 active:scale-95 transition-transform duration-300 border-2 border-[#E5D1B0] flex flex-col items-center justify-center text-[#FAF6F2]">
+                <Heart className="w-4 h-4 fill-[#FAF6F2] mb-1 animate-pulse" />
                 <span className="text-[10px] tracking-[0.18em] uppercase font-semibold">
                   Mở Thư
                 </span>
