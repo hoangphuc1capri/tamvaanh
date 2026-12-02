@@ -3,12 +3,16 @@ import { VolumeX } from 'lucide-react';
 
 interface AudioPlayerProps {
   autoPlayTrigger?: boolean;
+  isBrideParents?: boolean;
 }
 
-export const AudioPlayer: React.FC<AudioPlayerProps> = ({ autoPlayTrigger }) => {
+export const AudioPlayer: React.FC<AudioPlayerProps> = ({
+  autoPlayTrigger,
+  isBrideParents = false,
+}) => {
   const [isPlaying, setIsPlaying] = useState(false);
   const audioRef = useRef<HTMLAudioElement | null>(null);
-  const audioSrc = '/wedding-music.mp3';
+  const audioSrc = isBrideParents ? '/nha-gai-music.mp3' : '/wedding-music.mp3';
 
   const startPlayback = () => {
     if (!audioRef.current) return;

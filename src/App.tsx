@@ -5,6 +5,7 @@ import { fetchGuests } from './utils/api';
 import { getStoredGuests } from './utils/storage';
 import { EnvelopeModal } from './components/EnvelopeModal';
 import { AudioPlayer } from './components/AudioPlayer';
+import { AutoScrollControl } from './components/AutoScrollControl';
 import { HeroSection } from './components/HeroSection';
 import { EventCard, TimelineSection } from './components/EventCard';
 import { DressCodeSection } from './components/DressCodeSection';
@@ -275,7 +276,8 @@ export const App: React.FC = () => {
         </div>
       </aside>
 
-      <AudioPlayer autoPlayTrigger={autoPlayMusic} />
+      <AudioPlayer autoPlayTrigger={autoPlayMusic} isBrideParents={isBrideParents} />
+      <AutoScrollControl active={isEnvelopeOpen} />
 
       {!isEnvelopeOpen && (
         <EnvelopeModal
