@@ -322,7 +322,7 @@ export const App: React.FC = () => {
 
         <EventCard isBrideParents={isBrideParents} showTimeline={!isBrideParents} />
 
-        {!isBrideParents && <DressCodeSection />}
+        {!isBrideParents && <DressCodeSection pronoun={pronoun} />}
 
         {isBrideParents ? (
           <>

@@ -1,6 +1,6 @@
 import React from 'react';
 import { weddingData } from '../data/weddingInfo';
-import { getCoupleSelfTerm } from '../utils/storage';
+import { getCoupleSelfTerm, getCoupleWeTerm } from '../utils/storage';
 
 interface FooterProps {
   pronoun: string;
@@ -28,7 +28,7 @@ export const Footer: React.FC<FooterProps> = ({ pronoun, isBrideParents = false 
               </>
             ) : (
               <>
-                Hẹn gặp <strong>{p}</strong> trong ngày đặc biệt nhất của chúng mình. Sẽ thật hạnh phúc khi có <strong>{p}</strong> ở đó, cùng sẻ chia niềm vui và chứng kiến khoảnh khắc ý nghĩa này của {getCoupleSelfTerm(p)}.
+                Hẹn gặp <strong>{p}</strong> trong ngày đặc biệt nhất của {getCoupleWeTerm(p)}. Sẽ thật hạnh phúc khi có <strong>{p}</strong> ở đó, cùng sẻ chia niềm vui và chứng kiến khoảnh khắc ý nghĩa này của {getCoupleSelfTerm(p)}.
               </>
             )}
           </p>

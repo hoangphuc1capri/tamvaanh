@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { Wish } from '../types';
 import { fetchWishes, sendWish, likeWish } from '../utils/api';
+import { getCoupleWeTerm } from '../utils/storage';
 import { Heart, CheckCircle2 } from 'lucide-react';
 
 interface WishesSectionProps {
@@ -67,13 +68,15 @@ export const WishesSection: React.FC<WishesSectionProps> = ({
     await likeWish(id);
   };
 
+  const we = getCoupleWeTerm(pronoun || 'bạn');
+
   return (
     <section id="rsvp-wishes" className="py-10 px-6 bg-white border-t border-[#E6DCD8]">
       <div className="text-center mb-6">
         <p className="font-editorial italic text-[15px] text-[#7B111E] leading-relaxed max-w-sm mx-auto mb-3">
           {isBrideParents
             ? '“Có những ngày bình thường bỗng hóa thiêng liêng khi có sự hiện diện và lời chúc phúc của những người thân thương.”'
-            : '“Trăm năm tình viên mãn, bạc đầu nghĩa phu thê. Cảm ơn vì đã trở thành một phần ký ức rực rỡ trong ngày vui của chúng mình.”'}
+            : `“Trăm năm tình viên mãn, bạc đầu nghĩa phu thê. Cảm ơn vì đã trở thành một phần ký ức rực rỡ trong ngày vui của ${we}.”`}
         </p>
         <div className="w-10 h-[1px] bg-[#E6DCD8] mx-auto mb-3" />
         <p className="text-sm text-[#3D2E2E] leading-relaxed max-w-sm mx-auto">
@@ -85,7 +88,7 @@ export const WishesSection: React.FC<WishesSectionProps> = ({
           ) : (
             <>
               Vui lòng xác nhận sự tham dự của{' '}
-              <strong className="text-[#7B111E]">{pronoun || 'bạn'}</strong> để chúng mình chuẩn bị đón tiếp một cách chu đáo nhất. Trân trọng cảm ơn!
+              <strong className="text-[#7B111E]">{pronoun || 'bạn'}</strong> để {we} chuẩn bị đón tiếp một cách chu đáo nhất. Trân trọng cảm ơn!
             </>
           )}
         </p>

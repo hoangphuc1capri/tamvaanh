@@ -65,10 +65,32 @@ export function getCoupleSelfTerm(pronoun: string): string {
   if (/^(anh|chị|chi)\b/.test(normalized)) {
     return 'hai đứa em';
   }
-  if (/^(cô|chú|bác|ông|bà|co|chu|bac)\b/.test(normalized)) {
+  if (/^(cô|chú|bác|ông|bà|co|chu|bac|ong|ba)\b/.test(normalized)) {
     return 'hai đứa cháu';
   }
+  if (/^em\b/.test(normalized)) {
+    return 'anh chị';
+  }
   return 'hai đứa mình';
+}
+
+export function getCoupleWeTerm(pronoun: string): string {
+  const normalized = (pronoun || 'bạn').trim().toLowerCase();
+  if (/^(anh|chị|chi)\b/.test(normalized)) {
+    return 'chúng em';
+  }
+  if (/^(cô|chú|bác|ông|bà|co|chu|bac|ong|ba)\b/.test(normalized)) {
+    return 'chúng cháu';
+  }
+  if (/^em\b/.test(normalized)) {
+    return 'anh chị';
+  }
+  return 'chúng mình';
+}
+
+export function capitalizeFirst(text: string): string {
+  if (!text) return '';
+  return text.charAt(0).toUpperCase() + text.slice(1);
 }
 
 export function generateInviteUrl(guest: Guest): string {
@@ -86,5 +108,5 @@ export function generateZaloMessage(guest: Guest): string {
     return `💌 ${guest.salutation || 'Kính gửi'} ${guest.name},\n\nGia đình Ông ${weddingData.brideParents.father} & Bà ${weddingData.brideParents.mother} trân trọng kính mời ${pronoun} đến dự lễ ${weddingData.brideParents.ceremonyTitle} chung vui cùng hai cháu ${weddingData.couple.bride.shortName} & ${weddingData.couple.groom.shortName}.\n\n🗓 Thời gian: ${weddingData.event.fullDateStr}\n📍 Địa điểm: ${weddingData.event.venueName} — ${weddingData.event.address}\n🗺 Bản đồ chỉ đường: ${weddingData.event.googleMapsUrl}\n\nThiệp mời điện tử kính gửi ${guest.name} tại đây:\n👉 ${inviteUrl}\n\nSự hiện diện của ${pronoun} là niềm vinh hạnh lớn cho gia đình chúng tôi! ❤️`;
   }
 
-  return `💌 ${guest.salutation || 'Gửi'} ${guest.name},\n\nHành trình 10 Years Love Story của ${weddingData.couple.groom.shortName} & ${weddingData.couple.bride.shortName} sắp bước sang một chương mới hạnh phúc hơn – chương của "Vợ và Chồng".\n\n🗓 Thời gian: ${weddingData.event.fullDateStr}\n📍 Địa điểm: ${weddingData.event.venueName} — ${weddingData.event.address}\n🗺 Bản đồ chỉ đường: ${weddingData.event.googleMapsUrl}\n\nThiệp mời điện tử dành riêng cho ${guest.name} tại đây:\n👉 ${inviteUrl}\n\nSự hiện diện của ${pronoun} là mảnh ghép hoàn hảo nhất cho ngày vui của chúng mình! ❤️`;
+  return `💌 ${guest.salutation || 'Gửi'} ${guest.name},\n\nHành trình 10 Years Love Story của ${weddingData.couple.groom.shortName} & ${weddingData.couple.bride.shortName} sắp bước sang một chương mới hạnh phúc hơn – chương của "Vợ và Chồng".\n\n🗓 Thời gian: ${weddingData.event.fullDateStr}\n📍 Địa điểm: ${weddingData.event.venueName} — ${weddingData.event.address}\n🗺 Bản đồ chỉ đường: ${weddingData.event.googleMapsUrl}\n\nThiệp mời điện tử dành riêng cho ${guest.name} tại đây:\n👉 ${inviteUrl}\n\nSự hiện diện của ${pronoun} là mảnh ghép hoàn hảo nhất cho ngày vui của ${getCoupleWeTerm(pronoun)}! ❤️`;
 }

@@ -1,6 +1,6 @@
 import React from 'react';
 import { weddingData } from '../data/weddingInfo';
-import { getCoupleSelfTerm } from '../utils/storage';
+import { getCoupleSelfTerm, getCoupleWeTerm, capitalizeFirst } from '../utils/storage';
 import { DateCalendarSection } from './DateCalendarSection';
 
 interface HeroSectionProps {
@@ -17,6 +17,8 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
   isBrideParents = false,
 }) => {
   const p = pronoun || (isBrideParents ? 'Quý khách' : 'bạn');
+  const we = getCoupleWeTerm(p);
+  const We = capitalizeFirst(we);
   const greeting = guestName
     ? `${salutation || (isBrideParents ? 'Kính gửi' : 'Gửi')} ${guestName},`
     : isBrideParents
@@ -98,17 +100,17 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
           ) : (
             <>
               <p>
-                Người ta thường nói 10 năm là một cột mốc dài, nhưng với chúng mình, 10 năm lại trôi qua thật nhanh vì luôn có nhau đồng hành. Chúng mình đã cùng nhau đi qua những năm tháng tuổi trẻ, cùng trưởng thành, cùng chia sẻ mọi vui buồn.
+                Người ta thường nói 10 năm là một cột mốc dài, nhưng với {we}, 10 năm lại trôi qua thật nhanh vì luôn có nhau đồng hành. {We} đã cùng nhau đi qua những năm tháng tuổi trẻ, cùng trưởng thành, cùng chia sẻ mọi vui buồn.
               </p>
               <p>
-                Sắp tới đây, câu chuyện của chúng mình sẽ chính thức bước sang một chương mới hạnh phúc hơn – chương của <strong>“Vợ và Chồng”</strong>. Chúng mình tin rằng, đám cưới này không phải là cái kết, mà là điểm khởi đầu cho một hành trình trăm năm hạnh phúc phía trước.
+                Sắp tới đây, câu chuyện của {we} sẽ chính thức bước sang một chương mới hạnh phúc hơn – chương của <strong>“Vợ và Chồng”</strong>. {We} tin rằng, đám cưới này không phải là cái kết, mà là điểm khởi đầu cho một hành trình trăm năm hạnh phúc phía trước.
               </p>
               <p>
                 Sự hiện diện và những lời chúc phúc của{' '}
                 <strong className="text-[#7B111E] font-bold underline decoration-[#7B111E]/30 underline-offset-2">
                   {p}
                 </strong>{' '}
-                chính là mảnh ghép hoàn hảo nhất cho ngày vui của chúng mình. Chúng mình sẽ thật hạnh phúc khi có{' '}
+                chính là mảnh ghép hoàn hảo nhất cho ngày vui của {we}. {We} sẽ thật hạnh phúc khi có{' '}
                 <strong className="text-[#7B111E] font-bold underline decoration-[#7B111E]/30 underline-offset-2">
                   {p}
                 </strong>{' '}
