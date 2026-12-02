@@ -7,12 +7,14 @@ import { Heart, CheckCircle2 } from 'lucide-react';
 interface WishesSectionProps {
   initialGuestName?: string;
   pronoun: string;
+  selfPronoun?: string;
   isBrideParents?: boolean;
 }
 
 export const WishesSection: React.FC<WishesSectionProps> = ({
   initialGuestName,
   pronoun,
+  selfPronoun,
   isBrideParents = false,
 }) => {
   const [wishes, setWishes] = useState<Wish[]>([]);
@@ -68,7 +70,7 @@ export const WishesSection: React.FC<WishesSectionProps> = ({
     await likeWish(id);
   };
 
-  const we = getCoupleWeTerm(pronoun || 'bạn');
+  const we = getCoupleWeTerm(pronoun || 'bạn', selfPronoun);
 
   return (
     <section id="rsvp-wishes" className="py-10 px-6 bg-white border-t border-[#E6DCD8]">

@@ -20,7 +20,7 @@ export default async function handler(req, res) {
   if (req.method === 'GET') {
     try {
       const rows = await sql`
-        SELECT id, name, salutation, COALESCE(pronoun, 'bạn') as pronoun, side, guest_group as "group", phone, note, slug, created_at as "createdAt"
+        SELECT id, name, salutation, COALESCE(pronoun, 'bạn') as pronoun, self_pronoun as "selfPronoun", side, guest_group as "group", phone, note, slug, created_at as "createdAt"
         FROM guests
         ORDER BY created_at DESC;
       `;
@@ -34,12 +34,13 @@ export default async function handler(req, res) {
     try {
       const b = req.body;
       await sql`
-        INSERT INTO guests (id, name, salutation, pronoun, side, guest_group, phone, note, slug, created_at)
-        VALUES (${b.id}, ${b.name}, ${b.salutation}, ${b.pronoun || 'bạn'}, ${b.side || null}, ${b.group || 'Bạn bè'}, ${b.phone || null}, ${b.note || null}, ${b.slug}, ${b.createdAt || Date.now()})
+        INSERT INTO guests (id, name, salutation, pronoun, self_pronoun, side, guest_group, phone, note, slug, created_at)
+        VALUES (${b.id}, ${b.name}, ${b.salutation}, ${b.pronoun || 'bạn'}, ${b.selfPronoun || null}, ${b.side || null}, ${b.group || 'Bạn bè'}, ${b.phone || null}, ${b.note || null}, ${b.slug}, ${b.createdAt || Date.now()})
         ON CONFLICT (id) DO UPDATE SET
           name = EXCLUDED.name,
           salutation = EXCLUDED.salutation,
           pronoun = EXCLUDED.pronoun,
+          self_pronoun = EXCLUDED.self_pronoun,
           side = EXCLUDED.side,
           guest_group = EXCLUDED.guest_group,
           phone = EXCLUDED.phone,

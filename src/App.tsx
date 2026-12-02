@@ -64,6 +64,7 @@ export const App: React.FC = () => {
 
     const toSlug = params.get('to');
     const urlPronoun = params.get('p');
+    const urlSelfPronoun = params.get('s');
 
     if (toSlug) {
       const localGuests = getStoredGuests();
@@ -72,6 +73,7 @@ export const App: React.FC = () => {
         setCurrentGuest({
           ...localFound,
           pronoun: urlPronoun || localFound.pronoun || 'bạn',
+          selfPronoun: urlSelfPronoun || localFound.selfPronoun,
         });
       } else {
         const displayName = decodeURIComponent(toSlug).replace(/-/g, ' ');
@@ -80,6 +82,7 @@ export const App: React.FC = () => {
           name: displayName.charAt(0).toUpperCase() + displayName.slice(1),
           salutation: 'Gửi',
           pronoun: urlPronoun || 'bạn',
+          selfPronoun: urlSelfPronoun || undefined,
           group: 'Khách quý',
           slug: toSlug,
           createdAt: Date.now(),
@@ -92,6 +95,7 @@ export const App: React.FC = () => {
           setCurrentGuest({
             ...dbFound,
             pronoun: urlPronoun || dbFound.pronoun || 'bạn',
+            selfPronoun: urlSelfPronoun || dbFound.selfPronoun,
           });
         }
       });
@@ -174,6 +178,7 @@ export const App: React.FC = () => {
   }
 
   const pronoun = currentGuest?.pronoun || (isBrideParents ? 'Quý khách' : 'bạn');
+  const selfPronoun = currentGuest?.selfPronoun;
 
   return (
     <div className="min-h-screen bg-[#EFEAE6] lg:bg-[#1B090D] sm:py-6 lg:py-8 relative">
@@ -317,12 +322,13 @@ export const App: React.FC = () => {
           guestName={currentGuest?.name}
           salutation={currentGuest?.salutation}
           pronoun={pronoun}
+          selfPronoun={selfPronoun}
           isBrideParents={isBrideParents}
         />
 
         <EventCard isBrideParents={isBrideParents} showTimeline={!isBrideParents} />
 
-        {!isBrideParents && <DressCodeSection pronoun={pronoun} />}
+        {!isBrideParents && <DressCodeSection pronoun={pronoun} selfPronoun={selfPronoun} />}
 
         {isBrideParents ? (
           <>
@@ -343,10 +349,11 @@ export const App: React.FC = () => {
         <WishesSection
           initialGuestName={currentGuest?.name}
           pronoun={pronoun}
+          selfPronoun={selfPronoun}
           isBrideParents={isBrideParents}
         />
 
-        <Footer pronoun={pronoun} isBrideParents={isBrideParents} />
+        <Footer pronoun={pronoun} selfPronoun={selfPronoun} isBrideParents={isBrideParents} />
       </div>
     </div>
   );

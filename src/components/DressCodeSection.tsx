@@ -4,11 +4,15 @@ import { getCoupleWeTerm, capitalizeFirst } from '../utils/storage';
 
 interface DressCodeSectionProps {
   pronoun?: string;
+  selfPronoun?: string;
 }
 
-export const DressCodeSection: React.FC<DressCodeSectionProps> = ({ pronoun = 'bạn' }) => {
+export const DressCodeSection: React.FC<DressCodeSectionProps> = ({
+  pronoun = 'bạn',
+  selfPronoun,
+}) => {
   const p = pronoun || 'bạn';
-  const we = getCoupleWeTerm(p);
+  const we = getCoupleWeTerm(p, selfPronoun);
   const We = capitalizeFirst(we);
   const P = capitalizeFirst(p);
 

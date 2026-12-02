@@ -60,32 +60,45 @@ export function generateSlug(text: string): string {
     .slice(0, 50);
 }
 
-export function getCoupleSelfTerm(pronoun: string): string {
-  const normalized = (pronoun || 'bạn').trim().toLowerCase();
-  if (/^(anh|chị|chi)\b/.test(normalized)) {
-    return 'hai đứa em';
-  }
-  if (/^(cô|chú|bác|ông|bà|co|chu|bac|ong|ba)\b/.test(normalized)) {
-    return 'hai đứa con';
-  }
-  if (/^em\b/.test(normalized)) {
-    return 'anh chị';
-  }
-  return 'hai đứa mình';
-}
+export function getCoupleWeTerm(pronoun: string, customSelfPronoun?: string): string {
+  const custom = (customSelfPronoun || '').trim();
+  if (custom) return custom;
 
-export function getCoupleWeTerm(pronoun: string): string {
   const normalized = (pronoun || 'bạn').trim().toLowerCase();
-  if (/^(anh|chị|chi)\b/.test(normalized)) {
-    return 'chúng em';
-  }
-  if (/^(cô|chú|bác|ông|bà|co|chu|bac|ong|ba)\b/.test(normalized)) {
+  if (/(^|\s)(cô|chú|bác|ông|bà|co|chu|bac|ong|ba)(\s|\/|$)/.test(normalized)) {
     return 'chúng con';
   }
-  if (/^em\b/.test(normalized)) {
+  if (/(^|\s)(anh|chị|chi)(\s|\/|$)/.test(normalized)) {
+    return 'chúng em';
+  }
+  if (/(^|\s)em(\s|\/|$)/.test(normalized)) {
     return 'anh chị';
   }
   return 'chúng mình';
+}
+
+export function getCoupleSelfTerm(pronoun: string, customSelfPronoun?: string): string {
+  const custom = (customSelfPronoun || '').trim();
+  if (custom) {
+    const lower = custom.toLowerCase();
+    if (lower === 'chúng mình') return 'hai đứa mình';
+    if (lower === 'chúng em') return 'hai đứa em';
+    if (lower === 'chúng con') return 'hai đứa con';
+    if (lower === 'chúng cháu') return 'hai đứa cháu';
+    return custom;
+  }
+
+  const normalized = (pronoun || 'bạn').trim().toLowerCase();
+  if (/(^|\s)(cô|chú|bác|ông|bà|co|chu|bac|ong|ba)(\s|\/|$)/.test(normalized)) {
+    return 'hai đứa con';
+  }
+  if (/(^|\s)(anh|chị|chi)(\s|\/|$)/.test(normalized)) {
+    return 'hai đứa em';
+  }
+  if (/(^|\s)em(\s|\/|$)/.test(normalized)) {
+    return 'anh chị';
+  }
+  return 'hai đứa mình';
 }
 
 export function capitalizeFirst(text: string): string {
@@ -96,8 +109,9 @@ export function capitalizeFirst(text: string): string {
 export function generateInviteUrl(guest: Guest): string {
   const origin = window.location.origin;
   const p = encodeURIComponent(guest.pronoun || 'bạn');
+  const s = guest.selfPronoun ? `&s=${encodeURIComponent(guest.selfPronoun)}` : '';
   const basePath = guest.side === 'bride' ? '/nha-gai' : '/';
-  return `${origin}${basePath}?to=${guest.slug}&p=${p}`;
+  return `${origin}${basePath}?to=${guest.slug}&p=${p}${s}`;
 }
 
 export function generateZaloMessage(guest: Guest): string {
@@ -108,5 +122,5 @@ export function generateZaloMessage(guest: Guest): string {
     return `💌 ${guest.salutation || 'Kính gửi'} ${guest.name},\n\nGia đình Ông ${weddingData.brideParents.father} & Bà ${weddingData.brideParents.mother} trân trọng kính mời ${pronoun} đến dự lễ ${weddingData.brideParents.ceremonyTitle} chung vui cùng hai cháu ${weddingData.couple.bride.shortName} & ${weddingData.couple.groom.shortName}.\n\n🗓 Thời gian: ${weddingData.event.fullDateStr}\n📍 Địa điểm: ${weddingData.event.venueName} — ${weddingData.event.address}\n🗺 Bản đồ chỉ đường: ${weddingData.event.googleMapsUrl}\n\nThiệp mời điện tử kính gửi ${guest.name} tại đây:\n👉 ${inviteUrl}\n\nSự hiện diện của ${pronoun} là niềm vinh hạnh lớn cho gia đình chúng tôi! ❤️`;
   }
 
-  return `💌 ${guest.salutation || 'Gửi'} ${guest.name},\n\nHành trình 10 Years Love Story của ${weddingData.couple.groom.shortName} & ${weddingData.couple.bride.shortName} sắp bước sang một chương mới hạnh phúc hơn – chương của "Vợ và Chồng".\n\n🗓 Thời gian: ${weddingData.event.fullDateStr}\n📍 Địa điểm: ${weddingData.event.venueName} — ${weddingData.event.address}\n🗺 Bản đồ chỉ đường: ${weddingData.event.googleMapsUrl}\n\nThiệp mời điện tử dành riêng cho ${guest.name} tại đây:\n👉 ${inviteUrl}\n\nSự hiện diện của ${pronoun} là mảnh ghép hoàn hảo nhất cho ngày vui của ${getCoupleWeTerm(pronoun)}! ❤️`;
+  return `💌 ${guest.salutation || 'Gửi'} ${guest.name},\n\nHành trình 10 Years Love Story của ${weddingData.couple.groom.shortName} & ${weddingData.couple.bride.shortName} sắp bước sang một chương mới hạnh phúc hơn – chương của "Vợ và Chồng".\n\n🗓 Thời gian: ${weddingData.event.fullDateStr}\n📍 Địa điểm: ${weddingData.event.venueName} — ${weddingData.event.address}\n🗺 Bản đồ chỉ đường: ${weddingData.event.googleMapsUrl}\n\nThiệp mời điện tử dành riêng cho ${guest.name} tại đây:\n👉 ${inviteUrl}\n\nSự hiện diện của ${pronoun} là mảnh ghép hoàn hảo nhất cho ngày vui của ${getCoupleWeTerm(pronoun, guest.selfPronoun)}! ❤️`;
 }

@@ -7,6 +7,7 @@ interface HeroSectionProps {
   guestName?: string;
   salutation?: string;
   pronoun: string;
+  selfPronoun?: string;
   isBrideParents?: boolean;
 }
 
@@ -14,10 +15,11 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
   guestName,
   salutation,
   pronoun,
+  selfPronoun,
   isBrideParents = false,
 }) => {
   const p = pronoun || (isBrideParents ? 'Quý khách' : 'bạn');
-  const we = getCoupleWeTerm(p);
+  const we = getCoupleWeTerm(p, selfPronoun);
   const We = capitalizeFirst(we);
   const greeting = guestName
     ? `${salutation || (isBrideParents ? 'Kính gửi' : 'Gửi')} ${guestName},`
@@ -118,7 +120,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                 <strong className="text-[#7B111E] font-bold underline decoration-[#7B111E]/30 underline-offset-2">
                   {p}
                 </strong>{' '}
-                trong ngày đặc biệt nhất của {getCoupleSelfTerm(p)} nhé!
+                trong ngày đặc biệt nhất của {getCoupleSelfTerm(p, selfPronoun)} nhé!
               </p>
             </>
           )}

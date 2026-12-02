@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { Guest, WeddingSide } from '../../types';
-import { generateSlug, getCoupleSelfTerm } from '../../utils/storage';
+import { generateSlug, getCoupleSelfTerm, getCoupleWeTerm } from '../../utils/storage';
 import { X, Check } from 'lucide-react';
 
 interface GuestModalProps {
@@ -10,6 +10,18 @@ interface GuestModalProps {
 }
 
 const PRONOUN_OPTIONS = ['bạn', 'anh', 'chị', 'em', 'anh/chị', 'cô', 'chú', 'bác', 'hai bạn'];
+const SELF_PRONOUN_OPTIONS = [
+  'chúng mình',
+  'tụi mình',
+  'chúng em',
+  'hai đứa em',
+  'chúng con',
+  'hai đứa con',
+  'chúng cháu',
+  'hai đứa cháu',
+  'anh chị',
+  'hai vợ chồng',
+];
 const SALUTATION_OPTIONS = ['Gửi', 'Thân gửi', 'Kính gửi', 'Thân mời', 'Trân trọng kính mời'];
 const GROUP_OPTIONS = ['Bạn bè', 'Đồng nghiệp', 'Họ hàng', 'Khách quý'];
 
@@ -17,6 +29,7 @@ export const GuestModal: React.FC<GuestModalProps> = ({ guest, onSave, onClose }
   const [name, setName] = useState('');
   const [salutation, setSalutation] = useState('Gửi');
   const [pronoun, setPronoun] = useState('bạn');
+  const [selfPronoun, setSelfPronoun] = useState('');
   const [side, setSide] = useState<WeddingSide>('groom');
   const [group, setGroup] = useState('Bạn bè');
   const [phone, setPhone] = useState('');
@@ -28,6 +41,7 @@ export const GuestModal: React.FC<GuestModalProps> = ({ guest, onSave, onClose }
       setName(guest.name);
       setSalutation(guest.salutation || 'Gửi');
       setPronoun(guest.pronoun || 'bạn');
+      setSelfPronoun(guest.selfPronoun || '');
       setSide(guest.side === 'bride' ? 'bride' : 'groom');
       setGroup(guest.group || 'Bạn bè');
       setPhone(guest.phone || '');
@@ -37,6 +51,7 @@ export const GuestModal: React.FC<GuestModalProps> = ({ guest, onSave, onClose }
       setName('');
       setSalutation('Gửi');
       setPronoun('bạn');
+      setSelfPronoun('');
       setSide('groom');
       setGroup('Bạn bè');
       setPhone('');
@@ -64,6 +79,7 @@ export const GuestModal: React.FC<GuestModalProps> = ({ guest, onSave, onClose }
       name: name.trim(),
       salutation: salutation.trim() || (side === 'bride' ? 'Kính gửi' : 'Gửi'),
       pronoun: pronoun.trim() || 'bạn',
+      selfPronoun: selfPronoun.trim() || undefined,
       side,
       group,
       phone: phone.trim() || undefined,
@@ -191,10 +207,45 @@ export const GuestModal: React.FC<GuestModalProps> = ({ guest, onSave, onClose }
               type="text"
               value={pronoun}
               onChange={(e) => setPronoun(e.target.value)}
-              placeholder="Hoặc tự nhập cách xưng hô (VD: hai bác, em Vy...)"
+              placeholder="Hoặc tự nhập cách xưng hô (VD: hai bác, Gia đình cô chú...)"
               className="w-full px-3.5 py-2 rounded-xl border border-gray-200 text-sm bg-white focus:outline-none focus:border-[#7B111E]"
             />
           </div>
+
+          {/* Couple Self-Pronoun Selector */}
+          {side === 'groom' && (
+            <div>
+              <label className="block text-xs font-semibold text-gray-600 mb-1.5">
+                Cách tự xưng của cô dâu &amp; chú rể (thay cho &ldquo;chúng mình&rdquo;)
+              </label>
+              <div className="flex flex-wrap gap-1.5 mb-2">
+                {SELF_PRONOUN_OPTIONS.map((sp) => {
+                  const effective = selfPronoun || getCoupleWeTerm(pronoun || 'bạn');
+                  return (
+                    <button
+                      key={sp}
+                      type="button"
+                      onClick={() => setSelfPronoun(sp)}
+                      className={`px-3 py-1 rounded-full text-xs border transition-colors ${
+                        effective === sp
+                          ? 'bg-[#7B111E] text-white border-[#7B111E]'
+                          : 'bg-[#FAF6F2] text-gray-700 border-gray-200 hover:border-[#7B111E]'
+                      }`}
+                    >
+                      {sp}
+                    </button>
+                  );
+                })}
+              </div>
+              <input
+                type="text"
+                value={selfPronoun}
+                onChange={(e) => setSelfPronoun(e.target.value)}
+                placeholder={`Mặc định tự động: "${getCoupleWeTerm(pronoun || 'bạn')}" — hoặc tự nhập...`}
+                className="w-full px-3.5 py-2 rounded-xl border border-gray-200 text-sm bg-white focus:outline-none focus:border-[#7B111E]"
+              />
+            </div>
+          )}
 
           {/* Live Preview */}
           <div className="p-3.5 rounded-2xl bg-[#FAF6F2] border border-[#E6DCD8] text-xs text-[#3D2E2E] leading-relaxed">
@@ -208,9 +259,10 @@ export const GuestModal: React.FC<GuestModalProps> = ({ guest, onSave, onClose }
               <p>
                 “{salutation} <strong>{name || 'Tên khách'}</strong>, ... Sự hiện diện và những lời
                 chúc phúc của <strong className="text-[#7B111E]">{pronoun || 'bạn'}</strong> chính là
-                mảnh ghép hoàn hảo nhất... Hẹn gặp{' '}
+                mảnh ghép hoàn hảo nhất cho ngày vui của{' '}
+                <strong className="text-[#7B111E]">{getCoupleWeTerm(pronoun || 'bạn', selfPronoun)}</strong>... Hẹn gặp{' '}
                 <strong className="text-[#7B111E]">{pronoun || 'bạn'}</strong> trong ngày đặc biệt nhất
-                của {getCoupleSelfTerm(pronoun || 'bạn')} nhé!”
+                của <strong className="text-[#7B111E]">{getCoupleSelfTerm(pronoun || 'bạn', selfPronoun)}</strong> nhé!”
               </p>
             )}
           </div>

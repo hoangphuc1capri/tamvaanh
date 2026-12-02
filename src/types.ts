@@ -5,6 +5,7 @@ export interface Guest {
   name: string;             // e.g. "Chị Lan", "Minh Tuấn", "Gia đình Anh Hùng"
   salutation: string;       // e.g. "Gửi", "Thân gửi", "Kính gửi"
   pronoun: string;          // e.g. "bạn", "chị", "anh", "em", "anh/chị", "cô", "chú", "bác"
+  selfPronoun?: string;     // e.g. "chúng mình", "chúng em", "chúng con", "chúng cháu", "anh chị"
   side?: WeddingSide;
   group: string;
   phone?: string;
