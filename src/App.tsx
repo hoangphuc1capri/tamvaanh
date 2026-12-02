@@ -178,7 +178,7 @@ export const App: React.FC = () => {
       {/* Desktop Ambient Velvet & Blurred Portrait Backdrop */}
       <div className="hidden lg:block fixed inset-0 pointer-events-none overflow-hidden">
         <img
-          src="/photos/VHH_6526.jpg"
+          src={isBrideParents ? '/photos/nha-gai-cover.jpg' : '/photos/VHH_6526.jpg'}
           alt=""
           className="w-full h-full object-cover opacity-20 blur-2xl scale-110"
         />

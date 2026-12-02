@@ -36,9 +36,9 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
       {/* 1. Full-Bleed SAVE THE DATE Cover */}
       <div className="relative w-full aspect-[3/4.2] overflow-hidden bg-[#9DA3A8]">
         <img
-          src="/photos/VHH_6526.jpg"
+          src={isBrideParents ? '/photos/nha-gai-cover.jpg' : '/photos/VHH_6526.jpg'}
           alt="Minh Tâm & Vân Anh Save The Date"
-          className="w-full h-full object-cover object-center"
+          className={`w-full h-full object-cover ${isBrideParents ? 'object-top' : 'object-center'}`}
         />
         <div className="absolute inset-0 bg-gradient-to-t from-[#1E1415]/80 via-[#1E1415]/15 to-transparent" />
 
