@@ -18,93 +18,197 @@ export const EnvelopeModal: React.FC<EnvelopeModalProps> = ({
   onStartOpen,
   onOpen,
 }) => {
-  const [isOpening, setIsOpening] = useState(false);
+  const [phase, setPhase] = useState<'closed' | 'opening' | 'fading'>('closed');
 
   const handleOpen = () => {
-    if (isOpening) return;
-    setIsOpening(true);
+    if (phase !== 'closed') return;
+    setPhase('opening');
     onStartOpen?.();
     fireWeddingConfetti();
+
+    setTimeout(() => {
+      setPhase('fading');
+    }, 950);
+
     setTimeout(() => {
       onOpen();
-    }, 850);
+    }, 1400);
   };
+
+  const isOpening = phase !== 'closed';
 
   return (
     <div
-      className={`fixed inset-0 z-50 flex items-center justify-center bg-[#2A0A0F]/95 backdrop-blur-md transition-opacity duration-700 p-4 ${
-        isOpening ? 'pointer-events-none opacity-0' : 'opacity-100'
+      className={`fixed inset-0 z-50 flex flex-col items-center justify-center bg-[#1F070B]/95 backdrop-blur-md transition-opacity duration-500 p-4 overflow-hidden ${
+        phase === 'fading' ? 'pointer-events-none opacity-0' : 'opacity-100'
       }`}
     >
-      <div className="relative w-full max-w-[380px] aspect-[3/4.5] rounded-3xl overflow-hidden shadow-2xl border border-[#C8A97E]/40 bg-[#FAF6F2] flex flex-col justify-between">
-        {/* Background Portrait */}
-        <img
-          src="/photos/VHH_6186_60x90.jpg"
-          alt="Minh Tâm & Vân Anh"
-          className="absolute inset-0 w-full h-full object-cover object-top opacity-25"
-        />
-        <div className="absolute inset-0 bg-gradient-to-b from-[#FAF6F2]/90 via-[#FAF6F2]/75 to-[#7B111E]/95" />
+      {/* Ambient Radial Glow */}
+      <div className="absolute w-96 h-96 rounded-full bg-[#7B111E]/35 blur-3xl pointer-events-none" />
 
-        {/* Top Header */}
-        <div className="relative z-10 pt-8 px-6 text-center">
-          <p className="text-xs tracking-[0.28em] uppercase text-[#7B111E] font-semibold">
+      <div
+        onClick={handleOpen}
+        role="button"
+        tabIndex={0}
+        onKeyDown={(e) => {
+          if (e.key === 'Enter' || e.key === ' ') handleOpen();
+        }}
+        aria-label="Chạm để mở thư"
+        className="relative z-10 w-full max-w-[370px] sm:max-w-[410px] cursor-pointer select-none group focus:outline-none"
+      >
+        {/* Top Editorial Header Above Sealed Envelope */}
+        <div
+          className={`text-center mb-6 sm:mb-7 transition-all duration-500 ${
+            isOpening ? 'opacity-0 -translate-y-3' : 'opacity-100 translate-y-0'
+          }`}
+        >
+          <p className="text-xs tracking-[0.3em] uppercase text-[#E5D1B0] font-semibold">
             {isBrideParents ? 'Thiệp Mời Thành Hôn' : 'Wedding Invitation'}
           </p>
-          <div className="font-editorial text-5xl text-[#7B111E] mt-3 leading-none">
-            T<span className="italic text-3xl text-[#A98A6C] mx-0.5">&amp;</span>A
+
+          <div className="font-editorial text-5xl text-[#FAF6F2] mt-2 leading-none">
+            T<span className="italic text-3xl text-[#C8A97E] mx-0.5">&amp;</span>A
           </div>
+
           {isBrideParents ? (
-            <>
-              <p className="text-xs text-[#3D2E2E] font-semibold tracking-wider mt-2">
+            <div className="mt-2 space-y-0.5">
+              <p className="text-xs sm:text-[13px] text-[#FAF6F2]/85 font-medium">
                 Ông {weddingData.brideParents.father} &amp; Bà {weddingData.brideParents.mother}
               </p>
-              <p className="font-editorial text-lg text-[#7B111E] tracking-[0.15em] uppercase mt-0.5">
-                {weddingData.brideParents.ceremonyTitle} · {weddingData.couple.bride.shortName} &amp; {weddingData.couple.groom.shortName}
+              <p className="font-editorial text-lg sm:text-xl text-[#F5B7B7] tracking-[0.14em] uppercase">
+                {weddingData.brideParents.ceremonyTitle} · {weddingData.couple.bride.shortName} &amp;{' '}
+                {weddingData.couple.groom.shortName}
               </p>
-            </>
+            </div>
           ) : (
-            <p className="font-editorial text-xl text-[#2B1F20] tracking-[0.18em] uppercase mt-2">
+            <p className="font-editorial text-lg sm:text-xl text-[#F5B7B7] tracking-[0.18em] uppercase mt-2">
               {weddingData.couple.groom.shortName} &amp; {weddingData.couple.bride.shortName}
             </p>
           )}
-          <p className="text-sm text-[#6E5D5E] tracking-[0.2em] mt-1">17 · 12 · 2026</p>
+
+          <p className="text-xs text-[#E5D1B0]/80 tracking-[0.25em] mt-1">17 · 12 · 2026</p>
         </div>
 
-        {/* Center Wax Seal Button */}
-        <div className="relative z-10 flex justify-center my-2">
-          <button
-            onClick={handleOpen}
-            className="group relative flex items-center justify-center cursor-pointer focus:outline-none"
-            aria-label="Mở thiệp cưới"
+        {/* 3D Physical Envelope */}
+        <div className="relative w-full h-[250px] sm:h-[270px] perspective-1600">
+          {/* 1. Envelope Inner Back */}
+          <div className="absolute inset-0 rounded-2xl bg-[#4A0810] border border-[#C8A97E]/45 shadow-[0_25px_70px_rgba(0,0,0,0.65)]" />
+
+          {/* 2. Ivory Letter Sheet Inside (Hidden inside when closed, slides UP out of envelope on open!) */}
+          <div
+            className={`absolute inset-x-3.5 top-3 bottom-3 rounded-xl bg-[#FAF6F2] border border-[#C8A97E]/80 shadow-xl px-4 py-3.5 flex flex-col items-center justify-center text-center transition-all duration-700 ease-out ${
+              isOpening
+                ? '-translate-y-24 sm:-translate-y-28 z-20 opacity-100'
+                : 'translate-y-0 z-10 opacity-95'
+            }`}
           >
-            <span className="absolute w-28 h-28 rounded-full border border-[#7B111E]/35 animate-pulse-ring" />
-            <div className="w-24 h-24 rounded-full bg-gradient-to-br from-[#9C1A2B] via-[#7B111E] to-[#520912] p-1 shadow-[0_10px_35px_rgba(123,17,30,0.45)] group-hover:scale-105 transition-transform duration-300 border-2 border-[#E5D1B0]/70 flex flex-col items-center justify-center text-[#FAF6F2]">
-              <Heart className="w-5 h-5 fill-[#FAF6F2] mb-1" />
-              <span className="text-[10px] tracking-[0.2em] uppercase font-semibold">
-                Mở Thiệp
-              </span>
+            <div className="w-full h-full rounded-lg border border-[#C8A97E]/45 px-3 py-2 flex flex-col items-center justify-center">
+              <p className="text-[10px] tracking-[0.26em] uppercase text-[#7B111E] font-semibold">
+                {isBrideParents ? 'Thiệp Mời Thành Hôn' : 'Save The Date'}
+              </p>
+              <div className="font-editorial text-3xl text-[#7B111E] mt-1 leading-none">
+                T<span className="italic text-xl text-[#A98A6C] mx-0.5">&amp;</span>A
+              </div>
+              <p className="font-editorial text-base text-[#2B1F20] font-semibold mt-1">
+                {isBrideParents
+                  ? `${weddingData.couple.bride.shortName} & ${weddingData.couple.groom.shortName}`
+                  : `${weddingData.couple.groom.shortName} & ${weddingData.couple.bride.shortName}`}
+              </p>
+              <p className="text-[11px] text-[#8C7A7B] tracking-[0.22em] mt-0.5">17 · 12 · 2026</p>
             </div>
-          </button>
-        </div>
-
-        {/* Bottom Personalized Guest Card */}
-        <div className="relative z-10 px-6 pb-8 text-center text-[#FAF6F2]">
-          <div className="bg-white/15 backdrop-blur-md border border-white/25 rounded-2xl px-4 py-3.5 mb-4">
-            <p className="text-xs tracking-[0.22em] uppercase text-[#F5B7B7] mb-1">
-              {salutation || 'Trân trọng kính mời'}
-            </p>
-            <p className="font-editorial text-[26px] font-semibold truncate">
-              {guestName || 'Những Người Thương Yêu'}
-            </p>
           </div>
 
-          <button
-            onClick={handleOpen}
-            className="inline-flex items-center gap-2 text-xs tracking-[0.2em] uppercase text-[#FAF6F2]/95 hover:text-white transition-colors"
+          {/* 3. Front Envelope Pocket (Left, Right, Bottom Triangular Flaps) */}
+          <div className="absolute inset-0 z-20 rounded-2xl overflow-hidden pointer-events-none">
+            <svg
+              viewBox="0 0 400 260"
+              preserveAspectRatio="none"
+              className="w-full h-full drop-shadow-md"
+            >
+              <polygon points="0,0 205,145 0,260" fill="#7B111E" />
+              <polygon points="400,0 195,145 400,260" fill="#6B0E19" />
+              <polygon points="0,260 200,122 400,260" fill="#8C1524" />
+              <polyline
+                points="0,260 200,122 400,260"
+                fill="none"
+                stroke="#C8A97E"
+                strokeOpacity="0.6"
+                strokeWidth="1.5"
+              />
+            </svg>
+
+            {/* Personalized Guest Address Plaque on Front Pocket */}
+            <div className="absolute inset-x-5 bottom-3.5 sm:bottom-4 text-center">
+              <div className="bg-[#24060A]/55 backdrop-blur-sm border border-[#E5D1B0]/40 rounded-xl px-4 py-2.5 shadow-inner">
+                <p className="text-[10px] tracking-[0.26em] uppercase text-[#F5B7B7] mb-0.5">
+                  {salutation || 'Trân trọng kính mời'}
+                </p>
+                <p className="font-editorial text-2xl sm:text-[26px] font-semibold text-[#FAF6F2] truncate">
+                  {guestName || 'Những Người Thương Yêu'}
+                </p>
+              </div>
+            </div>
+          </div>
+
+          {/* 4. Top Triangular Envelope Flap (Flips open upward in 3D) */}
+          <div
+            className={`absolute inset-x-0 top-0 h-[56%] origin-top transition-transform ease-in-out preserve-3d ${
+              isOpening ? 'z-10' : 'z-30'
+            }`}
+            style={{
+              transform: isOpening ? 'rotateX(175deg)' : 'rotateX(0deg)',
+              transitionDuration: '650ms',
+            }}
           >
-            <span>Chạm để mở thiệp</span>
+            <svg
+              viewBox="0 0 400 150"
+              preserveAspectRatio="none"
+              className="w-full h-full backface-hidden drop-shadow-[0_10px_16px_rgba(0,0,0,0.4)]"
+            >
+              <polygon points="0,0 400,0 200,145" fill="#991A2B" />
+              <polyline
+                points="0,0 200,145 400,0"
+                fill="none"
+                stroke="#C8A97E"
+                strokeOpacity="0.8"
+                strokeWidth="1.8"
+              />
+            </svg>
+
+            <svg
+              viewBox="0 0 400 150"
+              preserveAspectRatio="none"
+              className="absolute inset-0 w-full h-full backface-hidden"
+              style={{ transform: 'rotateX(180deg)' }}
+            >
+              <polygon points="0,0 400,0 200,145" fill="#540A13" />
+            </svg>
+          </div>
+
+          {/* 5. Center Wax Seal ("MỞ THƯ") */}
+          <div
+            className={`absolute left-1/2 top-[52%] -translate-x-1/2 -translate-y-1/2 z-40 transition-all duration-300 ${
+              isOpening ? 'opacity-0 scale-75 pointer-events-none' : 'opacity-100 scale-100'
+            }`}
+          >
+            <div className="relative flex items-center justify-center">
+              <span className="absolute w-24 h-24 rounded-full border border-[#E5D1B0]/50 animate-pulse-ring" />
+              <div className="w-[78px] h-[78px] sm:w-[84px] sm:h-[84px] rounded-full bg-gradient-to-br from-[#B82235] via-[#7B111E] to-[#4A0810] shadow-[0_10px_28px_rgba(0,0,0,0.55)] group-hover:scale-105 transition-transform duration-300 border-2 border-[#E5D1B0]/90 flex flex-col items-center justify-center text-[#FAF6F2]">
+                <Heart className="w-4 h-4 fill-[#FAF6F2] mb-1" />
+                <span className="text-[10px] tracking-[0.18em] uppercase font-semibold">
+                  Mở Thư
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* Bottom Prompt */}
+        <div className="mt-6 text-center">
+          <span className="inline-flex items-center gap-2 text-xs tracking-[0.22em] uppercase text-[#E5D1B0] group-hover:text-white transition-colors">
+            <span>Chạm vào phong thư để mở</span>
             <ArrowRight className="w-3.5 h-3.5 animate-pulse" />
-          </button>
+          </span>
         </div>
       </div>
     </div>
