@@ -24,7 +24,7 @@ export const DateCalendarSection: React.FC<DateCalendarSectionProps> = ({
       <div className="px-4 pb-8">
         <div className="grid grid-cols-3 gap-2">
           {[
-            { src: '/photos/VHH_5910.jpg', num: '17' },
+            { src: '/photos/triptych-17.jpg', num: '17' },
             { src: '/photos/triptych-12.jpg', num: '12' },
             { src: '/photos/VHH_6482.jpg', num: '26' },
           ].map((item, idx) => (
