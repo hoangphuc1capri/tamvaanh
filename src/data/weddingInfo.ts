@@ -13,7 +13,7 @@ export const weddingData = {
     bride: {
       name: 'Vũ Thị Vân Anh',
       shortName: 'Vân Anh',
-      avatar: '/photos/VHH_5756.jpg',
+      avatar: '/photos/bride-avatar.jpg',
     },
   },
 
