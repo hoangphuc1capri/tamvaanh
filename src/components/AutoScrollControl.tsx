@@ -9,7 +9,7 @@ export const AutoScrollControl: React.FC<AutoScrollControlProps> = ({ active }) 
   const [isAutoScrolling, setIsAutoScrolling] = useState(false);
   const isScrollingRef = useRef(false);
   const rafRef = useRef<number>(0);
-  const accumRef = useRef(0);
+  const scrollPosRef = useRef(0);
 
   // Start gentle auto-scroll shortly after envelope opens
   useEffect(() => {
@@ -20,39 +20,40 @@ export const AutoScrollControl: React.FC<AutoScrollControlProps> = ({ active }) 
     }
 
     const timer = window.setTimeout(() => {
+      scrollPosRef.current = window.pageYOffset || document.documentElement.scrollTop || 0;
       setIsAutoScrolling(true);
       isScrollingRef.current = true;
-    }, 1100);
+    }, 1000);
 
     return () => window.clearTimeout(timer);
   }, [active]);
 
-  // Smooth rAF scroll loop
+  // Smooth rAF scroll loop (temporarily overrides CSS scroll-behavior: smooth so mobile Safari/Chrome scrolls cleanly)
   useEffect(() => {
     if (!isAutoScrolling) {
       cancelAnimationFrame(rafRef.current);
       return;
     }
 
+    const htmlEl = document.documentElement;
+    const prevScrollBehavior = htmlEl.style.scrollBehavior;
+    htmlEl.style.scrollBehavior = 'auto';
+
+    scrollPosRef.current = window.pageYOffset || htmlEl.scrollTop || 0;
     let lastTime = performance.now();
-    accumRef.current = 0;
 
     const step = (now: number) => {
       if (!isScrollingRef.current) return;
       const dt = Math.min(now - lastTime, 64);
       lastTime = now;
 
-      // ~42px per second for comfortable reading
-      accumRef.current += (dt / 1000) * 42;
-      if (accumRef.current >= 1) {
-        const px = Math.floor(accumRef.current);
-        accumRef.current -= px;
-        window.scrollBy(0, px);
-      }
+      // ~44px per second for comfortable reading on mobile & desktop
+      scrollPosRef.current += (dt / 1000) * 44;
+      window.scrollTo(0, scrollPosRef.current);
 
-      const atBottom =
-        window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4;
-      if (atBottom) {
+      const maxScroll =
+        Math.max(htmlEl.scrollHeight, document.body.scrollHeight) - window.innerHeight;
+      if (maxScroll > 20 && scrollPosRef.current >= maxScroll - 4) {
         isScrollingRef.current = false;
         setIsAutoScrolling(false);
         return;
@@ -62,28 +63,40 @@ export const AutoScrollControl: React.FC<AutoScrollControlProps> = ({ active }) 
     };
 
     rafRef.current = requestAnimationFrame(step);
-    return () => cancelAnimationFrame(rafRef.current);
+    return () => {
+      cancelAnimationFrame(rafRef.current);
+      htmlEl.style.scrollBehavior = prevScrollBehavior;
+    };
   }, [isAutoScrolling]);
 
-  // Pause auto-scroll on user tap/click, wheel, or touch swipe
+  // Pause auto-scroll when user taps/clicks, scrolls with wheel, or swipes on mobile
   useEffect(() => {
     if (!isAutoScrolling) return;
 
-    const pause = (e: Event) => {
-      const target = e.target as HTMLElement | null;
-      if (target?.closest('[data-autoscroll-control="true"]')) return;
-      isScrollingRef.current = false;
-      setIsAutoScrolling(false);
-    };
+    let detach = () => {};
+    // Small grace delay so the tap that started auto-scroll doesn't immediately cancel it
+    const armTimer = window.setTimeout(() => {
+      const pause = (e: Event) => {
+        const target = e.target as HTMLElement | null;
+        if (target?.closest('[data-autoscroll-control="true"]')) return;
+        isScrollingRef.current = false;
+        setIsAutoScrolling(false);
+      };
 
-    window.addEventListener('pointerdown', pause, { passive: true });
-    window.addEventListener('wheel', pause, { passive: true });
-    window.addEventListener('touchmove', pause, { passive: true });
+      window.addEventListener('touchstart', pause, { passive: true });
+      window.addEventListener('mousedown', pause, { passive: true });
+      window.addEventListener('wheel', pause, { passive: true });
+
+      detach = () => {
+        window.removeEventListener('touchstart', pause);
+        window.removeEventListener('mousedown', pause);
+        window.removeEventListener('wheel', pause);
+      };
+    }, 250);
 
     return () => {
-      window.removeEventListener('pointerdown', pause);
-      window.removeEventListener('wheel', pause);
-      window.removeEventListener('touchmove', pause);
+      window.clearTimeout(armTimer);
+      detach();
     };
   }, [isAutoScrolling]);
 
@@ -91,6 +104,9 @@ export const AutoScrollControl: React.FC<AutoScrollControlProps> = ({ active }) 
 
   const toggleAutoScroll = () => {
     const next = !isAutoScrolling;
+    if (next) {
+      scrollPosRef.current = window.pageYOffset || document.documentElement.scrollTop || 0;
+    }
     isScrollingRef.current = next;
     setIsAutoScrolling(next);
   };
