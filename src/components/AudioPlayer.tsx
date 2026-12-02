@@ -8,7 +8,7 @@ interface AudioPlayerProps {
 export const AudioPlayer: React.FC<AudioPlayerProps> = ({ autoPlayTrigger }) => {
   const [isPlaying, setIsPlaying] = useState(false);
   const audioRef = useRef<HTMLAudioElement | null>(null);
-  const audioSrc = '/wedding-music2.m4a';
+  const audioSrc = '/wedding-music.mp3';
 
   const startPlayback = () => {
     if (!audioRef.current) return;
