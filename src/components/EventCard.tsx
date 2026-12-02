@@ -71,7 +71,7 @@ export const EventCard: React.FC<EventCardProps> = ({ isBrideParents = false }) 
                 <img
                   src={couple.bride.avatar}
                   alt={couple.bride.name}
-                  className="w-full h-full object-cover object-top"
+                  className="w-full h-full object-cover object-top scale-[2.3] origin-[50%_14%]"
                 />
               </div>
               <p className="text-[9px] tracking-[0.18em] uppercase text-[#2B1F20] font-semibold">
@@ -94,7 +94,7 @@ export const EventCard: React.FC<EventCardProps> = ({ isBrideParents = false }) 
                 <img
                   src={couple.groom.avatar}
                   alt={couple.groom.name}
-                  className="w-full h-full object-cover object-top"
+                  className="w-full h-full object-cover object-top scale-[2.2] origin-[46%_16%]"
                 />
               </div>
               <p className="text-[9px] tracking-[0.18em] uppercase text-[#2B1F20] font-semibold">

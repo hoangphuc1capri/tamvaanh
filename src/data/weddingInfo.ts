@@ -8,7 +8,7 @@ export const weddingData = {
     groom: {
       name: 'Nguyễn Minh Tâm',
       shortName: 'Minh Tâm',
-      avatar: '/photos/VHH_6248.jpg',
+      avatar: '/photos/groom-avatar.jpg',
     },
     bride: {
       name: 'Vũ Thị Vân Anh',
