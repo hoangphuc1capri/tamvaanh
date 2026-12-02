@@ -348,7 +348,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
               {[
                 { key: 'all' as const, label: 'Tất cả thiệp' },
                 { key: 'groom' as const, label: 'Cô dâu & Chú rể' },
-                { key: 'bride' as const, label: 'Nhà gái (Bác Bằng & Lành)' },
+                { key: 'bride' as const, label: 'Nhà gái (Bác Phương & Lành)' },
               ].map((s) => (
                 <button
                   key={s.key}

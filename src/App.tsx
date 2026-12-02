@@ -110,7 +110,7 @@ export const App: React.FC = () => {
     } else if (isBrideParents) {
       const baseTitle = currentGuest?.name
         ? `Thiệp Cưới ${currentGuest.salutation || 'Kính gửi'} ${currentGuest.name} | Gia Đình Nhà Gái — Tiệc Cưới Vân Anh & Minh Tâm`
-        : 'Thiệp Cưới Nhà Gái | Ông Vũ Văn Bằng & Bà Nguyễn Thị Lành — Tiệc Cưới Vân Anh & Minh Tâm';
+        : 'Thiệp Cưới Nhà Gái | Ông Vũ Ngọc Phương & Bà Nguyễn Thị Lành — Tiệc Cưới Vân Anh & Minh Tâm';
       applySeoMeta({
         title: baseTitle,
         description: `Gia đình Ông ${weddingData.brideParents.father} & Bà ${weddingData.brideParents.mother} trân trọng kính mời ${currentGuest?.name || 'Quý khách'} đến dự Tiệc Cưới của hai cháu Vân Anh & Minh Tâm — 11:00, Thứ Năm · 17.12.2026.`,

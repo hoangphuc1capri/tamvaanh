@@ -130,7 +130,7 @@ export const GuestModal: React.FC<GuestModalProps> = ({ guest, onSave, onClose }
                     : 'bg-[#FAF6F2] text-[#3D2E2E] border-[#E6DCD8] hover:border-[#7B111E]'
                 }`}
               >
-                Nhà gái (Bác Bằng &amp; Lành)
+                Nhà gái (Bác Phương &amp; Lành)
               </button>
             </div>
           </div>
@@ -201,7 +201,7 @@ export const GuestModal: React.FC<GuestModalProps> = ({ guest, onSave, onClose }
             <p className="font-semibold text-[#7B111E] mb-1">Xem trước lời mời:</p>
             {side === 'bride' ? (
               <p>
-                “{salutation} <strong>{name || 'Tên khách'}</strong>, Gia đình Ông Vũ Văn Bằng &amp; Bà Nguyễn Thị Lành trân trọng kính mời{' '}
+                “{salutation} <strong>{name || 'Tên khách'}</strong>, Gia đình Ông Vũ Ngọc Phương &amp; Bà Nguyễn Thị Lành trân trọng kính mời{' '}
                 <strong className="text-[#7B111E]">{pronoun || 'Quý khách'}</strong> đến dự Tiệc Cưới của hai cháu Vân Anh &amp; Minh Tâm...”
               </p>
             ) : (

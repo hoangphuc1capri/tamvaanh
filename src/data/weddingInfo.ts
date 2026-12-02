@@ -18,7 +18,7 @@ export const weddingData = {
   },
 
   brideParents: {
-    father: 'Vũ Văn Bằng',
+    father: 'Vũ Ngọc Phương',
     mother: 'Nguyễn Thị Lành',
     familyTitle: 'Gia Đình Nhà Gái',
     ceremonyTitle: 'Tiệc Cưới',
