@@ -56,7 +56,7 @@ export const GallerySection: React.FC = () => {
             <div className="grid grid-cols-12 gap-2 items-end">
               <div className="col-span-7 aspect-[3/3.6] rounded-xl overflow-hidden shadow-sm">
                 <img
-                  src="/photos/VHH_6165.jpg"
+                  src="/photos/VHH_5910.jpg"
                   alt="Minh Tâm & Vân Anh"
                   className="w-full h-full object-cover object-top"
                 />
