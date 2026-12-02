@@ -40,9 +40,9 @@ export const GallerySection: React.FC = () => {
             {/* Featured Left Portrait Photo */}
             <div className="relative aspect-[3/4] rounded-xl overflow-hidden shadow-md border border-[#E6DCD8]">
               <img
-                src="/photos/VHH_5904.jpg"
+                src="/photos/moments-forever.jpg"
                 alt="Trọn Đời Gắn Kết"
-                className="w-full h-full object-cover object-top"
+                className="w-full h-full object-cover object-right-top"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-[#1B090D]/60 via-transparent to-transparent" />
               <span className="absolute bottom-2 inset-x-2 text-center text-[9px] tracking-[0.2em] uppercase text-[#FAF6F2]/95 font-medium">
