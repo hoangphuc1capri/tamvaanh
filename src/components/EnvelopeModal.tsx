@@ -80,7 +80,7 @@ export const EnvelopeModal: React.FC<EnvelopeModalProps> = ({
         </div>
 
         {/* 3D Physical Envelope */}
-        <div className="relative w-full h-[250px] sm:h-[270px] perspective-1600">
+        <div className="relative w-full h-[290px] sm:h-[315px] perspective-1600">
           {/* 1. Envelope Inner Back */}
           <div className="absolute inset-0 rounded-2xl bg-[#4A0810] border border-[#C8A97E]/45 shadow-[0_25px_70px_rgba(0,0,0,0.65)]" />
 
@@ -111,15 +111,15 @@ export const EnvelopeModal: React.FC<EnvelopeModalProps> = ({
           {/* 3. Front Envelope Pocket (Left, Right, Bottom Triangular Flaps) */}
           <div className="absolute inset-0 z-20 rounded-2xl overflow-hidden pointer-events-none">
             <svg
-              viewBox="0 0 400 260"
+              viewBox="0 0 400 300"
               preserveAspectRatio="none"
               className="w-full h-full drop-shadow-md"
             >
-              <polygon points="0,0 205,145 0,260" fill="#7B111E" />
-              <polygon points="400,0 195,145 400,260" fill="#6B0E19" />
-              <polygon points="0,260 200,122 400,260" fill="#8C1524" />
+              <polygon points="0,0 205,155 0,300" fill="#7B111E" />
+              <polygon points="400,0 195,155 400,300" fill="#6B0E19" />
+              <polygon points="0,300 200,132 400,300" fill="#8C1524" />
               <polyline
-                points="0,260 200,122 400,260"
+                points="0,300 200,132 400,300"
                 fill="none"
                 stroke="#C8A97E"
                 strokeOpacity="0.6"
@@ -127,18 +127,18 @@ export const EnvelopeModal: React.FC<EnvelopeModalProps> = ({
               />
             </svg>
 
-            {/* Personalized Guest Address Plaque on Front Pocket */}
-            <div className="absolute inset-x-4 sm:inset-x-5 bottom-3 sm:bottom-3.5 text-center">
-              <div className="bg-[#24060A]/60 backdrop-blur-sm border border-[#E5D1B0]/40 rounded-xl px-3.5 py-2 shadow-inner">
+            {/* Personalized Guest Address Plaque on Front Pocket (Spacious padding & line spacing) */}
+            <div className="absolute inset-x-4 sm:inset-x-5 bottom-4 sm:bottom-5 text-center">
+              <div className="bg-[#24060A]/60 backdrop-blur-sm border border-[#E5D1B0]/40 rounded-2xl px-4 py-3.5 sm:py-4 space-y-1.5 shadow-inner">
                 {isBrideParents && (
-                  <p className="text-[11px] sm:text-xs text-[#E5D1B0] font-medium tracking-wide mb-0.5 truncate">
+                  <p className="text-xs sm:text-[13px] text-[#E5D1B0] font-medium tracking-wide truncate">
                     Ông {weddingData.brideParents.father} &amp; Bà {weddingData.brideParents.mother}
                   </p>
                 )}
-                <p className="text-[10px] tracking-[0.26em] uppercase text-[#F5B7B7] mb-0.5">
+                <p className="text-[10px] tracking-[0.28em] uppercase text-[#F5B7B7]">
                   {salutation || 'Trân trọng kính mời'}
                 </p>
-                <p className="font-editorial text-2xl sm:text-[26px] font-semibold text-[#FAF6F2] truncate">
+                <p className="font-editorial text-2xl sm:text-[26px] font-semibold text-[#FAF6F2] pt-0.5 truncate">
                   {guestName || 'Những Người Thương Yêu'}
                 </p>
               </div>
@@ -147,7 +147,7 @@ export const EnvelopeModal: React.FC<EnvelopeModalProps> = ({
 
           {/* 4. Top Triangular Envelope Flap (Flips open upward in 3D) */}
           <div
-            className={`absolute inset-x-0 top-0 h-[56%] origin-top transition-transform ease-in-out preserve-3d ${
+            className={`absolute inset-x-0 top-0 h-[48%] origin-top transition-transform ease-in-out preserve-3d ${
               isOpening ? 'z-10' : 'z-30'
             }`}
             style={{
@@ -156,13 +156,13 @@ export const EnvelopeModal: React.FC<EnvelopeModalProps> = ({
             }}
           >
             <svg
-              viewBox="0 0 400 150"
+              viewBox="0 0 400 140"
               preserveAspectRatio="none"
               className="w-full h-full backface-hidden drop-shadow-[0_10px_16px_rgba(0,0,0,0.4)]"
             >
-              <polygon points="0,0 400,0 200,145" fill="#991A2B" />
+              <polygon points="0,0 400,0 200,135" fill="#991A2B" />
               <polyline
-                points="0,0 200,145 400,0"
+                points="0,0 200,135 400,0"
                 fill="none"
                 stroke="#C8A97E"
                 strokeOpacity="0.8"
@@ -171,18 +171,18 @@ export const EnvelopeModal: React.FC<EnvelopeModalProps> = ({
             </svg>
 
             <svg
-              viewBox="0 0 400 150"
+              viewBox="0 0 400 140"
               preserveAspectRatio="none"
               className="absolute inset-0 w-full h-full backface-hidden"
               style={{ transform: 'rotateX(180deg)' }}
             >
-              <polygon points="0,0 400,0 200,145" fill="#540A13" />
+              <polygon points="0,0 400,0 200,135" fill="#540A13" />
             </svg>
           </div>
 
-          {/* 5. Center Wax Seal ("MỞ THƯ") with Multi-Layer Pulse & Shimmer */}
+          {/* 5. Center Wax Seal ("MỞ THIỆP") with Multi-Layer Pulse & Shimmer */}
           <div
-            className={`absolute left-1/2 top-[48%] -translate-x-1/2 -translate-y-1/2 z-40 transition-all duration-300 ${
+            className={`absolute left-1/2 top-[41%] -translate-x-1/2 -translate-y-1/2 z-40 transition-all duration-300 ${
               isOpening ? 'opacity-0 scale-75 pointer-events-none' : 'opacity-100 scale-100'
             }`}
           >
@@ -195,8 +195,8 @@ export const EnvelopeModal: React.FC<EnvelopeModalProps> = ({
               <span className="absolute w-20 h-20 rounded-full bg-[#E5D1B0]/25 blur-md animate-pulse" />
               <div className="relative overflow-hidden w-[78px] h-[78px] sm:w-[84px] sm:h-[84px] rounded-full bg-gradient-to-br from-[#C42539] via-[#7B111E] to-[#4A0810] shadow-[0_10px_30px_rgba(200,169,126,0.35),0_8px_24px_rgba(0,0,0,0.55)] group-hover:scale-110 active:scale-95 transition-transform duration-300 border-2 border-[#E5D1B0] flex flex-col items-center justify-center text-[#FAF6F2]">
                 <Heart className="w-4 h-4 fill-[#FAF6F2] mb-1 animate-pulse" />
-                <span className="text-[10px] tracking-[0.18em] uppercase font-semibold">
-                  Mở Thư
+                <span className="text-[10px] tracking-[0.16em] uppercase font-semibold">
+                  Mở Thiệp
                 </span>
               </div>
             </div>
@@ -206,7 +206,7 @@ export const EnvelopeModal: React.FC<EnvelopeModalProps> = ({
         {/* Bottom Prompt */}
         <div className="mt-6 text-center">
           <span className="inline-flex items-center gap-2 text-xs tracking-[0.22em] uppercase text-[#E5D1B0] group-hover:text-white transition-colors">
-            <span>Chạm vào phong thư để mở</span>
+            <span>Chạm để mở thiệp</span>
             <ArrowRight className="w-3.5 h-3.5 animate-pulse" />
           </span>
         </div>
