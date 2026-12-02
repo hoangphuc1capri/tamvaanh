@@ -185,8 +185,8 @@ const server = http.createServer(async (req, res) => {
         res.end('Server Error');
       } else {
         if (contentType === 'text/html' && (pathname.toLowerCase().includes('/nha-gai') || parsedUrl.searchParams.get('side') === 'bride')) {
-          const brideTitle = 'Thiệp Cưới Nhà Gái | Ông Vũ Ngọc Phương &amp; Bà Nguyễn Thị Lành — Tiệc Cưới Vân Anh &amp; Minh Tâm';
-          const brideDesc = 'Gia đình Ông Vũ Ngọc Phương &amp; Bà Nguyễn Thị Lành trân trọng kính mời Quý khách đến dự Tiệc Cưới của hai cháu Vân Anh &amp; Minh Tâm — 11:00, Thứ Năm · 17.12.2026 tại Thôn 16, Hòa Ninh, Lâm Đồng.';
+          const brideTitle = 'Thiệp Mời Thành Hôn | Vân Anh &amp; Minh Tâm — 17.12.2026';
+          const brideDesc = 'Gia đình Ông Vũ Ngọc Phương &amp; Bà Nguyễn Thị Lành trân trọng kính mời Quý khách đến dự lễ Thành Hôn của hai cháu Vân Anh &amp; Minh Tâm — 11:00, Thứ Năm · 17.12.2026 tại Thôn 16, Hòa Ninh, Lâm Đồng.';
           let html = content.toString('utf-8');
           html = html
             .replace(/<title>[\s\S]*?<\/title>/i, `<title>${brideTitle}</title>`)

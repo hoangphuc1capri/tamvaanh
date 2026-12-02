@@ -59,7 +59,7 @@ export const EventCard: React.FC<EventCardProps> = ({ isBrideParents = false }) 
               Đại Diện Gia Đình Nhà Gái
             </h3>
             <div className="w-8 h-[1px] bg-[#C8A97E] mx-auto my-2.5" />
-            <p className="text-[11px] italic text-[#6E5D5E] max-w-xs mx-auto leading-relaxed">
+            <p className="text-[12px] italic text-[#6E5D5E] max-w-xs mx-auto leading-relaxed">
               &ldquo;Hôn nhân đơm hoa từ tình yêu lứa đôi và kết trái bằng sự gắn bó, đồng lòng vun đắp của hai gia đình.&rdquo;
             </p>
           </div>
@@ -207,19 +207,17 @@ export const EventCard: React.FC<EventCardProps> = ({ isBrideParents = false }) 
           {schedule.map((day, dIdx) => (
             <div
               key={dIdx}
-              className={`rounded-3xl p-4 sm:p-5 border transition-all ${
-                day.isMainDay
+              className={`rounded-3xl p-4 sm:p-5 border transition-all ${day.isMainDay
                   ? 'bg-gradient-to-b from-white via-[#FAF6F2] to-white border-[#C8A97E]/70 shadow-sm ring-1 ring-[#C8A97E]/25'
                   : 'bg-[#FAF6F2]/80 border-[#E6DCD8]'
-              }`}
+                }`}
             >
               {/* Day Header */}
               <div className="flex items-center justify-between pb-3 mb-3.5 border-b border-[#E6DCD8]">
                 <div>
                   <span
-                    className={`text-[10px] uppercase tracking-[0.18em] font-semibold ${
-                      day.isMainDay ? 'text-[#7B111E]' : 'text-[#6E5D5E]'
-                    }`}
+                    className={`text-[10px] uppercase tracking-[0.18em] font-semibold ${day.isMainDay ? 'text-[#7B111E]' : 'text-[#6E5D5E]'
+                      }`}
                   >
                     {day.dayOfWeek}
                   </span>

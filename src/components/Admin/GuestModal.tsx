@@ -202,7 +202,7 @@ export const GuestModal: React.FC<GuestModalProps> = ({ guest, onSave, onClose }
             {side === 'bride' ? (
               <p>
                 “{salutation} <strong>{name || 'Tên khách'}</strong>, Gia đình Ông Vũ Ngọc Phương &amp; Bà Nguyễn Thị Lành trân trọng kính mời{' '}
-                <strong className="text-[#7B111E]">{pronoun || 'Quý khách'}</strong> đến dự Tiệc Cưới của hai cháu Vân Anh &amp; Minh Tâm...”
+                <strong className="text-[#7B111E]">{pronoun || 'Quý khách'}</strong> đến dự lễ Thành Hôn của hai cháu Vân Anh &amp; Minh Tâm...”
               </p>
             ) : (
               <p>

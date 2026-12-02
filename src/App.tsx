@@ -9,6 +9,7 @@ import { HeroSection } from './components/HeroSection';
 import { EventCard } from './components/EventCard';
 import { DressCodeSection } from './components/DressCodeSection';
 import { LoveStory3D } from './components/LoveStory3D';
+import { DateCalendarSection } from './components/DateCalendarSection';
 import { GallerySection } from './components/GallerySection';
 import { WishesSection } from './components/WishesSection';
 import { Footer } from './components/Footer';
@@ -109,11 +110,11 @@ export const App: React.FC = () => {
       });
     } else if (isBrideParents) {
       const baseTitle = currentGuest?.name
-        ? `Thiệp Cưới ${currentGuest.salutation || 'Kính gửi'} ${currentGuest.name} | Gia Đình Nhà Gái — Tiệc Cưới Vân Anh & Minh Tâm`
-        : 'Thiệp Cưới Nhà Gái | Ông Vũ Ngọc Phương & Bà Nguyễn Thị Lành — Tiệc Cưới Vân Anh & Minh Tâm';
+        ? `Thiệp Mời Thành Hôn ${currentGuest.salutation || 'Kính gửi'} ${currentGuest.name} | Vân Anh & Minh Tâm`
+        : 'Thiệp Mời Thành Hôn | Vân Anh & Minh Tâm — 17.12.2026';
       applySeoMeta({
         title: baseTitle,
-        description: `Gia đình Ông ${weddingData.brideParents.father} & Bà ${weddingData.brideParents.mother} trân trọng kính mời ${currentGuest?.name || 'Quý khách'} đến dự Tiệc Cưới của hai cháu Vân Anh & Minh Tâm — 11:00, Thứ Năm · 17.12.2026.`,
+        description: `Gia đình Ông ${weddingData.brideParents.father} & Bà ${weddingData.brideParents.mother} trân trọng kính mời ${currentGuest?.name || 'Quý khách'} đến dự lễ Thành Hôn của hai cháu Vân Anh & Minh Tâm — 11:00, Thứ Năm · 17.12.2026.`,
         robots: 'index, follow',
         image: '/og-image.jpg',
       });
@@ -191,7 +192,7 @@ export const App: React.FC = () => {
           T<span className="italic text-2xl text-[#C8A97E] mx-0.5">&amp;</span>A
         </div>
         <p className="text-[10px] tracking-[0.28em] uppercase text-[#F5B7B7] font-semibold">
-          {isBrideParents ? 'Gia Đình Nhà Gái · Tiệc Cưới' : 'Save The Date'}
+          {isBrideParents ? 'Thiệp Mời Thành Hôn' : 'Save The Date'}
         </p>
         <h2 className="font-editorial text-2xl text-white mt-1">
           {isBrideParents
@@ -242,7 +243,11 @@ export const App: React.FC = () => {
           </p>
           {[
             { href: '#event-details', label: 'Sự Kiện & Timeline', icon: MapPin },
-            { href: '#story-3d', label: '3D Love Chapters', icon: Sparkles },
+            {
+              href: isBrideParents ? '#wedding-date' : '#story-3d',
+              label: isBrideParents ? 'Ngày Trọng Đại' : '3D Love Chapters',
+              icon: Sparkles,
+            },
             { href: '#lookbook', label: 'Our Moments', icon: Images },
             { href: '#rsvp-wishes', label: 'Xác Nhận & Lời Chúc', icon: MessageSquareHeart },
           ].map((nav) => {
@@ -317,7 +322,14 @@ export const App: React.FC = () => {
 
         <DressCodeSection />
 
-        <LoveStory3D />
+        {isBrideParents ? (
+          <DateCalendarSection
+            id="wedding-date"
+            className="bg-[#FAF6F2] py-10 border-t border-[#E6DCD8]"
+          />
+        ) : (
+          <LoveStory3D />
+        )}
 
         <GallerySection />
 

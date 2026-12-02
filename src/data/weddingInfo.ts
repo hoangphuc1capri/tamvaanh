@@ -21,7 +21,7 @@ export const weddingData = {
     father: 'Vũ Ngọc Phương',
     mother: 'Nguyễn Thị Lành',
     familyTitle: 'Gia Đình Nhà Gái',
-    ceremonyTitle: 'Tiệc Cưới',
+    ceremonyTitle: 'Thành Hôn',
   },
 
   groomParents: {
