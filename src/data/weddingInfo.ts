@@ -6,12 +6,12 @@ export const weddingData = {
 
   couple: {
     groom: {
-      name: 'Minh Tâm',
+      name: 'Nguyễn Minh Tâm',
       shortName: 'Minh Tâm',
       avatar: '/photos/VHH_6248.jpg',
     },
     bride: {
-      name: 'Vân Anh',
+      name: 'Vũ Thị Vân Anh',
       shortName: 'Vân Anh',
       avatar: '/photos/VHH_5756.jpg',
     },
@@ -22,6 +22,12 @@ export const weddingData = {
     mother: 'Nguyễn Thị Lành',
     familyTitle: 'Gia Đình Nhà Gái',
     ceremonyTitle: 'Tiệc Cưới',
+  },
+
+  groomParents: {
+    father: 'Nguyễn Minh Trung',
+    mother: 'Trần Thị Tiến',
+    familyTitle: 'Gia Đình Nhà Trai',
   },
 
   event: {

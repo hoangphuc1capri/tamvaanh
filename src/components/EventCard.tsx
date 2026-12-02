@@ -45,21 +45,72 @@ interface EventCardProps {
 }
 
 export const EventCard: React.FC<EventCardProps> = ({ isBrideParents = false }) => {
-  const { event, couple, schedule, brideParents } = weddingData;
+  const { event, couple, schedule, brideParents, groomParents } = weddingData;
 
   return (
-    <section id="event-details" className="px-6 py-10 bg-white border-y border-[#E6DCD8]">
+    <section id="event-details" className="px-5 py-10 bg-white border-y border-[#E6DCD8]">
       {isBrideParents && (
-        <div className="mb-6 pb-5 border-b border-[#E6DCD8] text-center">
-          <p className="text-[10px] tracking-[0.28em] uppercase text-[#A98A6C] font-semibold">
-            {brideParents.familyTitle}
-          </p>
-          <p className="font-editorial text-lg text-[#2B1F20] font-semibold mt-1">
-            Ông {brideParents.father} &amp; Bà {brideParents.mother}
-          </p>
-          <p className="text-[11px] italic text-[#6E5D5E] mt-1">
-            Trân trọng báo tin {brideParents.ceremonyTitle} của hai con
-          </p>
+        <div className="mb-8 pb-7 border-b border-[#E6DCD8]">
+          <div className="text-center mb-5">
+            <p className="text-[10px] tracking-[0.28em] uppercase text-[#A98A6C] font-semibold">
+              Hai Bên Gia Đình
+            </p>
+            <h3 className="font-editorial text-2xl sm:text-3xl text-[#7B111E] font-semibold mt-1">
+              Đại Diện Gia Đình Nhà Gái
+            </h3>
+            <div className="w-8 h-[1px] bg-[#C8A97E] mx-auto my-2.5" />
+            <p className="text-[11px] italic text-[#6E5D5E] max-w-xs mx-auto leading-relaxed">
+              &ldquo;Hôn nhân đơm hoa từ tình yêu lứa đôi và kết trái bằng sự gắn bó, đồng lòng vun đắp của hai gia đình.&rdquo;
+            </p>
+          </div>
+
+          <div className="grid grid-cols-2 gap-2.5">
+            {/* Nhà Gái Card */}
+            <div className="bg-[#FAF6F2]/60 rounded-2xl p-3.5 border border-[#7B111E]/55 text-center shadow-xs flex flex-col items-center">
+              <div className="w-16 h-16 rounded-full overflow-hidden border-2 border-[#C8A97E] shadow-sm mb-3">
+                <img
+                  src={couple.bride.avatar}
+                  alt={couple.bride.name}
+                  className="w-full h-full object-cover object-top"
+                />
+              </div>
+              <p className="text-[9px] tracking-[0.18em] uppercase text-[#2B1F20] font-semibold">
+                {brideParents.familyTitle}
+              </p>
+              <div className="text-[11px] text-[#3D2E2E] mt-1.5 space-y-0.5 leading-snug">
+                <p>Thân Phụ: {brideParents.father}</p>
+                <p>Thân Mẫu: {brideParents.mother}</p>
+              </div>
+              <div className="w-6 h-[1px] bg-[#E6DCD8] my-2.5" />
+              <p className="text-[9px] tracking-[0.18em] uppercase text-[#6E5D5E]">Cô Dâu</p>
+              <p className="font-editorial text-base sm:text-lg text-[#7B111E] font-semibold mt-0.5 leading-tight">
+                {couple.bride.name}
+              </p>
+            </div>
+
+            {/* Nhà Trai Card */}
+            <div className="bg-[#FAF6F2]/40 rounded-2xl p-3.5 border border-[#E6DCD8] text-center shadow-xs flex flex-col items-center">
+              <div className="w-16 h-16 rounded-full overflow-hidden border-2 border-[#E6DCD8] shadow-sm mb-3">
+                <img
+                  src={couple.groom.avatar}
+                  alt={couple.groom.name}
+                  className="w-full h-full object-cover object-top"
+                />
+              </div>
+              <p className="text-[9px] tracking-[0.18em] uppercase text-[#2B1F20] font-semibold">
+                {groomParents.familyTitle}
+              </p>
+              <div className="text-[11px] text-[#3D2E2E] mt-1.5 space-y-0.5 leading-snug">
+                <p>Thân Phụ: {groomParents.father}</p>
+                <p>Thân Mẫu: {groomParents.mother}</p>
+              </div>
+              <div className="w-6 h-[1px] bg-[#E6DCD8] my-2.5" />
+              <p className="text-[9px] tracking-[0.18em] uppercase text-[#6E5D5E]">Chú Rể</p>
+              <p className="font-editorial text-base sm:text-lg text-[#7B111E] font-semibold mt-0.5 leading-tight">
+                {couple.groom.name}
+              </p>
+            </div>
+          </div>
         </div>
       )}
 

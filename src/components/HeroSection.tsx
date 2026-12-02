@@ -89,10 +89,8 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
             <>
               <p>
                 Gia đình chúng tôi vô cùng vui mừng và hạnh phúc trân trọng báo tin lễ thành hôn của hai cháu:{' '}
-                <strong>{weddingData.couple.bride.shortName}</strong> (trưởng nữ của Ông{' '}
-                <strong>{weddingData.brideParents.father}</strong> &amp; Bà{' '}
-                <strong>{weddingData.brideParents.mother}</strong>) và{' '}
-                <strong>{weddingData.couple.groom.shortName}</strong>.
+                <strong>{weddingData.couple.bride.name}</strong> và{' '}
+                <strong>{weddingData.couple.groom.name}</strong>.
               </p>
               <p>
                 Trân trọng kính mời{' '}
