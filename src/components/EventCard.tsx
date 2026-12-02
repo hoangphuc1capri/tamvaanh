@@ -66,8 +66,8 @@ export const TimelineSection: React.FC = () => {
           <div
             key={dIdx}
             className={`rounded-3xl p-5 border transition-all ${day.isMainDay
-                ? 'bg-gradient-to-b from-white via-[#FAF6F2] to-white border-[#C8A97E]/70 shadow-sm ring-1 ring-[#C8A97E]/25'
-                : 'bg-[#FAF6F2]/80 border-[#E6DCD8]'
+              ? 'bg-gradient-to-b from-white via-[#FAF6F2] to-white border-[#C8A97E]/70 shadow-sm ring-1 ring-[#C8A97E]/25'
+              : 'bg-[#FAF6F2]/80 border-[#E6DCD8]'
               }`}
           >
             {/* Day Header */}
@@ -134,14 +134,12 @@ export const EventCard: React.FC<EventCardProps> = ({
       {isBrideParents && (
         <div className="mb-8 pb-7 border-b border-[#E6DCD8]">
           <div className="text-center mb-5">
-            <p className="text-xs tracking-[0.26em] uppercase text-[#A98A6C] font-semibold">
-              Hai Bên Gia Đình
-            </p>
+
             <h3 className="font-editorial text-[26px] sm:text-3xl text-[#7B111E] font-semibold mt-1">
-              Đại Diện Gia Đình Nhà Gái
+              Đại Diện Hai Bên Gia Đình
             </h3>
             <div className="w-8 h-[1px] bg-[#C8A97E] mx-auto my-2.5" />
-            <p className="text-[13px] italic text-[#6E5D5E] max-w-sm mx-auto leading-relaxed">
+            <p className="text-[14px] italic text-[#6E5D5E] max-w-sm mx-auto leading-relaxed">
               &ldquo;Hôn nhân đơm hoa từ tình yêu lứa đôi và kết trái bằng sự gắn bó, đồng lòng vun đắp của hai gia đình.&rdquo;
             </p>
           </div>
