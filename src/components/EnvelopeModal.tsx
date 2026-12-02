@@ -6,6 +6,7 @@ import { Heart, ArrowRight } from 'lucide-react';
 interface EnvelopeModalProps {
   guestName?: string;
   salutation?: string;
+  isBrideParents?: boolean;
   onStartOpen?: () => void;
   onOpen: () => void;
 }
@@ -13,6 +14,7 @@ interface EnvelopeModalProps {
 export const EnvelopeModal: React.FC<EnvelopeModalProps> = ({
   guestName,
   salutation,
+  isBrideParents = false,
   onStartOpen,
   onOpen,
 }) => {
@@ -45,15 +47,26 @@ export const EnvelopeModal: React.FC<EnvelopeModalProps> = ({
 
         {/* Top Header */}
         <div className="relative z-10 pt-8 px-6 text-center">
-          <p className="text-[10px] tracking-[0.35em] uppercase text-[#7B111E] font-semibold">
-            Wedding Invitation
+          <p className="text-[10px] tracking-[0.3em] uppercase text-[#7B111E] font-semibold">
+            {isBrideParents ? 'Gia Đình Nhà Gái · Trân Trọng Kính Mời' : 'Wedding Invitation'}
           </p>
           <div className="font-editorial text-5xl text-[#7B111E] mt-3 leading-none">
             T<span className="italic text-3xl text-[#A98A6C] mx-0.5">&amp;</span>A
           </div>
-          <p className="font-editorial text-lg text-[#2B1F20] tracking-[0.18em] uppercase mt-2">
-            {weddingData.couple.groom.shortName} &amp; {weddingData.couple.bride.shortName}
-          </p>
+          {isBrideParents ? (
+            <>
+              <p className="text-[11px] text-[#3D2E2E] font-semibold tracking-wider mt-2">
+                Ông {weddingData.brideParents.father} &amp; Bà {weddingData.brideParents.mother}
+              </p>
+              <p className="font-editorial text-base text-[#7B111E] tracking-[0.15em] uppercase mt-0.5">
+                {weddingData.brideParents.ceremonyTitle} · {weddingData.couple.bride.shortName} &amp; {weddingData.couple.groom.shortName}
+              </p>
+            </>
+          ) : (
+            <p className="font-editorial text-lg text-[#2B1F20] tracking-[0.18em] uppercase mt-2">
+              {weddingData.couple.groom.shortName} &amp; {weddingData.couple.bride.shortName}
+            </p>
+          )}
           <p className="text-xs text-[#6E5D5E] tracking-[0.2em] mt-1">17 · 12 · 2026</p>
         </div>
 

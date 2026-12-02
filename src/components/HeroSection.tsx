@@ -7,6 +7,7 @@ interface HeroSectionProps {
   guestName?: string;
   salutation?: string;
   pronoun: string;
+  isBrideParents?: boolean;
 }
 
 const DEC_2026_DAYS = [
@@ -21,11 +22,14 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
   guestName,
   salutation,
   pronoun,
+  isBrideParents = false,
 }) => {
-  const p = pronoun || 'bạn';
+  const p = pronoun || (isBrideParents ? 'Quý khách' : 'bạn');
   const greeting = guestName
-    ? `${salutation || 'Gửi'} ${guestName},`
-    : 'Gửi những người thương yêu,';
+    ? `${salutation || (isBrideParents ? 'Kính gửi' : 'Gửi')} ${guestName},`
+    : isBrideParents
+      ? 'Kính gửi Quý Khách,'
+      : 'Gửi những người thương yêu,';
 
   return (
     <section className="bg-[#FAF6F2]">
@@ -49,8 +53,15 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
             DATE
           </div>
           <p className="mt-3 text-xs tracking-[0.3em] uppercase text-[#FAF6F2]/90 font-medium">
-            {weddingData.couple.groom.shortName} &amp; {weddingData.couple.bride.shortName}
+            {isBrideParents
+              ? `${weddingData.couple.bride.shortName} & ${weddingData.couple.groom.shortName}`
+              : `${weddingData.couple.groom.shortName} & ${weddingData.couple.bride.shortName}`}
           </p>
+          {isBrideParents && (
+            <p className="mt-1 text-[10px] tracking-[0.22em] uppercase text-[#E5D1B0]">
+              {weddingData.brideParents.familyTitle} · {weddingData.brideParents.ceremonyTitle}
+            </p>
+          )}
         </div>
       </div>
 
@@ -63,8 +74,10 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
           <span className="font-editorial text-5xl text-[#7B111E] -ml-2 translate-y-3">A</span>
         </div>
 
-        <p className="text-[11px] uppercase tracking-[0.28em] text-[#7B111E] font-semibold mb-4">
-          {weddingData.couple.groom.shortName} &amp; {weddingData.couple.bride.shortName} · Wedding Letter
+        <p className="text-[11px] uppercase tracking-[0.24em] text-[#7B111E] font-semibold mb-4">
+          {isBrideParents
+            ? `Ông ${weddingData.brideParents.father} & Bà ${weddingData.brideParents.mother}`
+            : `${weddingData.couple.groom.shortName} & ${weddingData.couple.bride.shortName} · Wedding Letter`}
         </p>
 
         {/* Personalized Letter */}
@@ -72,27 +85,55 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
           <p className="font-editorial text-xl text-[#7B111E] font-semibold">
             {greeting}
           </p>
-          <p>
-            Người ta thường nói 10 năm là một cột mốc dài, nhưng với chúng mình, 10 năm lại trôi qua thật nhanh vì luôn có nhau đồng hành. Chúng mình đã cùng nhau đi qua những năm tháng tuổi trẻ, cùng trưởng thành, cùng chia sẻ mọi vui buồn.
-          </p>
-          <p>
-            Sắp tới đây, câu chuyện của chúng mình sẽ chính thức bước sang một chương mới hạnh phúc hơn – chương của <strong>“Vợ và Chồng”</strong>. Chúng mình tin rằng, đám cưới này không phải là cái kết, mà là điểm khởi đầu cho một hành trình trăm năm hạnh phúc phía trước.
-          </p>
-          <p>
-            Sự hiện diện và những lời chúc phúc của{' '}
-            <strong className="text-[#7B111E] font-bold underline decoration-[#7B111E]/30 underline-offset-2">
-              {p}
-            </strong>{' '}
-            chính là mảnh ghép hoàn hảo nhất cho ngày vui của chúng mình. Chúng mình sẽ thật hạnh phúc khi có{' '}
-            <strong className="text-[#7B111E] font-bold underline decoration-[#7B111E]/30 underline-offset-2">
-              {p}
-            </strong>{' '}
-            ở đó để cùng chia sẻ niềm vui và chứng kiến khoảnh khắc thiêng liêng này. Hẹn gặp{' '}
-            <strong className="text-[#7B111E] font-bold underline decoration-[#7B111E]/30 underline-offset-2">
-              {p}
-            </strong>{' '}
-            trong ngày đặc biệt nhất của {getCoupleSelfTerm(p)} nhé!
-          </p>
+          {isBrideParents ? (
+            <>
+              <p>
+                Gia đình chúng tôi vô cùng vui mừng và hạnh phúc trân trọng báo tin lễ thành hôn của hai cháu:{' '}
+                <strong>{weddingData.couple.bride.shortName}</strong> (trưởng nữ của Ông{' '}
+                <strong>{weddingData.brideParents.father}</strong> &amp; Bà{' '}
+                <strong>{weddingData.brideParents.mother}</strong>) và{' '}
+                <strong>{weddingData.couple.groom.shortName}</strong>.
+              </p>
+              <p>
+                Trân trọng kính mời{' '}
+                <strong className="text-[#7B111E] font-bold underline decoration-[#7B111E]/30 underline-offset-2">
+                  {p}
+                </strong>{' '}
+                cùng gia đình bớt chút thời gian quý báu đến dự bữa tiệc thân mật chung vui cùng gia đình chúng tôi nhân ngày trọng đại của hai cháu.
+              </p>
+              <p>
+                Sự hiện diện và những lời chúc phúc tốt đẹp của{' '}
+                <strong className="text-[#7B111E] font-bold underline decoration-[#7B111E]/30 underline-offset-2">
+                  {p}
+                </strong>{' '}
+                là niềm vinh hạnh lớn lao, góp phần làm cho ngày vui của gia đình chúng tôi và hai cháu thêm phần trọn vẹn, ấm áp. Gia đình chúng tôi rất hân hạnh được đón tiếp!
+              </p>
+            </>
+          ) : (
+            <>
+              <p>
+                Người ta thường nói 10 năm là một cột mốc dài, nhưng với chúng mình, 10 năm lại trôi qua thật nhanh vì luôn có nhau đồng hành. Chúng mình đã cùng nhau đi qua những năm tháng tuổi trẻ, cùng trưởng thành, cùng chia sẻ mọi vui buồn.
+              </p>
+              <p>
+                Sắp tới đây, câu chuyện của chúng mình sẽ chính thức bước sang một chương mới hạnh phúc hơn – chương của <strong>“Vợ và Chồng”</strong>. Chúng mình tin rằng, đám cưới này không phải là cái kết, mà là điểm khởi đầu cho một hành trình trăm năm hạnh phúc phía trước.
+              </p>
+              <p>
+                Sự hiện diện và những lời chúc phúc của{' '}
+                <strong className="text-[#7B111E] font-bold underline decoration-[#7B111E]/30 underline-offset-2">
+                  {p}
+                </strong>{' '}
+                chính là mảnh ghép hoàn hảo nhất cho ngày vui của chúng mình. Chúng mình sẽ thật hạnh phúc khi có{' '}
+                <strong className="text-[#7B111E] font-bold underline decoration-[#7B111E]/30 underline-offset-2">
+                  {p}
+                </strong>{' '}
+                ở đó để cùng chia sẻ niềm vui và chứng kiến khoảnh khắc thiêng liêng này. Hẹn gặp{' '}
+                <strong className="text-[#7B111E] font-bold underline decoration-[#7B111E]/30 underline-offset-2">
+                  {p}
+                </strong>{' '}
+                trong ngày đặc biệt nhất của {getCoupleSelfTerm(p)} nhé!
+              </p>
+            </>
+          )}
         </div>
       </div>
 

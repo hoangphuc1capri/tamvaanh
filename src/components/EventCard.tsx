@@ -40,20 +40,48 @@ const TimelineIcon: React.FC<{ type: 'tea' | 'music' | 'rings' | 'feast' }> = ({
   );
 };
 
-export const EventCard: React.FC = () => {
-  const { event, couple, schedule } = weddingData;
+interface EventCardProps {
+  isBrideParents?: boolean;
+}
+
+export const EventCard: React.FC<EventCardProps> = ({ isBrideParents = false }) => {
+  const { event, couple, schedule, brideParents } = weddingData;
 
   return (
     <section id="event-details" className="px-6 py-10 bg-white border-y border-[#E6DCD8]">
+      {isBrideParents && (
+        <div className="mb-6 pb-5 border-b border-[#E6DCD8] text-center">
+          <p className="text-[10px] tracking-[0.28em] uppercase text-[#A98A6C] font-semibold">
+            {brideParents.familyTitle}
+          </p>
+          <p className="font-editorial text-lg text-[#2B1F20] font-semibold mt-1">
+            Ông {brideParents.father} &amp; Bà {brideParents.mother}
+          </p>
+          <p className="text-[11px] italic text-[#6E5D5E] mt-1">
+            Trân trọng báo tin {brideParents.ceremonyTitle} của hai con
+          </p>
+        </div>
+      )}
+
       {/* Couple Editorial Heading */}
       <div className="relative text-center py-4">
         <span className="absolute inset-0 flex items-center justify-center font-editorial text-7xl text-[#7B111E]/5 select-none pointer-events-none">
           &amp;
         </span>
         <h2 className="font-editorial text-3xl sm:text-4xl text-[#7B111E] tracking-[0.12em] uppercase leading-tight relative">
-          {couple.groom.shortName}
-          <br />
-          {couple.bride.shortName}
+          {isBrideParents ? (
+            <>
+              {couple.bride.shortName}
+              <br />
+              {couple.groom.shortName}
+            </>
+          ) : (
+            <>
+              {couple.groom.shortName}
+              <br />
+              {couple.bride.shortName}
+            </>
+          )}
         </h2>
         <div className="w-[1px] h-10 bg-[#7B111E]/30 mx-auto my-5" />
       </div>

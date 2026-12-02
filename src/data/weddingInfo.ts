@@ -17,6 +17,13 @@ export const weddingData = {
     },
   },
 
+  brideParents: {
+    father: 'Vũ Văn Bằng',
+    mother: 'Nguyễn Thị Lành',
+    familyTitle: 'Gia Đình Nhà Gái',
+    ceremonyTitle: 'Tiệc Cưới',
+  },
+
   event: {
     title: 'Lễ Thành Hôn & Tiệc Cưới',
     time: '11:00',

@@ -30,6 +30,7 @@ function getCountdown(targetIso: string) {
 export const App: React.FC = () => {
   const [isAdminView, setIsAdminView] = useState(false);
   const [isAdminAuth, setIsAdminAuth] = useState(false);
+  const [isBrideParentsRoute, setIsBrideParentsRoute] = useState(false);
 
   const [currentGuest, setCurrentGuest] = useState<Guest | null>(null);
   const [isEnvelopeOpen, setIsEnvelopeOpen] = useState(false);
@@ -53,6 +54,10 @@ export const App: React.FC = () => {
       const isAuth = sessionStorage.getItem('tamvaanh_admin_auth') === 'true';
       setIsAdminAuth(isAuth);
       return;
+    }
+
+    if (pathname.includes('/nha-gai') || params.get('side') === 'bride') {
+      setIsBrideParentsRoute(true);
     }
 
     const toSlug = params.get('to');
@@ -91,6 +96,8 @@ export const App: React.FC = () => {
     }
   }, []);
 
+  const isBrideParents = isBrideParentsRoute || currentGuest?.side === 'bride';
+
   useEffect(() => {
     if (isAdminView) {
       applySeoMeta({
@@ -98,6 +105,16 @@ export const App: React.FC = () => {
         description:
           'Trang quản lý danh sách khách mời, tạo link thiệp mời cá nhân hóa và theo dõi lời chúc ngày cưới của Minh Tâm & Vân Anh.',
         robots: 'noindex, nofollow',
+        image: '/og-image.jpg',
+      });
+    } else if (isBrideParents) {
+      const baseTitle = currentGuest?.name
+        ? `Thiệp Cưới ${currentGuest.salutation || 'Kính gửi'} ${currentGuest.name} | Gia Đình Nhà Gái — Tiệc Cưới Vân Anh & Minh Tâm`
+        : 'Thiệp Cưới Nhà Gái | Ông Vũ Văn Bằng & Bà Nguyễn Thị Lành — Tiệc Cưới Vân Anh & Minh Tâm';
+      applySeoMeta({
+        title: baseTitle,
+        description: `Gia đình Ông ${weddingData.brideParents.father} & Bà ${weddingData.brideParents.mother} trân trọng kính mời ${currentGuest?.name || 'Quý khách'} đến dự Tiệc Cưới của hai cháu Vân Anh & Minh Tâm — 11:00, Thứ Năm · 17.12.2026.`,
+        robots: 'index, follow',
         image: '/og-image.jpg',
       });
     } else if (currentGuest?.name) {
@@ -117,7 +134,7 @@ export const App: React.FC = () => {
         image: '/og-image.jpg',
       });
     }
-  }, [currentGuest, isAdminView]);
+  }, [currentGuest, isAdminView, isBrideParents]);
 
   const handleOpenEnvelope = () => {
     setIsEnvelopeOpen(true);
@@ -154,7 +171,7 @@ export const App: React.FC = () => {
     );
   }
 
-  const pronoun = currentGuest?.pronoun || 'bạn';
+  const pronoun = currentGuest?.pronoun || (isBrideParents ? 'Quý khách' : 'bạn');
 
   return (
     <div className="min-h-screen bg-[#EFEAE6] lg:bg-[#1B090D] sm:py-6 lg:py-8 relative">
@@ -174,11 +191,18 @@ export const App: React.FC = () => {
           T<span className="italic text-2xl text-[#C8A97E] mx-0.5">&amp;</span>A
         </div>
         <p className="text-[10px] tracking-[0.28em] uppercase text-[#F5B7B7] font-semibold">
-          Save The Date
+          {isBrideParents ? 'Gia Đình Nhà Gái · Tiệc Cưới' : 'Save The Date'}
         </p>
         <h2 className="font-editorial text-2xl text-white mt-1">
-          {weddingData.couple.groom.shortName} &amp; {weddingData.couple.bride.shortName}
+          {isBrideParents
+            ? `${weddingData.couple.bride.shortName} & ${weddingData.couple.groom.shortName}`
+            : `${weddingData.couple.groom.shortName} & ${weddingData.couple.bride.shortName}`}
         </h2>
+        {isBrideParents && (
+          <p className="text-[11px] text-[#FAF6F2]/80 mt-0.5">
+            Ông {weddingData.brideParents.father} &amp; Bà {weddingData.brideParents.mother}
+          </p>
+        )}
         <p className="text-xs tracking-[0.22em] text-[#E5D1B0]/90 mt-1">
           17 · 12 · 2026 · 11:00
         </p>
@@ -252,6 +276,7 @@ export const App: React.FC = () => {
         <EnvelopeModal
           guestName={currentGuest?.name}
           salutation={currentGuest?.salutation}
+          isBrideParents={isBrideParents}
           onStartOpen={() => setAutoPlayMusic(true)}
           onOpen={handleOpenEnvelope}
         />
@@ -266,7 +291,9 @@ export const App: React.FC = () => {
               {weddingData.monogram}
             </span>
             <span className="text-[11px] tracking-[0.15em] uppercase text-[#2B1F20] font-medium truncate">
-              {weddingData.couple.groom.shortName} &amp; {weddingData.couple.bride.shortName}
+              {isBrideParents
+                ? `${weddingData.couple.bride.shortName} & ${weddingData.couple.groom.shortName}`
+                : `${weddingData.couple.groom.shortName} & ${weddingData.couple.bride.shortName}`}
             </span>
           </div>
 
@@ -283,9 +310,10 @@ export const App: React.FC = () => {
           guestName={currentGuest?.name}
           salutation={currentGuest?.salutation}
           pronoun={pronoun}
+          isBrideParents={isBrideParents}
         />
 
-        <EventCard />
+        <EventCard isBrideParents={isBrideParents} />
 
         <DressCodeSection />
 
@@ -296,9 +324,10 @@ export const App: React.FC = () => {
         <WishesSection
           initialGuestName={currentGuest?.name}
           pronoun={pronoun}
+          isBrideParents={isBrideParents}
         />
 
-        <Footer pronoun={pronoun} />
+        <Footer pronoun={pronoun} isBrideParents={isBrideParents} />
       </div>
     </div>
   );

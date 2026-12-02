@@ -6,11 +6,13 @@ import { Heart, CheckCircle2 } from 'lucide-react';
 interface WishesSectionProps {
   initialGuestName?: string;
   pronoun: string;
+  isBrideParents?: boolean;
 }
 
 export const WishesSection: React.FC<WishesSectionProps> = ({
   initialGuestName,
   pronoun,
+  isBrideParents = false,
 }) => {
   const [wishes, setWishes] = useState<Wish[]>([]);
   const [guestName, setGuestName] = useState(initialGuestName || '');
@@ -40,9 +42,12 @@ export const WishesSection: React.FC<WishesSectionProps> = ({
       guestName: guestName.trim(),
       content:
         content.trim() ||
-        'Chúc Minh Tâm & Vân Anh trăm năm hạnh phúc!',
+        (isBrideParents
+          ? 'Chúc mừng hạnh phúc hai cháu Vân Anh & Minh Tâm cùng gia đình!'
+          : 'Chúc Minh Tâm & Vân Anh trăm năm hạnh phúc!'),
       attendance,
       companion,
+      side: isBrideParents ? 'bride' : 'groom',
       createdAt: Date.now(),
       likes: 1,
     };
@@ -66,8 +71,17 @@ export const WishesSection: React.FC<WishesSectionProps> = ({
     <section id="rsvp-wishes" className="py-10 px-6 bg-white border-t border-[#E6DCD8]">
       <div className="text-center mb-6">
         <p className="text-xs text-[#3D2E2E] leading-relaxed max-w-xs mx-auto">
-          Vui lòng xác nhận sự tham dự của{' '}
-          <strong className="text-[#7B111E]">{pronoun || 'bạn'}</strong> để chúng mình chuẩn bị đón tiếp một cách chu đáo nhất. Trân trọng cảm ơn!
+          {isBrideParents ? (
+            <>
+              Kính mong{' '}
+              <strong className="text-[#7B111E]">{pronoun || 'Quý khách'}</strong> xác nhận sự tham dự để gia đình chúng tôi chuẩn bị đón tiếp được chu đáo nhất. Gia đình xin chân thành cảm ơn!
+            </>
+          ) : (
+            <>
+              Vui lòng xác nhận sự tham dự của{' '}
+              <strong className="text-[#7B111E]">{pronoun || 'bạn'}</strong> để chúng mình chuẩn bị đón tiếp một cách chu đáo nhất. Trân trọng cảm ơn!
+            </>
+          )}
         </p>
       </div>
 
@@ -85,7 +99,11 @@ export const WishesSection: React.FC<WishesSectionProps> = ({
           rows={3}
           value={content}
           onChange={(e) => setContent(e.target.value)}
-          placeholder="Gửi lời chúc đến cô dâu chú rể"
+          placeholder={
+            isBrideParents
+              ? 'Gửi lời chúc mừng hạnh phúc đến hai cháu & gia đình'
+              : 'Gửi lời chúc đến cô dâu chú rể'
+          }
           className="w-full px-4 py-2.5 rounded-xl border border-[#7B111E]/35 bg-[#FAF6F2]/50 text-xs sm:text-sm text-[#2B1F20] placeholder:text-[#8C7A7B] focus:outline-none focus:border-[#7B111E] resize-none"
         />
 

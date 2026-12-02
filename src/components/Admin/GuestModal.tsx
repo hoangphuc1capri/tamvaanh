@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Guest } from '../../types';
+import { Guest, WeddingSide } from '../../types';
 import { generateSlug, getCoupleSelfTerm } from '../../utils/storage';
 import { X, Check } from 'lucide-react';
 
@@ -17,6 +17,7 @@ export const GuestModal: React.FC<GuestModalProps> = ({ guest, onSave, onClose }
   const [name, setName] = useState('');
   const [salutation, setSalutation] = useState('Gửi');
   const [pronoun, setPronoun] = useState('bạn');
+  const [side, setSide] = useState<WeddingSide>('groom');
   const [group, setGroup] = useState('Bạn bè');
   const [phone, setPhone] = useState('');
   const [note, setNote] = useState('');
@@ -27,6 +28,7 @@ export const GuestModal: React.FC<GuestModalProps> = ({ guest, onSave, onClose }
       setName(guest.name);
       setSalutation(guest.salutation || 'Gửi');
       setPronoun(guest.pronoun || 'bạn');
+      setSide(guest.side === 'bride' ? 'bride' : 'groom');
       setGroup(guest.group || 'Bạn bè');
       setPhone(guest.phone || '');
       setNote(guest.note || '');
@@ -35,6 +37,7 @@ export const GuestModal: React.FC<GuestModalProps> = ({ guest, onSave, onClose }
       setName('');
       setSalutation('Gửi');
       setPronoun('bạn');
+      setSide('groom');
       setGroup('Bạn bè');
       setPhone('');
       setNote('');
@@ -59,8 +62,9 @@ export const GuestModal: React.FC<GuestModalProps> = ({ guest, onSave, onClose }
     const savedGuest: Guest = {
       id: guest ? guest.id : `g-${Date.now()}`,
       name: name.trim(),
-      salutation: salutation.trim() || 'Gửi',
+      salutation: salutation.trim() || (side === 'bride' ? 'Kính gửi' : 'Gửi'),
       pronoun: pronoun.trim() || 'bạn',
+      side,
       group,
       phone: phone.trim() || undefined,
       note: note.trim() || undefined,
@@ -94,6 +98,43 @@ export const GuestModal: React.FC<GuestModalProps> = ({ guest, onSave, onClose }
         </div>
 
         <form onSubmit={handleSubmit} className="mt-5 space-y-4">
+          {/* Invitation Version Selector */}
+          <div>
+            <label className="block text-xs font-semibold text-gray-600 mb-1.5">
+              Phiên bản thiệp mời *
+            </label>
+            <div className="grid grid-cols-2 gap-2">
+              <button
+                type="button"
+                onClick={() => {
+                  setSide('groom');
+                  if (!guest && salutation === 'Kính gửi') setSalutation('Gửi');
+                }}
+                className={`px-3 py-2.5 rounded-xl text-xs font-semibold border text-center transition-all ${
+                  side === 'groom'
+                    ? 'bg-[#7B111E] text-white border-[#7B111E] shadow-sm'
+                    : 'bg-[#FAF6F2] text-[#3D2E2E] border-[#E6DCD8] hover:border-[#7B111E]'
+                }`}
+              >
+                Cô dâu &amp; Chú rể
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  setSide('bride');
+                  if (!guest && salutation === 'Gửi') setSalutation('Kính gửi');
+                }}
+                className={`px-3 py-2.5 rounded-xl text-xs font-semibold border text-center transition-all ${
+                  side === 'bride'
+                    ? 'bg-[#7B111E] text-white border-[#7B111E] shadow-sm'
+                    : 'bg-[#FAF6F2] text-[#3D2E2E] border-[#E6DCD8] hover:border-[#7B111E]'
+                }`}
+              >
+                Nhà gái (Bác Bằng &amp; Lành)
+              </button>
+            </div>
+          </div>
+
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
             <div>
               <label className="block text-xs font-semibold text-gray-600 mb-1">Lời chào</label>
@@ -158,13 +199,20 @@ export const GuestModal: React.FC<GuestModalProps> = ({ guest, onSave, onClose }
           {/* Live Preview */}
           <div className="p-3.5 rounded-2xl bg-[#FAF6F2] border border-[#E6DCD8] text-xs text-[#3D2E2E] leading-relaxed">
             <p className="font-semibold text-[#7B111E] mb-1">Xem trước lời mời:</p>
-            <p>
-              “{salutation} <strong>{name || 'Tên khách'}</strong>, ... Sự hiện diện và những lời
-              chúc phúc của <strong className="text-[#7B111E]">{pronoun || 'bạn'}</strong> chính là
-              mảnh ghép hoàn hảo nhất... Hẹn gặp{' '}
-              <strong className="text-[#7B111E]">{pronoun || 'bạn'}</strong> trong ngày đặc biệt nhất
-              của {getCoupleSelfTerm(pronoun || 'bạn')} nhé!”
-            </p>
+            {side === 'bride' ? (
+              <p>
+                “{salutation} <strong>{name || 'Tên khách'}</strong>, Gia đình Ông Vũ Văn Bằng &amp; Bà Nguyễn Thị Lành trân trọng kính mời{' '}
+                <strong className="text-[#7B111E]">{pronoun || 'Quý khách'}</strong> đến dự Tiệc Cưới của hai cháu Vân Anh &amp; Minh Tâm...”
+              </p>
+            ) : (
+              <p>
+                “{salutation} <strong>{name || 'Tên khách'}</strong>, ... Sự hiện diện và những lời
+                chúc phúc của <strong className="text-[#7B111E]">{pronoun || 'bạn'}</strong> chính là
+                mảnh ghép hoàn hảo nhất... Hẹn gặp{' '}
+                <strong className="text-[#7B111E]">{pronoun || 'bạn'}</strong> trong ngày đặc biệt nhất
+                của {getCoupleSelfTerm(pronoun || 'bạn')} nhé!”
+              </p>
+            )}
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 items-end">
@@ -188,7 +236,7 @@ export const GuestModal: React.FC<GuestModalProps> = ({ guest, onSave, onClose }
                 Link thiệp tự động
               </label>
               <div className="w-full px-3 py-2.5 rounded-xl border border-[#E6DCD8] text-xs font-mono text-[#7B111E] bg-[#FAF6F2]/70 truncate">
-                /?to={slug || 'ten-khach-moi'}
+                {side === 'bride' ? '/nha-gai' : '/'}?to={slug || 'ten-khach-moi'}
               </div>
             </div>
           </div>

@@ -184,6 +184,21 @@ const server = http.createServer(async (req, res) => {
         res.writeHead(500);
         res.end('Server Error');
       } else {
+        if (contentType === 'text/html' && (pathname.toLowerCase().includes('/nha-gai') || parsedUrl.searchParams.get('side') === 'bride')) {
+          const brideTitle = 'Thiệp Cưới Nhà Gái | Ông Vũ Văn Bằng &amp; Bà Nguyễn Thị Lành — Tiệc Cưới Vân Anh &amp; Minh Tâm';
+          const brideDesc = 'Gia đình Ông Vũ Văn Bằng &amp; Bà Nguyễn Thị Lành trân trọng kính mời Quý khách đến dự Tiệc Cưới của hai cháu Vân Anh &amp; Minh Tâm — 11:00, Thứ Năm · 17.12.2026 tại Thôn 16, Hòa Ninh, Lâm Đồng.';
+          let html = content.toString('utf-8');
+          html = html
+            .replace(/<title>[\s\S]*?<\/title>/i, `<title>${brideTitle}</title>`)
+            .replace(/<meta name="title" content="[^"]*"\s*\/?>/i, `<meta name="title" content="${brideTitle}" />`)
+            .replace(/<meta\s+name="description"\s+content="[^"]*"\s*\/?>/i, `<meta name="description" content="${brideDesc}" />`)
+            .replace(/<meta property="og:title" content="[^"]*"\s*\/?>/i, `<meta property="og:title" content="${brideTitle}" />`)
+            .replace(/<meta\s+property="og:description"\s+content="[^"]*"\s*\/?>/i, `<meta property="og:description" content="${brideDesc}" />`)
+            .replace(/<meta name="twitter:title" content="[^"]*"\s*\/?>/i, `<meta name="twitter:title" content="${brideTitle}" />`)
+            .replace(/<meta\s+name="twitter:description"\s+content="[^"]*"\s*\/?>/i, `<meta name="twitter:description" content="${brideDesc}" />`);
+          res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' });
+          return res.end(html, 'utf-8');
+        }
         if (contentType === 'text/html' && (pathname.toLowerCase().includes('/admin') || parsedUrl.searchParams.get('admin') === 'true')) {
           const adminTitle = 'Quản Trị Thiệp Cưới | Minh Tâm &amp; Vân Anh';
           const adminDesc = 'Trang quản lý danh sách khách mời, tạo link thiệp mời cá nhân hóa và theo dõi lời chúc ngày cưới của Minh Tâm &amp; Vân Anh.';

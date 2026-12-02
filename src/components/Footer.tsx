@@ -4,10 +4,11 @@ import { getCoupleSelfTerm } from '../utils/storage';
 
 interface FooterProps {
   pronoun: string;
+  isBrideParents?: boolean;
 }
 
-export const Footer: React.FC<FooterProps> = ({ pronoun }) => {
-  const p = pronoun || 'bạn';
+export const Footer: React.FC<FooterProps> = ({ pronoun, isBrideParents = false }) => {
+  const p = pronoun || (isBrideParents ? 'Quý khách' : 'bạn');
 
   return (
     <footer className="relative overflow-hidden bg-[#1B090D] text-[#FAF6F2]">
@@ -21,7 +22,15 @@ export const Footer: React.FC<FooterProps> = ({ pronoun }) => {
 
         <div className="absolute inset-x-0 bottom-6 px-6 text-center">
           <p className="text-xs sm:text-sm text-[#FAF6F2]/95 leading-relaxed max-w-xs mx-auto">
-            Hẹn gặp <strong>{p}</strong> trong ngày đặc biệt nhất của chúng mình. Sẽ thật hạnh phúc khi có <strong>{p}</strong> ở đó, cùng sẻ chia niềm vui và chứng kiến khoảnh khắc ý nghĩa này của {getCoupleSelfTerm(p)}.
+            {isBrideParents ? (
+              <>
+                Gia đình Ông {weddingData.brideParents.father} &amp; Bà {weddingData.brideParents.mother} rất hân hạnh được đón tiếp <strong>{p}</strong> đến chung vui trong ngày trọng đại của hai cháu. Sự hiện diện của <strong>{p}</strong> là niềm vinh hạnh lớn cho gia đình chúng tôi!
+              </>
+            ) : (
+              <>
+                Hẹn gặp <strong>{p}</strong> trong ngày đặc biệt nhất của chúng mình. Sẽ thật hạnh phúc khi có <strong>{p}</strong> ở đó, cùng sẻ chia niềm vui và chứng kiến khoảnh khắc ý nghĩa này của {getCoupleSelfTerm(p)}.
+              </>
+            )}
           </p>
 
           <p className="font-cursive text-5xl text-[#FAF6F2] mt-3">Thank you!</p>

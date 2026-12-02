@@ -51,6 +51,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
   const [loading, setLoading] = useState(true);
 
   const [search, setSearch] = useState('');
+  const [sideFilter, setSideFilter] = useState<'all' | 'groom' | 'bride'>('all');
   const [groupFilter, setGroupFilter] = useState('Tất cả');
   const [attendanceFilter, setAttendanceFilter] = useState<'all' | 'attending' | 'maybe' | 'declined'>('all');
 
@@ -69,6 +70,8 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
   }, []);
 
   const filteredGuests = guests.filter((g) => {
+    const guestSide = g.side === 'bride' ? 'bride' : 'groom';
+    const matchesSide = sideFilter === 'all' || guestSide === sideFilter;
     const matchesGroup = groupFilter === 'Tất cả' || g.group === groupFilter;
     const q = search.toLowerCase();
     const matchesSearch =
@@ -76,10 +79,12 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
       g.name.toLowerCase().includes(q) ||
       g.group.toLowerCase().includes(q) ||
       g.pronoun.toLowerCase().includes(q);
-    return matchesGroup && matchesSearch;
+    return matchesSide && matchesGroup && matchesSearch;
   });
 
   const filteredWishes = wishes.filter((w) => {
+    const wishSide = w.side === 'bride' ? 'bride' : 'groom';
+    const matchesSide = sideFilter === 'all' || wishSide === sideFilter;
     const status = w.attendance || 'attending';
     const matchesStatus = attendanceFilter === 'all' || status === attendanceFilter;
     const q = search.toLowerCase();
@@ -87,7 +92,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
       !q ||
       w.guestName.toLowerCase().includes(q) ||
       w.content.toLowerCase().includes(q);
-    return matchesStatus && matchesSearch;
+    return matchesSide && matchesStatus && matchesSearch;
   });
 
   const attendingCount = wishes.filter((w) => (w.attendance || 'attending') === 'attending').length;
@@ -189,6 +194,17 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
           </div>
 
           <div className="flex items-center gap-2">
+            <a
+              href="/nha-gai"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="px-3.5 py-2 rounded-full border border-[#C8A97E] bg-white hover:bg-[#FAF6F2] text-[#7B111E] text-xs font-semibold flex items-center gap-1.5 transition-colors"
+              title="Mở bản thiệp Nhà Gái"
+            >
+              <ExternalLink className="w-3.5 h-3.5" />
+              <span className="hidden md:inline">Thiệp Nhà Gái</span>
+            </a>
+
             <button
               onClick={exportCsv}
               className="px-3.5 py-2 rounded-full border border-[#E6DCD8] bg-white hover:border-[#7B111E] text-[#2B1F20] text-xs font-semibold flex items-center gap-1.5 transition-colors"
@@ -326,40 +342,62 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
             </div>
           </div>
 
-          {/* Filter Pills */}
-          {activeTab === 'guests' ? (
+          {/* Side + Category Filter Pills */}
+          <div className="flex flex-wrap items-center justify-between gap-3">
             <div className="flex items-center gap-1.5 flex-wrap">
-              {GROUP_FILTERS.map((grp) => (
+              {[
+                { key: 'all' as const, label: 'Tất cả thiệp' },
+                { key: 'groom' as const, label: 'Cô dâu & Chú rể' },
+                { key: 'bride' as const, label: 'Nhà gái (Bác Bằng & Lành)' },
+              ].map((s) => (
                 <button
-                  key={grp}
-                  onClick={() => setGroupFilter(grp)}
-                  className={`px-3.5 py-1.5 rounded-full text-xs font-medium border transition-colors ${
-                    groupFilter === grp
-                      ? 'bg-[#7B111E] text-white border-[#7B111E]'
+                  key={s.key}
+                  onClick={() => setSideFilter(s.key)}
+                  className={`px-3.5 py-1.5 rounded-full text-xs font-semibold border transition-colors ${
+                    sideFilter === s.key
+                      ? 'bg-[#2A0A0F] text-[#E5D1B0] border-[#2A0A0F]'
                       : 'bg-white text-[#6E5D5E] border-[#E6DCD8] hover:border-[#7B111E]'
                   }`}
                 >
-                  {grp}
+                  {s.label}
                 </button>
               ))}
             </div>
-          ) : (
-            <div className="flex items-center gap-1.5 flex-wrap">
-              {ATTENDANCE_FILTERS.map((f) => (
-                <button
-                  key={f.key}
-                  onClick={() => setAttendanceFilter(f.key)}
-                  className={`px-3.5 py-1.5 rounded-full text-xs font-medium border transition-colors ${
-                    attendanceFilter === f.key
-                      ? 'bg-[#7B111E] text-white border-[#7B111E]'
-                      : 'bg-white text-[#6E5D5E] border-[#E6DCD8] hover:border-[#7B111E]'
-                  }`}
-                >
-                  {f.label}
-                </button>
-              ))}
-            </div>
-          )}
+
+            {activeTab === 'guests' ? (
+              <div className="flex items-center gap-1.5 flex-wrap">
+                {GROUP_FILTERS.map((grp) => (
+                  <button
+                    key={grp}
+                    onClick={() => setGroupFilter(grp)}
+                    className={`px-3 py-1 rounded-full text-xs font-medium border transition-colors ${
+                      groupFilter === grp
+                        ? 'bg-[#7B111E] text-white border-[#7B111E]'
+                        : 'bg-white text-[#6E5D5E] border-[#E6DCD8] hover:border-[#7B111E]'
+                    }`}
+                  >
+                    {grp}
+                  </button>
+                ))}
+              </div>
+            ) : (
+              <div className="flex items-center gap-1.5 flex-wrap">
+                {ATTENDANCE_FILTERS.map((f) => (
+                  <button
+                    key={f.key}
+                    onClick={() => setAttendanceFilter(f.key)}
+                    className={`px-3 py-1 rounded-full text-xs font-medium border transition-colors ${
+                      attendanceFilter === f.key
+                        ? 'bg-[#7B111E] text-white border-[#7B111E]'
+                        : 'bg-white text-[#6E5D5E] border-[#E6DCD8] hover:border-[#7B111E]'
+                    }`}
+                  >
+                    {f.label}
+                  </button>
+                ))}
+              </div>
+            )}
+          </div>
 
           {/* Content Area */}
           {loading ? (
@@ -394,9 +432,20 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                       <div>
                         <div className="flex items-start justify-between gap-2">
                           <div className="min-w-0">
-                            <span className="inline-block text-[10px] uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-[#FAF6F2] border border-[#E6DCD8] text-[#7B111E] font-semibold">
-                              Xưng hô: {g.pronoun} · {g.group}
-                            </span>
+                            <div className="flex items-center gap-1.5 flex-wrap">
+                              <span
+                                className={`inline-block text-[10px] uppercase tracking-wider px-2 py-0.5 rounded-full font-semibold ${
+                                  g.side === 'bride'
+                                    ? 'bg-[#7B111E] text-white'
+                                    : 'bg-[#E5D1B0]/40 text-[#5E4831] border border-[#C8A97E]/50'
+                                }`}
+                              >
+                                {g.side === 'bride' ? 'Nhà Gái' : 'CD & CR'}
+                              </span>
+                              <span className="inline-block text-[10px] uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-[#FAF6F2] border border-[#E6DCD8] text-[#7B111E] font-semibold">
+                                Xưng hô: {g.pronoun} · {g.group}
+                              </span>
+                            </div>
                             <h3 className="font-editorial text-2xl text-[#2B1F20] font-semibold mt-2 truncate">
                               {g.salutation} {g.name}
                             </h3>
