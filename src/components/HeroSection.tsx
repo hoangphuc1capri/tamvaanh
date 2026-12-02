@@ -76,7 +76,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
             <>
               <p>
                 Gia đình chúng tôi vô cùng vui mừng và hạnh phúc trân trọng báo tin lễ thành hôn của hai cháu:
-                <span className="block mt-1.5 font-editorial text-[17px] sm:text-[19px] font-semibold text-[#7B111E] whitespace-nowrap">
+                <span className="block mt-1.5 font-editorial text-[clamp(13.5px,3.7vw,18px)] font-semibold text-[#7B111E] whitespace-nowrap">
                   {weddingData.couple.bride.name} &amp; {weddingData.couple.groom.name}
                 </span>
               </p>
