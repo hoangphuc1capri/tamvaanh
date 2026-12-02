@@ -47,7 +47,7 @@ export const EnvelopeModal: React.FC<EnvelopeModalProps> = ({
 
         {/* Top Header */}
         <div className="relative z-10 pt-8 px-6 text-center">
-          <p className="text-[10px] tracking-[0.3em] uppercase text-[#7B111E] font-semibold">
+          <p className="text-xs tracking-[0.28em] uppercase text-[#7B111E] font-semibold">
             {isBrideParents ? 'Thiệp Mời Thành Hôn' : 'Wedding Invitation'}
           </p>
           <div className="font-editorial text-5xl text-[#7B111E] mt-3 leading-none">
@@ -55,19 +55,19 @@ export const EnvelopeModal: React.FC<EnvelopeModalProps> = ({
           </div>
           {isBrideParents ? (
             <>
-              <p className="text-[11px] text-[#3D2E2E] font-semibold tracking-wider mt-2">
+              <p className="text-xs text-[#3D2E2E] font-semibold tracking-wider mt-2">
                 Ông {weddingData.brideParents.father} &amp; Bà {weddingData.brideParents.mother}
               </p>
-              <p className="font-editorial text-base text-[#7B111E] tracking-[0.15em] uppercase mt-0.5">
+              <p className="font-editorial text-lg text-[#7B111E] tracking-[0.15em] uppercase mt-0.5">
                 {weddingData.brideParents.ceremonyTitle} · {weddingData.couple.bride.shortName} &amp; {weddingData.couple.groom.shortName}
               </p>
             </>
           ) : (
-            <p className="font-editorial text-lg text-[#2B1F20] tracking-[0.18em] uppercase mt-2">
+            <p className="font-editorial text-xl text-[#2B1F20] tracking-[0.18em] uppercase mt-2">
               {weddingData.couple.groom.shortName} &amp; {weddingData.couple.bride.shortName}
             </p>
           )}
-          <p className="text-xs text-[#6E5D5E] tracking-[0.2em] mt-1">17 · 12 · 2026</p>
+          <p className="text-sm text-[#6E5D5E] tracking-[0.2em] mt-1">17 · 12 · 2026</p>
         </div>
 
         {/* Center Wax Seal Button */}
@@ -90,17 +90,17 @@ export const EnvelopeModal: React.FC<EnvelopeModalProps> = ({
         {/* Bottom Personalized Guest Card */}
         <div className="relative z-10 px-6 pb-8 text-center text-[#FAF6F2]">
           <div className="bg-white/15 backdrop-blur-md border border-white/25 rounded-2xl px-4 py-3.5 mb-4">
-            <p className="text-[10px] tracking-[0.25em] uppercase text-[#F5B7B7] mb-1">
+            <p className="text-xs tracking-[0.22em] uppercase text-[#F5B7B7] mb-1">
               {salutation || 'Trân trọng kính mời'}
             </p>
-            <p className="font-editorial text-2xl font-semibold truncate">
+            <p className="font-editorial text-[26px] font-semibold truncate">
               {guestName || 'Những Người Thương Yêu'}
             </p>
           </div>
 
           <button
             onClick={handleOpen}
-            className="inline-flex items-center gap-2 text-[11px] tracking-[0.22em] uppercase text-[#FAF6F2]/90 hover:text-white transition-colors"
+            className="inline-flex items-center gap-2 text-xs tracking-[0.2em] uppercase text-[#FAF6F2]/95 hover:text-white transition-colors"
           >
             <span>Chạm để mở thiệp</span>
             <ArrowRight className="w-3.5 h-3.5 animate-pulse" />

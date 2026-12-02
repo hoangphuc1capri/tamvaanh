@@ -44,7 +44,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
           <div className="font-editorial text-5xl sm:text-6xl leading-[0.9] tracking-wide font-light">
             DATE
           </div>
-          <p className="mt-3 text-xs tracking-[0.3em] uppercase text-[#FAF6F2]/90 font-medium">
+          <p className="mt-3 text-sm tracking-[0.28em] uppercase text-[#FAF6F2]/95 font-medium">
             {isBrideParents
               ? `${weddingData.couple.bride.shortName} & ${weddingData.couple.groom.shortName}`
               : `${weddingData.couple.groom.shortName} & ${weddingData.couple.bride.shortName}`}
@@ -53,7 +53,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
       </div>
 
       {/* 2. Monogram & Personalized Invitation Letter */}
-      <div className="px-6 pt-10 pb-8 text-center">
+      <div className="px-5 sm:px-6 pt-10 pb-8 text-center">
         {/* Overlapping Editorial Monogram */}
         <div className="relative inline-flex items-center justify-center mb-5 select-none">
           <span className="font-editorial text-5xl text-[#7B111E] -mr-2">T</span>
@@ -61,22 +61,22 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
           <span className="font-editorial text-5xl text-[#7B111E] -ml-2 translate-y-3">A</span>
         </div>
 
-        <p className="text-[11px] uppercase tracking-[0.24em] text-[#7B111E] font-semibold mb-4">
+        <p className="text-xs uppercase tracking-[0.24em] text-[#7B111E] font-semibold mb-4">
           {isBrideParents
             ? 'Thiệp Mời Thành Hôn'
             : `${weddingData.couple.groom.shortName} & ${weddingData.couple.bride.shortName} · Wedding Letter`}
         </p>
 
         {/* Personalized Letter */}
-        <div className="bg-white rounded-3xl border border-[#E6DCD8] p-5 sm:p-6 shadow-sm text-left text-[13px] sm:text-sm text-[#3D2E2E] leading-relaxed space-y-3">
-          <p className="font-editorial text-xl text-[#7B111E] font-semibold">
+        <div className="bg-white rounded-3xl border border-[#E6DCD8] p-5 sm:p-6 shadow-sm text-left text-[15px] sm:text-base text-[#3D2E2E] leading-[1.75] space-y-3.5">
+          <p className="font-editorial text-2xl text-[#7B111E] font-semibold">
             {greeting}
           </p>
           {isBrideParents ? (
             <>
               <p>
                 Gia đình chúng tôi vô cùng vui mừng và hạnh phúc trân trọng báo tin lễ thành hôn của hai cháu:
-                <span className="block mt-1 font-editorial text-[16px] sm:text-[17px] font-semibold text-[#7B111E] whitespace-nowrap">
+                <span className="block mt-1.5 font-editorial text-[17px] sm:text-[19px] font-semibold text-[#7B111E] whitespace-nowrap">
                   {weddingData.couple.bride.name} &amp; {weddingData.couple.groom.name}
                 </span>
               </p>

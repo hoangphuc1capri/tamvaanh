@@ -50,21 +50,21 @@ export const DateCalendarSection: React.FC<DateCalendarSectionProps> = ({
       <div className="px-6 text-center">
         <h3 className="font-cursive text-4xl text-[#7B111E] mb-3">December</h3>
         <div className="max-w-[320px] mx-auto">
-          <div className="grid grid-cols-7 gap-1 text-[10px] tracking-wider uppercase text-[#8C7A7B] font-semibold pb-2 border-b border-[#E6DCD8]">
+          <div className="grid grid-cols-7 gap-1 text-[11px] tracking-wider uppercase text-[#8C7A7B] font-semibold pb-2 border-b border-[#E6DCD8]">
             {['MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT', 'SUN'].map((d) => (
               <span key={d}>{d}</span>
             ))}
           </div>
-          <div className="grid grid-cols-7 gap-y-2 gap-x-1 pt-3 text-xs text-[#3D2E2E]">
+          <div className="grid grid-cols-7 gap-y-2 gap-x-1 pt-3 text-sm text-[#3D2E2E] font-medium">
             {DEC_2026_DAYS.map((day, i) => {
               const isWeddingDay = day === 17;
               return (
-                <div key={i} className="flex items-center justify-center h-7">
+                <div key={i} className="flex items-center justify-center h-8">
                   {day !== null &&
                     (isWeddingDay ? (
-                      <div className="relative flex items-center justify-center w-7 h-7">
-                        <Heart className="w-7 h-7 text-[#7B111E] fill-[#7B111E]" />
-                        <span className="absolute text-[10px] font-bold text-white">17</span>
+                      <div className="relative flex items-center justify-center w-8 h-8">
+                        <Heart className="w-8 h-8 text-[#7B111E] fill-[#7B111E]" />
+                        <span className="absolute text-xs font-bold text-white">17</span>
                       </div>
                     ) : (
                       <span>{day}</span>
@@ -73,6 +73,13 @@ export const DateCalendarSection: React.FC<DateCalendarSectionProps> = ({
               );
             })}
           </div>
+        </div>
+
+        {/* Romantic Quote below Calendar */}
+        <div className="mt-7 pt-5 border-t border-[#E6DCD8]/80 max-w-xs mx-auto">
+          <p className="font-editorial italic text-[14px] sm:text-[15px] text-[#7B111E] leading-relaxed">
+            &ldquo;Hạnh phúc không phải là tìm được người hoàn hảo, mà là học cách yêu thương một người không hoàn hảo một cách trọn vẹn.&rdquo;
+          </p>
         </div>
       </div>
     </div>

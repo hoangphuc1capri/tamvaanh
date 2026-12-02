@@ -21,7 +21,7 @@ export const Footer: React.FC<FooterProps> = ({ pronoun, isBrideParents = false 
         <div className="absolute inset-0 bg-gradient-to-t from-[#140609]/90 via-[#140609]/40 to-transparent" />
 
         <div className="absolute inset-x-0 bottom-6 px-6 text-center">
-          <p className="text-xs sm:text-sm text-[#FAF6F2]/95 leading-relaxed max-w-xs mx-auto">
+          <p className="text-sm sm:text-[15px] text-[#FAF6F2]/95 leading-relaxed max-w-sm mx-auto">
             {isBrideParents ? (
               <>
                 Gia đình Ông {weddingData.brideParents.father} &amp; Bà {weddingData.brideParents.mother} rất hân hạnh được đón tiếp <strong>{p}</strong> đến chung vui trong ngày trọng đại của hai cháu. Sự hiện diện của <strong>{p}</strong> là niềm vinh hạnh lớn cho gia đình chúng tôi!

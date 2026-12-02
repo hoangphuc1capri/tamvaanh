@@ -21,17 +21,17 @@ export const GallerySection: React.FC = () => {
                   Moments
                 </div>
               </div>
-              <p className="text-[11px] italic text-[#6E5D5E] text-center mt-3 leading-snug">
+              <p className="text-xs italic text-[#6E5D5E] text-center mt-3 leading-snug">
                 A collection of memories we&apos;ve shared together
               </p>
 
               {/* Editorial Quote & Divider filling the left space */}
               <div className="mt-4 pt-3 border-t border-[#E6DCD8] text-center px-1">
                 <Heart className="w-3.5 h-3.5 text-[#7B111E] fill-[#7B111E]/20 mx-auto mb-1.5" />
-                <p className="font-editorial italic text-xs text-[#7B111E] leading-relaxed">
+                <p className="font-editorial italic text-[13px] text-[#7B111E] leading-relaxed">
                   &ldquo;Every love story is beautiful, but ours is my favorite.&rdquo;
                 </p>
-                <p className="text-[9px] tracking-[0.22em] uppercase text-[#A98A6C] mt-1.5 font-semibold">
+                <p className="text-[10px] tracking-[0.22em] uppercase text-[#A98A6C] mt-1.5 font-semibold">
                   17 · 12 · 2026
                 </p>
               </div>

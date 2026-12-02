@@ -53,47 +53,47 @@ export const TimelineSection: React.FC = () => {
       <div className="text-center mb-6">
         <h3 className="font-cursive text-5xl text-[#7B111E]">Timeline</h3>
         <div className="flex items-center justify-center gap-1.5 mt-1">
-          <Sparkles className="w-3 h-3 text-[#C8A97E]" />
-          <p className="text-[11px] uppercase tracking-[0.24em] text-[#A98A6C] font-semibold">
+          <Sparkles className="w-3.5 h-3.5 text-[#C8A97E]" />
+          <p className="text-xs uppercase tracking-[0.24em] text-[#A98A6C] font-semibold">
             Chương Trình Lễ Cưới
           </p>
-          <Sparkles className="w-3 h-3 text-[#C8A97E]" />
+          <Sparkles className="w-3.5 h-3.5 text-[#C8A97E]" />
         </div>
       </div>
 
-      <div className="space-y-4 max-w-[360px] mx-auto">
+      <div className="space-y-4 max-w-[380px] mx-auto">
         {schedule.map((day, dIdx) => (
           <div
             key={dIdx}
-            className={`rounded-3xl p-4 sm:p-5 border transition-all ${day.isMainDay
+            className={`rounded-3xl p-5 border transition-all ${day.isMainDay
                 ? 'bg-gradient-to-b from-white via-[#FAF6F2] to-white border-[#C8A97E]/70 shadow-sm ring-1 ring-[#C8A97E]/25'
                 : 'bg-[#FAF6F2]/80 border-[#E6DCD8]'
               }`}
           >
             {/* Day Header */}
-            <div className="flex items-center justify-between pb-3 mb-3.5 border-b border-[#E6DCD8]">
+            <div className="flex items-center justify-between pb-3 mb-4 border-b border-[#E6DCD8]">
               <div>
                 <span
-                  className={`text-[10px] uppercase tracking-[0.18em] font-semibold ${day.isMainDay ? 'text-[#7B111E]' : 'text-[#6E5D5E]'
+                  className={`text-xs uppercase tracking-[0.16em] font-semibold ${day.isMainDay ? 'text-[#7B111E]' : 'text-[#6E5D5E]'
                     }`}
                 >
                   {day.dayOfWeek}
                 </span>
-                <h4 className="font-editorial text-lg font-semibold text-[#2B1F20]">
+                <h4 className="font-editorial text-xl font-semibold text-[#2B1F20]">
                   {day.dayLabel}
                 </h4>
               </div>
               {day.isMainDay && (
-                <span className="px-2.5 py-0.5 rounded-full bg-[#7B111E] text-white text-[10px] tracking-wider uppercase font-semibold shadow-xs">
+                <span className="px-3 py-1 rounded-full bg-[#7B111E] text-white text-[11px] tracking-wider uppercase font-semibold shadow-xs">
                   Tiệc Chính
                 </span>
               )}
             </div>
 
             {/* Day Timeline Events */}
-            <div className="space-y-3.5 relative before:absolute before:left-[17px] before:top-2 before:bottom-2 before:w-[1.5px] before:bg-gradient-to-b before:from-[#7B111E]/30 before:via-[#C8A97E]/50 before:to-[#7B111E]/30">
+            <div className="space-y-4 relative before:absolute before:left-[17px] before:top-2 before:bottom-2 before:w-[1.5px] before:bg-gradient-to-b before:from-[#7B111E]/30 before:via-[#C8A97E]/50 before:to-[#7B111E]/30">
               {day.events.map((evt, eIdx) => (
-                <div key={eIdx} className="relative flex items-start gap-3">
+                <div key={eIdx} className="relative flex items-start gap-3.5">
                   {/* Icon Node */}
                   <div className="relative z-10 w-9 h-9 rounded-full bg-white border border-[#C8A97E] shadow-xs flex items-center justify-center shrink-0">
                     <TimelineIcon type={evt.icon} />
@@ -101,15 +101,15 @@ export const TimelineSection: React.FC = () => {
 
                   {/* Content */}
                   <div className="flex-1 pt-0.5 min-w-0">
-                    <div className="flex items-baseline gap-2">
-                      <span className="font-editorial text-base font-bold text-[#7B111E] shrink-0">
+                    <div className="flex items-baseline gap-2.5">
+                      <span className="font-editorial text-lg font-bold text-[#7B111E] shrink-0">
                         {evt.time}
                       </span>
-                      <h5 className="font-editorial text-base font-semibold text-[#2B1F20] truncate">
+                      <h5 className="font-editorial text-lg font-semibold text-[#2B1F20] truncate">
                         {evt.title}
                       </h5>
                     </div>
-                    <p className="text-xs text-[#6E5D5E] mt-0.5 leading-snug">
+                    <p className="text-[13px] text-[#6E5D5E] mt-0.5 leading-snug">
                       {evt.subtitle}
                     </p>
                   </div>
@@ -134,14 +134,14 @@ export const EventCard: React.FC<EventCardProps> = ({
       {isBrideParents && (
         <div className="mb-8 pb-7 border-b border-[#E6DCD8]">
           <div className="text-center mb-5">
-            <p className="text-[10px] tracking-[0.28em] uppercase text-[#A98A6C] font-semibold">
+            <p className="text-xs tracking-[0.26em] uppercase text-[#A98A6C] font-semibold">
               Hai Bên Gia Đình
             </p>
-            <h3 className="font-editorial text-2xl sm:text-3xl text-[#7B111E] font-semibold mt-1">
+            <h3 className="font-editorial text-[26px] sm:text-3xl text-[#7B111E] font-semibold mt-1">
               Đại Diện Gia Đình Nhà Gái
             </h3>
             <div className="w-8 h-[1px] bg-[#C8A97E] mx-auto my-2.5" />
-            <p className="text-[12px] italic text-[#6E5D5E] max-w-xs mx-auto leading-relaxed">
+            <p className="text-[13px] italic text-[#6E5D5E] max-w-sm mx-auto leading-relaxed">
               &ldquo;Hôn nhân đơm hoa từ tình yêu lứa đôi và kết trái bằng sự gắn bó, đồng lòng vun đắp của hai gia đình.&rdquo;
             </p>
           </div>
@@ -156,16 +156,16 @@ export const EventCard: React.FC<EventCardProps> = ({
                   className="w-full h-full object-cover object-center"
                 />
               </div>
-              <p className="text-[9px] tracking-[0.18em] uppercase text-[#2B1F20] font-semibold">
+              <p className="text-[11px] tracking-[0.16em] uppercase text-[#2B1F20] font-semibold">
                 {brideParents.familyTitle}
               </p>
-              <div className="text-[11px] text-[#3D2E2E] mt-1.5 space-y-0.5 leading-snug">
+              <div className="text-[12.5px] text-[#3D2E2E] mt-1.5 space-y-0.5 leading-snug">
                 <p>Thân Phụ: {brideParents.father}</p>
                 <p>Thân Mẫu: {brideParents.mother}</p>
               </div>
               <div className="w-6 h-[1px] bg-[#E6DCD8] my-2.5" />
-              <p className="text-[9px] tracking-[0.18em] uppercase text-[#6E5D5E]">Cô Dâu</p>
-              <p className="font-editorial text-base sm:text-lg text-[#7B111E] font-semibold mt-0.5 leading-tight">
+              <p className="text-[11px] tracking-[0.16em] uppercase text-[#6E5D5E]">Cô Dâu</p>
+              <p className="font-editorial text-lg sm:text-xl text-[#7B111E] font-semibold mt-0.5 leading-tight">
                 {couple.bride.name}
               </p>
             </div>
@@ -179,16 +179,16 @@ export const EventCard: React.FC<EventCardProps> = ({
                   className="w-full h-full object-cover object-center"
                 />
               </div>
-              <p className="text-[9px] tracking-[0.18em] uppercase text-[#2B1F20] font-semibold">
+              <p className="text-[11px] tracking-[0.16em] uppercase text-[#2B1F20] font-semibold">
                 {groomParents.familyTitle}
               </p>
-              <div className="text-[11px] text-[#3D2E2E] mt-1.5 space-y-0.5 leading-snug">
+              <div className="text-[12.5px] text-[#3D2E2E] mt-1.5 space-y-0.5 leading-snug">
                 <p>Thân Phụ: {groomParents.father}</p>
                 <p>Thân Mẫu: {groomParents.mother}</p>
               </div>
               <div className="w-6 h-[1px] bg-[#E6DCD8] my-2.5" />
-              <p className="text-[9px] tracking-[0.18em] uppercase text-[#6E5D5E]">Chú Rể</p>
-              <p className="font-editorial text-base sm:text-lg text-[#7B111E] font-semibold mt-0.5 leading-tight">
+              <p className="text-[11px] tracking-[0.16em] uppercase text-[#6E5D5E]">Chú Rể</p>
+              <p className="font-editorial text-lg sm:text-xl text-[#7B111E] font-semibold mt-0.5 leading-tight">
                 {couple.groom.name}
               </p>
             </div>
@@ -221,30 +221,30 @@ export const EventCard: React.FC<EventCardProps> = ({
 
       {/* Date & Venue Block */}
       <div className="text-center">
-        <p className="text-xs tracking-[0.25em] uppercase text-[#7B111E] font-semibold">
+        <p className="text-sm tracking-[0.22em] uppercase text-[#7B111E] font-semibold">
           {event.time}, {event.dayOfWeek}
         </p>
 
         <div className="flex items-center justify-center gap-3 my-3">
-          <div className="border-y border-[#7B111E]/40 py-1 px-2 text-xs tracking-[0.2em] uppercase text-[#7B111E]">
+          <div className="border-y border-[#7B111E]/40 py-1 px-2.5 text-sm tracking-[0.18em] uppercase text-[#7B111E]">
             THÁNG {event.month}
           </div>
-          <div className="font-editorial text-5xl text-[#7B111E] font-semibold leading-none px-1">
+          <div className="font-editorial text-6xl text-[#7B111E] font-semibold leading-none px-1">
             {event.date}
           </div>
-          <div className="border-y border-[#7B111E]/40 py-1 px-2 text-xs tracking-[0.2em] uppercase text-[#7B111E]">
+          <div className="border-y border-[#7B111E]/40 py-1 px-2.5 text-sm tracking-[0.18em] uppercase text-[#7B111E]">
             NĂM {event.year}
           </div>
         </div>
 
-        <p className="text-xs italic text-[#6E5D5E]">{event.lunarDate}</p>
+        <p className="text-sm italic text-[#6E5D5E]">{event.lunarDate}</p>
 
-        <div className="mt-6 space-y-1">
-          <p className="text-[11px] uppercase tracking-[0.2em] text-[#6E5D5E]">Tại địa điểm:</p>
-          <h3 className="font-editorial text-2xl text-[#7B111E] font-semibold tracking-wide">
+        <div className="mt-6 space-y-1.5">
+          <p className="text-xs uppercase tracking-[0.2em] text-[#6E5D5E]">Tại địa điểm:</p>
+          <h3 className="font-editorial text-3xl text-[#7B111E] font-semibold tracking-wide">
             {event.venueName}
           </h3>
-          <p className="text-xs text-[#3D2E2E] max-w-xs mx-auto leading-relaxed font-medium">
+          <p className="text-sm text-[#3D2E2E] max-w-xs mx-auto leading-relaxed font-medium">
             {event.address}
           </p>
         </div>
@@ -254,9 +254,9 @@ export const EventCard: React.FC<EventCardProps> = ({
             href={event.googleMapsUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full border border-[#7B111E]/40 text-[#7B111E] hover:bg-[#7B111E] hover:text-white text-[11px] tracking-[0.18em] uppercase font-semibold transition-colors"
+            className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full border border-[#7B111E]/40 text-[#7B111E] hover:bg-[#7B111E] hover:text-white text-xs tracking-[0.16em] uppercase font-semibold transition-colors"
           >
-            <MapPin className="w-3.5 h-3.5" />
+            <MapPin className="w-4 h-4" />
             <span>Xem Chỉ Đường</span>
           </a>
 
@@ -264,9 +264,9 @@ export const EventCard: React.FC<EventCardProps> = ({
             href={getGoogleCalendarUrl()}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#FAF6F2] border border-[#E6DCD8] text-[#3D2E2E] hover:border-[#7B111E] text-[11px] tracking-[0.18em] uppercase font-semibold transition-colors"
+            className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full bg-[#FAF6F2] border border-[#E6DCD8] text-[#3D2E2E] hover:border-[#7B111E] text-xs tracking-[0.16em] uppercase font-semibold transition-colors"
           >
-            <CalendarPlus className="w-3.5 h-3.5 text-[#7B111E]" />
+            <CalendarPlus className="w-4 h-4 text-[#7B111E]" />
             <span>Lưu Lịch</span>
           </a>
         </div>

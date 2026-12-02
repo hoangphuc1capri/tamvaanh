@@ -13,7 +13,7 @@ export const DressCodeSection: React.FC = () => {
           </p>
           <Heart className="w-3.5 h-3.5 text-[#7B111E] fill-[#7B111E]" />
         </div>
-        <p className="text-xs text-[#6E5D5E] mt-2 leading-relaxed">
+        <p className="text-sm text-[#6E5D5E] mt-2 leading-relaxed">
           Tụi mình không quy định màu sắc trang phục. Bạn chỉ cần diện bộ đồ cảm thấy tự tin, thoải mái nhất và mang theo nụ cười rạng rỡ đến chung vui cùng chúng mình nhé!
         </p>
       </div>
