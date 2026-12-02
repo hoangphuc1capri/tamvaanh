@@ -66,7 +66,7 @@ export function getCoupleSelfTerm(pronoun: string): string {
     return 'hai đứa em';
   }
   if (/^(cô|chú|bác|ông|bà|co|chu|bac|ong|ba)\b/.test(normalized)) {
-    return 'hai đứa cháu';
+    return 'hai đứa con';
   }
   if (/^em\b/.test(normalized)) {
     return 'anh chị';
@@ -80,7 +80,7 @@ export function getCoupleWeTerm(pronoun: string): string {
     return 'chúng em';
   }
   if (/^(cô|chú|bác|ông|bà|co|chu|bac|ong|ba)\b/.test(normalized)) {
-    return 'chúng cháu';
+    return 'chúng con';
   }
   if (/^em\b/.test(normalized)) {
     return 'anh chị';
