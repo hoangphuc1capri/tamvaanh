@@ -157,9 +157,9 @@ export const EventCard: React.FC<EventCardProps> = ({
               <p className="text-[clamp(9px,2.4vw,11px)] tracking-[0.14em] uppercase text-[#2B1F20] font-semibold whitespace-nowrap">
                 {brideParents.familyTitle}
               </p>
-              <div className="text-[clamp(9px,2.45vw,12px)] text-[#3D2E2E] mt-1.5 space-y-1 leading-snug w-full">
-                <p className="whitespace-nowrap">Thân Phụ: {brideParents.father}</p>
-                <p className="whitespace-nowrap">Thân Mẫu: {brideParents.mother}</p>
+              <div className="text-[clamp(9.5px,2.6vw,12.5px)] text-[#3D2E2E] mt-1.5 space-y-1 leading-snug w-full">
+                <p className="whitespace-nowrap">Ông: {brideParents.father}</p>
+                <p className="whitespace-nowrap">Bà: {brideParents.mother}</p>
               </div>
               <div className="w-6 h-[1px] bg-[#E6DCD8] my-2.5" />
               <p className="text-[clamp(9px,2.4vw,11px)] tracking-[0.16em] uppercase text-[#6E5D5E] whitespace-nowrap">
@@ -182,9 +182,9 @@ export const EventCard: React.FC<EventCardProps> = ({
               <p className="text-[clamp(9px,2.4vw,11px)] tracking-[0.14em] uppercase text-[#2B1F20] font-semibold whitespace-nowrap">
                 {groomParents.familyTitle}
               </p>
-              <div className="text-[clamp(9px,2.45vw,12px)] text-[#3D2E2E] mt-1.5 space-y-1 leading-snug w-full">
-                <p className="whitespace-nowrap">Thân Phụ: {groomParents.father}</p>
-                <p className="whitespace-nowrap">Thân Mẫu: {groomParents.mother}</p>
+              <div className="text-[clamp(9.5px,2.6vw,12.5px)] text-[#3D2E2E] mt-1.5 space-y-1 leading-snug w-full">
+                <p className="whitespace-nowrap">Ông: {groomParents.father}</p>
+                <p className="whitespace-nowrap">Bà: {groomParents.mother}</p>
               </div>
               <div className="w-6 h-[1px] bg-[#E6DCD8] my-2.5" />
               <p className="text-[clamp(9px,2.4vw,11px)] tracking-[0.16em] uppercase text-[#6E5D5E] whitespace-nowrap">

@@ -47,6 +47,19 @@ export const weddingData = {
 
   schedule: [
     {
+      dayLabel: 'Ngày 16 · 12 · 2026',
+      dayOfWeek: 'Thứ Tư',
+      isMainDay: false,
+      events: [
+        {
+          time: '17:00',
+          title: 'Tiệc Trà',
+          subtitle: 'Gặp gỡ thân mật & hàn huyên',
+          icon: 'tea' as const,
+        },
+      ],
+    },
+    {
       dayLabel: 'Ngày 17 · 12 · 2026',
       dayOfWeek: 'Thứ Năm · Ngày Chung Đôi',
       isMainDay: true,
